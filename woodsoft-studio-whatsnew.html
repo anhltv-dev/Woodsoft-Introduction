@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="description" content="Woodsoft Studio V0.1.17 - 12 điểm mới mẻ: cảnh báo thiếu gia công, dán tem tự động 3 máy, xếp ván nhanh hơn 2-4 lần, mô phỏng quay video MP4, CNC Studio HOMAG, nhập DXF thẳng."/>
+<title>Woodsoft Studio · Điểm đặc sắc</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{
+  --navy:#07395f;
+  --navy-2:#0b4f83;
+  --blue:#0f6fb8;
+  --accent:#ffd878;
+  --accent-2:#f3b43f;
+  --mint:#6fcf97;
+  --bg:#07192c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:#fff;font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden;line-height:1.5}
+
+.stage{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
+
+.slide{position:absolute;inset:0;display:grid;place-items:center;padding:60px 80px;opacity:0;pointer-events:none;transition:opacity .8s ease, transform .8s ease;transform:translateX(30px) scale(.985)}
+.slide.active{opacity:1;pointer-events:auto;transform:translateX(0) scale(1);z-index:2}
+.slide.prev{transform:translateX(-30px) scale(.985)}
+
+.slide-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.slide-bg::before,.slide-bg::after{content:"";position:absolute;border-radius:50%;opacity:.6}
+.slide-bg::before{width:900px;height:900px;right:-300px;top:-400px;background:radial-gradient(circle,rgba(255,216,120,.18),transparent 60%)}
+.slide-bg::after{width:800px;height:800px;left:-300px;bottom:-400px;background:radial-gradient(circle,rgba(15,111,184,.25),transparent 60%)}
+
+.slide-inner{position:relative;z-index:1;max-width:1080px;width:100%;display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center}
+.slide.center .slide-inner{grid-template-columns:1fr;text-align:center;place-items:center}
+.slide.cover .slide-inner{grid-template-columns:1fr;text-align:center;place-items:center;gap:30px}
+
+.slide-icon{width:170px;height:170px;border-radius:38px;display:grid;place-items:center;background:linear-gradient(145deg,var(--navy-2),var(--navy));color:var(--accent);font-size:4.2rem;box-shadow:0 30px 70px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);flex:0 0 auto}
+.slide.center .slide-icon{width:140px;height:140px;font-size:3.6rem;border-radius:32px}
+.slide.highlight .slide-icon{background:linear-gradient(145deg,var(--accent),var(--accent-2));color:#4a3101;box-shadow:0 30px 70px rgba(243,180,63,.35),inset 0 2px 0 rgba(255,255,255,.3)}
+
+.slide-viz{width:360px;height:280px;border-radius:28px;background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 70px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08);display:grid;place-items:center;padding:24px;flex:0 0 auto;position:relative;overflow:hidden}
+.slide-viz svg{width:100%;height:100%;display:block;overflow:visible}
+.slide.highlight .slide-viz{background:linear-gradient(145deg,rgba(255,216,120,.14),rgba(243,180,63,.05));border-color:rgba(255,216,120,.3)}
+@media(max-width:920px){.slide-viz{width:240px;height:200px;padding:14px;border-radius:22px}}
+
+.slide-body{max-width:780px}
+.slide-no{font-size:.8rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);opacity:.9;margin-bottom:10px}
+.slide-title{font-size:clamp(1.9rem,3.4vw,3.1rem);font-weight:850;line-height:1.08;letter-spacing:-.02em;margin-bottom:18px;color:#fff;text-wrap:balance}
+.slide-title .em{color:var(--accent)}
+.slide-sub{font-size:1.14rem;color:rgba(255,255,255,.82);font-weight:500;margin-bottom:22px;max-width:720px;text-wrap:balance}
+.slide-bullets{list-style:none;display:grid;gap:11px;margin:0;padding:0}
+.slide-bullets li{display:flex;gap:14px;align-items:flex-start;color:rgba(255,255,255,.9);font-size:1.02rem;line-height:1.55}
+.slide-bullets li i{color:var(--mint);font-size:.95rem;margin-top:5px;flex:0 0 auto;width:18px}
+.slide-bullets li strong{color:var(--accent)}
+
+.slide-badge{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:.82rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:20px}
+.slide-badge i{color:var(--accent)}
+
+.slide.cover .slide-logo{display:flex;align-items:center;justify-content:center;gap:22px;margin-bottom:20px}
+.slide.cover .slide-logo-mark{width:88px;height:88px;border-radius:22px;background:linear-gradient(145deg,var(--accent),var(--accent-2));color:#4a3101;display:grid;place-items:center;font-size:2.4rem;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.slide.cover h1{font-size:clamp(2.2rem,3.8vw,3.4rem);font-weight:900;letter-spacing:-.025em;line-height:1.05;margin-bottom:12px}
+.slide.cover h1 .brand{color:var(--accent);display:block;font-size:1.08em;letter-spacing:.02em;margin-top:6px}
+.slide.cover .slide-sub{font-size:1.15rem;color:rgba(255,255,255,.88);margin-top:12px}
+.slide.cover .slide-tag{margin-top:26px;display:inline-flex;align-items:center;gap:12px;padding:12px 24px;border-radius:999px;background:linear-gradient(135deg,var(--blue),var(--navy-2));font-size:1rem;font-weight:800;box-shadow:0 20px 40px rgba(11,79,131,.4)}
+
+.slide.outro .slide-logo-mark{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 20px 50px rgba(0,0,0,.35)}50%{transform:scale(1.04);box-shadow:0 20px 60px rgba(255,216,120,.4)}}
+
+.slide.outro .cta-row{display:flex;gap:14px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+.slide.outro .cta-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;text-decoration:none;color:#fff;font-weight:800;letter-spacing:.02em;font-size:1rem;background:linear-gradient(135deg,var(--blue),var(--navy-2));box-shadow:0 14px 34px rgba(11,79,131,.4);transition:transform .2s ease}
+.slide.outro .cta-btn:hover{transform:translateY(-2px)}
+.slide.outro .cta-btn.outline{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2)}
+
+/* Progress + controls */
+.progress{position:fixed;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.08);z-index:20}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .2s linear}
+
+.controls{position:fixed;top:20px;right:20px;z-index:20;display:flex;align-items:center;gap:8px}
+.ctrl-btn{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;cursor:pointer;transition:background .2s ease}
+.ctrl-btn:hover{background:rgba(255,255,255,.18)}
+.ctrl-btn i{font-size:.95rem}
+.ctrl-counter{display:inline-flex;align-items:center;padding:0 16px;height:40px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14);font-size:.85rem;font-weight:700;letter-spacing:.06em;color:rgba(255,255,255,.92);font-variant-numeric:tabular-nums}
+
+.nav-side{position:fixed;top:50%;transform:translateY(-50%);z-index:20;width:48px;height:48px;border-radius:50%;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;color:#fff;cursor:pointer;opacity:.6;transition:opacity .2s ease,background .2s ease}
+.nav-side:hover{opacity:1;background:rgba(0,0,0,.55)}
+.nav-side.left{left:18px}
+.nav-side.right{right:18px}
+.nav-side i{font-size:1.1rem}
+
+.home-link{position:fixed;top:20px;left:20px;z-index:20;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14);color:#fff;text-decoration:none;font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.home-link:hover{background:rgba(0,0,0,.55)}
+
+.hint{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:20;font-size:.72rem;color:rgba(255,255,255,.5);letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:14px;background:rgba(0,0,0,.2);padding:6px 14px;border-radius:999px}
+.hint kbd{display:inline-block;padding:2px 8px;border-radius:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);font-size:.72rem;font-family:inherit;font-weight:700}
+
+@media(max-width:920px){
+  .slide{padding:40px 30px}
+  .slide-inner{grid-template-columns:1fr;gap:28px;text-align:center}
+  .slide.center .slide-inner,.slide.cover .slide-inner{text-align:center}
+  .slide-icon{width:120px;height:120px;font-size:3rem;border-radius:28px;margin:0 auto}
+  .slide-body{max-width:none}
+  .slide-bullets li{justify-content:flex-start;text-align:left;font-size:.96rem}
+  .slide.cover h1{font-size:2.5rem}
+  .nav-side{width:40px;height:40px}
+  .hint{display:none}
+}
+</style>
+</head>
+<body>
+
+<a class="home-link" href="woodsoft-studio.html"><i class="fa-solid fa-arrow-left"></i> Về trang giới thiệu</a>
+
+<div class="controls">
+  <span class="ctrl-counter" id="counter">1 / 12</span>
+  <button class="ctrl-btn" id="btnMusic" title="Bật / tắt nhạc nền (M)"><i class="fa-solid fa-volume-xmark" id="musicIcon"></i></button>
+  <button class="ctrl-btn" id="btnPause" title="Tạm dừng / Chạy (Space)"><i class="fa-solid fa-pause" id="pauseIcon"></i></button>
+  <button class="ctrl-btn" id="btnFullscreen" title="Toàn màn hình (F)"><i class="fa-solid fa-expand"></i></button>
+</div>
+
+<button class="nav-side left" id="btnPrev" title="Slide trước (←)"><i class="fa-solid fa-chevron-left"></i></button>
+<button class="nav-side right" id="btnNext" title="Slide sau (→)"><i class="fa-solid fa-chevron-right"></i></button>
+
+<div class="stage" id="stage">
+
+  <!-- Slide 1: Cover -->
+  <section class="slide cover active">
+    <div class="slide-bg"></div>
+    <div class="slide-inner">
+      <div class="slide-body">
+        <div class="slide-logo">
+          <div class="slide-logo-mark"><i class="fa-solid fa-cubes-stacked"></i></div>
+        </div>
+        <h1>WOODSOFT STUDIO<span class="brand">Điểm đặc sắc</span></h1>
+        <div class="slide-sub">Phần mềm desktop cho xưởng gỗ · CNC · Panel Saw · Point to Point</div>
+        <div class="slide-tag"><i class="fa-solid fa-circle-play"></i> 11 điểm nổi bật · Tự chạy trong 90 giây</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 2: Cảnh báo thiếu gia công -->
+  <section class="slide highlight">
+    <div class="slide-bg"></div>
+    <div class="slide-inner">
+      <div class="slide-viz">
+        <svg viewBox="0 0 320 240">
+          <defs><linearGradient id="g2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#e8f0f7" stop-opacity=".9"/></linearGradient></defs>
+          <!-- Chi tiết ván -->
+          <rect x="30" y="40" width="260" height="160" rx="8" fill="url(#g2)" stroke="#0b4f83" stroke-width="2.5"/>
+          <!-- Rãnh xoi OK (xanh) -->
+          <rect x="60" y="70" width="90" height="14" rx="2" fill="#6fcf97" opacity=".75" stroke="#2a8a5a" stroke-width="1.5"/>
+          <rect x="60" y="100" width="90" height="14" rx="2" fill="#6fcf97" opacity=".75" stroke="#2a8a5a" stroke-width="1.5"/>
+          <!-- Lỗ khoan OK -->
+          <circle cx="75" cy="160" r="8" fill="#6fcf97" opacity=".75" stroke="#2a8a5a" stroke-width="1.5"/>
+          <circle cx="110" cy="160" r="8" fill="#6fcf97" opacity=".75" stroke="#2a8a5a" stroke-width="1.5"/>
+          <!-- Rãnh thiếu (đỏ, có vòng khoanh) -->
+          <rect x="180" y="85" width="80" height="8" rx="2" fill="#ff6b6b" opacity=".4" stroke="#d63838" stroke-width="2" stroke-dasharray="4,2"/>
+          <circle cx="220" cy="89" r="34" fill="none" stroke="#ff4040" stroke-width="3" stroke-dasharray="6,3"/>
+          <!-- Lỗ thiếu -->
+          <circle cx="200" cy="160" r="5" fill="#ff6b6b" opacity=".5" stroke="#d63838" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <circle cx="200" cy="160" r="20" fill="none" stroke="#ff4040" stroke-width="2.5" stroke-dasharray="5,3"/>
+          <!-- Badge cảnh báo -->
+          <g transform="translate(160, 215)">
+            <rect x="-85" y="0" width="170" height="24" rx="12" fill="#ff4040"/>
+            <text x="0" y="16" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="12" font-weight="800">⚠ THIẾU 2 GIA CÔNG</text>
+          </g>
+        </svg>
+      </div>
+      <div class="slide-body">
+        <div class="slide-no">An toàn cho xưởng</div>
+        <h2 class="slide-title">Phát hiện <span class="em">thiếu gia công</span> trước khi ra xưởng</h2>
+        <div class="slide-sub">Phần mềm đối chiếu sơ đồ với G-code — rãnh nào vẽ trên bản mà dao không làm được sẽ bị khoanh đỏ ngay, không còn phát hiện khi đã ra máy.</div>
+        <ul class="slide-bullets">
+          <li><i class="fa-solid fa-check"></i>Hốc <strong>hạ nền hẹp hơn dao</strong>, rãnh xoi hẹp hơn dao, lỗ nhỏ hơn mũi khoan — đều được báo</li>
+          <li><i class="fa-solid fa-check"></i>Đề xuất <strong>bổ sung nhanh</strong>: thêm dòng dao vừa cỡ hoặc đổi quy trình</li>
+          <li><i class="fa-solid fa-check"></i>Cảnh báo <strong>ở mọi nơi</strong>: cửa sổ xếp ván, hộp xuất, PDF tổng hợp, tem, tên file ZIP</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 3: Nhập DXF thẳng -->
+  <section class="slide">
+    <div class="slide-bg"></div>
+    <div class="slide-inner">
+      <div class="slide-viz">
+        <svg viewBox="0 0 320 240">
+          <!-- 3 file DXF nguồn -->
+          <g transform="translate(20, 50)">
+            <rect x="0" y="0" width="80" height="100" rx="6" fill="#fff" stroke="#0f6fb8" stroke-width="2"/>
+            <text x="40" y="22" text-anchor="middle" font-family="Inter" font-size="10" font-weight="800" fill="#0b4f83">DXF</text>
+            <path d="M15,40 L30,55 L15,70 M30,55 L65,55 M55,45 L65,55 L55,65" stroke="#0f6fb8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M15,80 L65,80 M15,88 L45,88" stroke="#607086" stroke-width="1" stroke-dasharray="2,2"/>
+          </g>
+          <g transform="translate(20, 165)">
+            <rect x="0" y="0" width="80" height="60" rx="6" fill="#fff" stroke="#f3b43f" stroke-width="2"/>
+            <text x="40" y="20" text-anchor="middle" font-family="Inter" font-size="10" font-weight="800" fill="#5a3d05">XLS</text>
+            <line x1="10" y1="35" x2="70" y2="35" stroke="#f3b43f" stroke-width="1"/>
+            <line x1="10" y1="45" x2="70" y2="45" stroke="#f3b43f" stroke-width="1"/>
+            <line x1="40" y1="30" x2="40" y2="55" stroke="#f3b43f" stroke-width="1"/>
+          </g>
+          <!-- Mũi tên -->
+          <path d="M115,110 L170,110" stroke="#ffd878" stroke-width="3" fill="none" stroke-linecap="round" marker-end="url(#arrow3)"/>
+          <defs><marker id="arrow3" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffd878"/></marker></defs>
+          <text x="140" y="100" text-anchor="middle" font-family="Inter" font-size="9" font-weight="700" fill="#ffd878">tự tách</text>
+          <!-- Bảng kết quả -->
+          <g transform="translate(180, 50)">
+            <rect x="0" y="0" width="130" height="155" rx="6" fill="#fff" stroke="#0f6fb8" stroke-width="2"/>
+            <rect x="0" y="0" width="130" height="18" rx="6" fill="#0b4f83"/>
+            <text x="65" y="12" text-anchor="middle" font-family="Inter" font-size="9" font-weight="800" fill="#fff">BẢNG CHI TIẾT</text>
+            <!-- Rows -->
+            <line x1="0" y1="30" x2="130" y2="30" stroke="#dfe7f0"/>
+            <line x1="0" y1="45" x2="130" y2="45" stroke="#dfe7f0"/>
+            <line x1="0" y1="60" x2="130" y2="60" stroke="#dfe7f0"/>
+            <line x1="0" y1="75" x2="130" y2="75" stroke="#dfe7f0"/>
+            <line x1="0" y1="90" x2="130" y2="90" stroke="#dfe7f0"/>
+            <line x1="0" y1="105" x2="130" y2="105" stroke="#dfe7f0"/>
+            <line x1="0" y1="120" x2="130" y2="120" stroke="#dfe7f0"/>
+            <line x1="0" y1="135" x2="130" y2="135" stroke="#dfe7f0"/>
+            <rect x="5" y="23" width="5" height="4" fill="#6fcf97"/>
+            <rect x="5" y="38" width="5" height="4" fill="#6fcf97"/>
+            <rect x="5" y="53" width="5" height="4" fill="#6fcf97"/>
+            <rect x="5" y="68" width="5" height="4" fill="#6fcf97"/>
+            <rect x="5" y="83" width="5" height="4" fill="#6fcf97"/>
+            <rect x="5" y="98" width="5" height="4" fill="#6fcf97"/>
+            <rect x="5" y="113" width="5" height="4" fill="#ffd878"/>
+            <rect x="5" y="128" width="5" height="4" fill="#ffd878"/>
+            <text x="18" y="27" font-family="Inter" font-size="7" fill="#607086">bo-tru-sofa_001</text>
+            <text x="18" y="42" font-family="Inter" font-size="7" fill="#607086">bo-tru-sofa_002</text>
+            <text x="18" y="57" font-family="Inter" font-size="7" fill="#607086">bo-tru-sofa_003</text>
+            <text x="18" y="72" font-family="Inter" font-size="7" fill="#607086">bo-tru-sofa_004</text>
+            <text x="18" y="87" font-family="Inter" font-size="7" fill="#607086">bo-tru-sofa_005</text>
+            <text x="18" y="102" font-family="Inter" font-size="7" fill="#607086">bo-tru-sofa_006</text>
+            <text x="18" y="117" font-family="Inter" font-size="7" fill="#607086">excel-tam-cua-1</text>
+            <text x="18" y="132" font-family="Inter" font-size="7" fill="#607086">excel-tam-cua-2</text>
+          </g>
+        </svg>
+      </div>
+      <div class="slide-body">
+        <div class="slide-no">Dữ liệu đầu vào</div>
+        <h2 class="slide-title">Nhận <span class="em">mọi nguồn</span> thiết kế</h2>
+        <div class="slide-sub">Người dựng Bazis, SketchUp, Polyboard hay chỉ có bảng Excel — đều cùng xuất về một bảng chi tiết để xếp ván.</div>
+        <ul class="slide-bullets">
+          <li><i class="fa-solid fa-check"></i><strong>ZIP DXF</strong> (Bazis), <strong>ZIP Polyboard</strong>, <strong>bảng Excel</strong>, DXF rời (xương sofa…)</li>
+          <li><i class="fa-solid fa-check"></i>Chọn <strong>nhiều ZIP cùng lúc</strong>, phần mềm tự gộp một bảng</li>
+          <li><i class="fa-solid fa-check"></i>Chỉ báo chỗ cần xem: chi tiết vẽ chồng, nét chưa khép kín, nét gia công ngoài chi tiết</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 4: Danh sách bổ sung Cutting Studio -->
+  <section class="slide">
+    <div class="slide-bg"></div>
+    <div class="slide-inner">
+      <div class="slide-viz">
+        <svg viewBox="0 0 320 240">
+          <!-- Trước -->
+          <text x="80" y="22" text-anchor="middle" font-family="Inter" font-size="10" font-weight="800" fill="#ffd878">TRƯỚC · 10 chi tiết</text>
+          <rect x="20" y="30" width="120" height="180" rx="4" fill="#f4f7fb" stroke="#607086" stroke-width="2"/>
+          <!-- Chi tiết chính (xanh) -->
+          <rect x="26" y="36" width="54" height="72" rx="2" fill="#0f6fb8" opacity=".85"/>
+          <rect x="84" y="36" width="50" height="40" rx="2" fill="#0f6fb8" opacity=".85"/>
+          <rect x="84" y="80" width="50" height="28" rx="2" fill="#0f6fb8" opacity=".85"/>
+          <rect x="26" y="114" width="108" height="40" rx="2" fill="#0f6fb8" opacity=".85"/>
+          <!-- Phần dư (xám) -->
+          <rect x="26" y="160" width="108" height="46" rx="2" fill="none" stroke="#607086" stroke-width="1.5" stroke-dasharray="4,2"/>
+          <text x="80" y="187" text-anchor="middle" font-family="Inter" font-size="9" font-style="italic" fill="#607086">phần dư trống</text>
+
+          <!-- Mũi tên -->
+          <path d="M152,120 L172,120" stroke="#ffd878" stroke-width="3" fill="none" stroke-linecap="round" marker-end="url(#arrow4)"/>
+          <defs><marker id="arrow4" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffd878"/></marker></defs>
+
+          <!-- Sau -->
+          <text x="240" y="22" text-anchor="middle" font-family="Inter" font-size="10" font-weight="800" fill="#6fcf97">SAU · 29 chi tiết</text>
+          <rect x="180" y="30" width="120" height="180" rx="4" fill="#f4f7fb" stroke="#2a8a5a" stroke-width="2"/>
+          <!-- Chi tiết chính -->
+          <rect x="186" y="36" width="54" height="72" rx="2" fill="#0f6fb8" opacity=".85"/>
+          <rect x="244" y="36" width="50" height="40" rx="2" fill="#0f6fb8" opacity=".85"/>
+          <rect x="244" y="80" width="50" height="28" rx="2" fill="#0f6fb8" opacity=".85"/>
+          <rect x="186" y="114" width="108" height="40" rx="2" fill="#0f6fb8" opacity=".85"/>
+          <!-- Chi tiết bổ sung lấp (vàng) -->
+          <rect x="186" y="160" width="14" height="22" rx="1" fill="#f3b43f"/>
+          <rect x="202" y="160" width="14" height="22" rx="1" fill="#f3b43f"/>
+          <rect x="218" y="160" width="14" height="22" rx="1" fill="#f3b43f"/>
+          <rect x="234" y="160" width="14" height="22" rx="1" fill="#f3b43f"/>
+          <rect x="250" y="160" width="14" height="22" rx="1" fill="#f3b43f"/>
+          <rect x="266" y="160" width="14" height="22" rx="1" fill="#f3b43f"/>
+          <rect x="282" y="160" width="12" height="22" rx="1" fill="#f3b43f"/>
+          <rect x="186" y="186" width="20" height="18" rx="1" fill="#ffe09a"/>
+          <rect x="208" y="186" width="20" height="18" rx="1" fill="#ffe09a"/>
+          <rect x="230" y="186" width="20" height="18" rx="1" fill="#ffe09a"/>
+          <rect x="252" y="186" width="20" height="18" rx="1" fill="#ffe09a"/>
+          <rect x="274" y="186" width="20" height="18" rx="1" fill="#ffe09a"/>
+          <!-- Badge "+19 bổ sung" -->
+          <g transform="translate(240, 225)">
+            <rect x="-45" y="-10" width="90" height="18" rx="9" fill="#6fcf97"/>
+            <text x="0" y="3" text-anchor="middle" font-family="Inter" font-size="10" font-weight="800" fill="#07192c">+19 bổ sung</text>
+          </g>
+        </svg>
+      </div>
+      <div class="slide-body">
+        <div class="slide-no">Tận dụng phần dư</div>
+        <h2 class="slide-title"><span class="em">Danh sách bổ sung</span> lấp vào khe thừa</h2>
+        <div class="slide-sub">Chi tiết bổ sung tự chèn vào phần dư của tấm cưa và tấm nesting — không mở thêm tấm nào, không tốn ván thêm.</div>
+        <ul class="slide-bullets">
+          <li><i class="fa-solid fa-check"></i>Chèn <strong>theo biên dạng thật</strong> (NFP), không chỉ khung chữ nhật</li>
+          <li><i class="fa-solid fa-check"></i>Chung 1 danh sách cho cả Nesting và Cutting Studio — <strong>không lấy hai lần</strong></li>
+          <li><i class="fa-solid fa-check"></i>PDF sơ đồ tự có mục <strong>DANH SÁCH BỔ SUNG</strong> ghi rõ chi tiết nào nằm ở tấm nào</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 5: Xếp ván biên dạng cong nhanh hơn -->
+  <section class="slide">
+    <div class="slide-bg"></div>
+    <div class="slide-inner">
+      <div class="slide-viz" style="width:440px;height:330px;padding:16px">
+        <svg viewBox="0 0 440 330">
+          <!-- Hàng trên: 2 đồng hồ nhỏ + dấu × -->
+          <g transform="translate(55, 35)">
+            <circle cx="0" cy="0" r="26" fill="none" stroke="#607086" stroke-width="3"/>
+            <circle cx="0" cy="0" r="26" fill="none" stroke="#ff6b6b" stroke-width="5" stroke-dasharray="130 35" stroke-dashoffset="-33" transform="rotate(-90)"/>
+            <text x="0" y="5" text-anchor="middle" font-family="Inter" font-size="14" font-weight="900" fill="#fff">48s</text>
+            <text x="0" y="45" text-anchor="middle" font-family="Inter" font-size="9" font-weight="700" fill="#ff6b6b">CŨ · 9 tấm</text>
+          </g>
+          <g transform="translate(220, 32)">
+            <path d="M-50,0 L50,0" stroke="#ffd878" stroke-width="3" fill="none" stroke-linecap="round" marker-end="url(#arrow5)"/>
+            <defs><marker id="arrow5" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffd878"/></marker></defs>
+            <circle cx="0" cy="-18" r="15" fill="#ffd878"/>
+            <text x="0" y="-13" text-anchor="middle" font-family="Inter" font-size="11" font-weight="900" fill="#5a3d05">×3</text>
+            <text x="0" y="22" text-anchor="middle" font-family="Inter" font-size="8" font-weight="700" fill="rgba(255,255,255,.75)">nhanh hơn</text>
+          </g>
+          <g transform="translate(385, 35)">
+            <circle cx="0" cy="0" r="26" fill="none" stroke="#607086" stroke-width="3"/>
+            <circle cx="0" cy="0" r="26" fill="none" stroke="#6fcf97" stroke-width="5" stroke-dasharray="40 125" stroke-dashoffset="-10" transform="rotate(-90)"/>
+            <text x="0" y="5" text-anchor="middle" font-family="Inter" font-size="14" font-weight="900" fill="#fff">14s</text>
+            <text x="0" y="45" text-anchor="middle" font-family="Inter" font-size="9" font-weight="700" fill="#6fcf97">MỚI · 8 tấm</text>
+          </g>
+
+          <!-- Nhãn giữa -->
+          <text x="220" y="100" text-anchor="middle" font-family="Inter" font-size="10" font-weight="700" fill="rgba(255,255,255,.7)">Tấm 2440 × 1220 · 22 chi tiết xương sofa cong · tận dụng 96%</text>
+
+          <!-- Khung tấm ván -->
+          <rect x="15" y="110" width="410" height="205" rx="3" fill="#fff8e4" stroke="#8a6a1e" stroke-width="2"/>
+          <!-- Nhãn kích thước -->
+          <text x="220" y="124" text-anchor="middle" font-family="Inter" font-size="7" font-weight="700" fill="#8a6a1e" opacity=".6">— 2440 mm —</text>
+
+          <!-- CÁC CHI TIẾT XƯƠNG SOFA (cong queo, xếp khít, khe dao 6mm) -->
+
+          <!-- 1. LƯNG TỰA cong (trên-trái, biên dạng cong lớn) -->
+          <path d="M 20,128 Q 105,118 180,140 Q 180,152 175,158 Q 100,140 20,154 Z" fill="#0f6fb8" stroke="#07395f" stroke-width=".8"/>
+          <text x="98" y="145" text-anchor="middle" font-family="Inter" font-size="6" font-weight="700" fill="#fff">LƯNG</text>
+
+          <!-- 2. TAY VỊN TRÁI (L cong, dọc cạnh trái) -->
+          <path d="M 20,162 L 70,162 Q 82,172 80,190 L 70,250 Q 60,268 40,268 L 20,268 Z" fill="#6fcf97" stroke="#2a8a5a" stroke-width=".8"/>
+          <text x="48" y="215" text-anchor="middle" font-family="Inter" font-size="6" font-weight="700" fill="#07192c">TAY TRÁI</text>
+
+          <!-- 3. TAY VỊN PHẢI (mirror của 2, bên trong) -->
+          <path d="M 180,162 L 130,162 Q 118,172 120,190 L 130,250 Q 140,268 160,268 L 180,268 Z" fill="#6fcf97" stroke="#2a8a5a" stroke-width=".8"/>
+          <text x="152" y="215" text-anchor="middle" font-family="Inter" font-size="6" font-weight="700" fill="#07192c">TAY PHẢI</text>
+
+          <!-- 4. Chân sofa 1 (thanh cong nhỏ, lồng vào khe giữa 2 tay vịn) -->
+          <path d="M 88,174 Q 100,172 112,174 L 112,230 Q 100,236 88,230 Z" fill="#f3b43f" stroke="#8a6a1e" stroke-width=".8"/>
+
+          <!-- 5. Chân sofa 2 -->
+          <path d="M 88,236 Q 100,234 112,236 L 112,265 Q 100,271 88,265 Z" fill="#f3b43f" stroke="#8a6a1e" stroke-width=".8"/>
+
+          <!-- 6. Miếng tăng cường (hình tam giác cong bên trong lưng tựa) - lồng vào lỗ nếu có -->
+          <path d="M 22,274 Q 50,270 78,278 L 78,305 L 22,305 Z" fill="#ffd878" stroke="#8a6a1e" stroke-width=".8"/>
+          <path d="M 122,274 Q 150,270 178,278 L 178,305 L 122,305 Z" fill="#ffd878" stroke="#8a6a1e" stroke-width=".8"/>
+
+          <!-- Cột giữa ván: thanh cong dài (nẹp sofa) -->
+          <!-- 7. Nẹp đứng dài cong -->
+          <path d="M 188,130 Q 198,200 192,268 Q 190,284 192,308 L 206,308 Q 208,284 206,268 Q 212,200 202,130 Z" fill="#0b4f83" stroke="#07192c" stroke-width=".8"/>
+          <text x="197" y="220" text-anchor="middle" font-family="Inter" font-size="6" font-weight="700" fill="#ffd878" transform="rotate(-90 197 220)">NẸP DÀI</text>
+
+          <!-- Phần bên PHẢI của ván (nhiều chi tiết cong lồng khít) -->
+
+          <!-- 8. Thanh cong S (lớn) - khớp vào khe cong -->
+          <path d="M 215,130 Q 280,118 320,158 Q 290,180 230,172 Q 218,165 215,150 Z" fill="#0f6fb8" stroke="#07395f" stroke-width=".8"/>
+          <text x="265" y="152" text-anchor="middle" font-family="Inter" font-size="6" font-weight="700" fill="#fff">S-CURVE</text>
+
+          <!-- 9. Mảnh cong tiếp theo (lồng vào phần lõm của #8) -->
+          <path d="M 325,130 Q 355,124 385,130 Q 388,140 383,154 Q 350,160 328,162 Q 322,145 325,130 Z" fill="#6fcf97" stroke="#2a8a5a" stroke-width=".8"/>
+
+          <!-- 10. Góc tròn trên-phải -->
+          <path d="M 390,130 L 422,130 L 422,162 Q 390,160 390,130 Z" fill="#f3b43f" stroke="#8a6a1e" stroke-width=".8"/>
+
+          <!-- 11. Lưng ghế đệm (oval) -->
+          <ellipse cx="300" cy="195" rx="78" ry="24" fill="#0b4f83" stroke="#07192c" stroke-width=".8"/>
+          <text x="300" y="198" text-anchor="middle" font-family="Inter" font-size="6" font-weight="700" fill="#ffd878">ĐỆM LƯNG</text>
+
+          <!-- 12. Chỗ dư trên bên phải (miếng nhỏ cong) -->
+          <path d="M 220,178 Q 245,174 258,185 L 258,210 Q 240,220 222,215 Q 215,195 220,178 Z" fill="#ffd878" stroke="#8a6a1e" stroke-width=".8"/>
+
+          <!-- 13. Chỗ dư trên bên phải 2 -->
+          <path d="M 385,166 L 422,166 L 422,195 Q 400,196 385,192 Z" fill="#ffd878" stroke="#8a6a1e" stroke-width=".8"/>
+
+          <!-- 14. Mảnh cong lồng trong lỗ của ĐỆM LƯNG (#11) - thể hiện chi tiết lồng vào lỗ khoét -->
+          <path d="M 284,190 Q 300,186 316,190 Q 318,196 316,202 Q 300,206 284,202 Q 282,196 284,190 Z" fill="#ff6b6b" opacity=".85" stroke="#c53030" stroke-width=".8"/>
+
+          <!-- Hàng dưới: nhiều chi tiết cong nhỏ xếp khít -->
+          <!-- 15. Thanh ngang cong (dưới đệm) -->
+          <path d="M 220,224 Q 280,220 340,226 Q 370,228 380,230 L 380,248 Q 370,246 340,244 Q 280,238 220,244 Z" fill="#0f6fb8" stroke="#07395f" stroke-width=".8"/>
+
+          <!-- 16. Tay cầm cong S (dưới) -->
+          <path d="M 220,252 Q 245,248 262,258 Q 268,275 260,290 Q 240,296 220,290 Z" fill="#6fcf97" stroke="#2a8a5a" stroke-width=".8"/>
+
+          <!-- 17. Mảnh cong lạ -->
+          <path d="M 268,254 Q 295,250 322,256 Q 326,270 320,285 Q 290,292 270,288 Q 264,272 268,254 Z" fill="#f3b43f" stroke="#8a6a1e" stroke-width=".8"/>
+
+          <!-- 18. Góc dưới-phải 1 -->
+          <path d="M 328,254 Q 352,248 378,254 Q 380,270 376,285 Q 350,292 330,286 Q 324,272 328,254 Z" fill="#0b4f83" stroke="#07192c" stroke-width=".8"/>
+
+          <!-- 19. Miếng hình giọt nước (lồng khít) -->
+          <path d="M 384,252 Q 405,248 420,258 Q 422,275 410,290 Q 390,292 384,280 Z" fill="#6fcf97" stroke="#2a8a5a" stroke-width=".8"/>
+
+          <!-- 20. Góc phải cuối -->
+          <path d="M 220,296 Q 280,292 340,296 Q 380,298 418,298 L 418,310 Q 380,310 340,310 Q 280,310 220,310 Z" fill="#ffd878" stroke="#8a6a1e" stroke-width=".8"/>
+
+          <!-- 21-22. Mảnh cong lồng trong tay vịn (ví dụ lồng vào lỗ của #2,#3) -->
+          <circle cx="50" cy="200" r="7" fill="#ff6b6b" opacity=".8" stroke="#c53030" stroke-width=".8"/>
+          <circle cx="150" cy="200" r="7" fill="#ff6b6b" opacity=".8" stroke="#c53030" stroke-width=".8"/>
+
+          <!-- Khe dao (đã thể hiện qua stroke .8 + khoảng trống nhỏ giữa các chi tiết) -->
+
+          <!-- Mũi tên chỉ "chi tiết lồng vào lỗ" -->
+          <g transform="translate(300, 165)">
+            <text x="0" y="0" font-family="Inter" font-size="6" font-weight="700" fill="#ff6b6b">↓ chi tiết lồng vào lỗ khoét</text>
+          </g>
+        </svg>
+      </div>
+      <div class="slide-body">
+        <div class="slide-no">Thuật toán xếp ván</div>
+        <h2 class="slide-title">Xếp <span class="em">biên dạng thật</span> — không chỉ khung chữ nhật</h2>
+        <div class="slide-sub">MaxRects + NFP (No Fit Polygon) lồng từng đường cong, xếp sofa cong, lưng tròn, chi tiết lạ cùng một tấm, tận dụng từng khe hở.</div>
+        <ul class="slide-bullets">
+          <li><i class="fa-solid fa-check"></i>Chi tiết <strong>cong, lõm, chữ L, chữ C</strong> xếp khít như ghép hình</li>
+          <li><i class="fa-solid fa-check"></i>Chi tiết nhỏ <strong>lồng vào lỗ khoét</strong> của chi tiết lớn hơn</li>
+          <li><i class="fa-solid fa-check"></i>Tận dụng thường <strong>trên 90%</strong> với xưởng có nhiều chi tiết cong</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 6: Xếp lại ván đã chọn -->
+  <section class="slide">
+    <div class="slide-bg"></div>
+    <div class="slide-inner">
+      <div class="slide-viz">
+        <svg viewBox="0 0 320 240">
+          <!-- Tấm ván 1 (được chọn tick) -->
+          <g transform="translate(20, 50)">
+            <rect x="0" y="0" width="130" height="90" rx="4" fill="#f4f7fb" stroke="#0f6fb8" stroke-width="2"/>
+            <rect x="4" y="4" width="50" height="40" rx="2" fill="#0f6fb8" opacity=".8"/>
+            <rect x="58" y="4" width="68" height="20" rx="2" fill="#0f6fb8" opacity=".8"/>
+            <rect x="58" y="28" width="30" height="40" rx="2" fill="#0f6fb8" opacity=".8"/>
+            <rect x="92" y="28" width="34" height="40" rx="2" fill="#0f6fb8" opacity=".8"/>
+            <rect x="4" y="48" width="50" height="20" rx="2" fill="#0f6fb8" opacity=".8"/>
+            <!-- Dải dư dọc -->
+            <rect x="0" y="72" width="130" height="18" fill="none" stroke="#ffd878" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <text x="65" y="85" text-anchor="middle" font-family="Inter" font-size="8" fill="#ffd878">DẢI DƯ · DỌC CẠNH DÀI</text>
+            <!-- Checkbox tick -->
+            <g transform="translate(-14, -4)">
+              <rect x="0" y="0" width="14" height="14" rx="3" fill="#6fcf97"/>
+              <path d="M3,7 L6,10 L11,4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+            </g>
+          </g>
+          <!-- Mũi tên tròn "xếp lại" -->
+          <g transform="translate(170, 95)">
+            <path d="M-18,-20 A25 25 0 1 1 -18 20" stroke="#ffd878" stroke-width="3" fill="none" stroke-linecap="round" marker-end="url(#arrow6)"/>
+            <defs><marker id="arrow6" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffd878"/></marker></defs>
+            <text x="0" y="3" text-anchor="middle" font-family="Inter" font-size="8" font-weight="700" fill="#ffd878">xếp lại</text>
+            <text x="0" y="48" text-anchor="middle" font-family="Inter" font-size="9" font-weight="800" fill="#fff">"Như Xếp</text>
+            <text x="0" y="59" text-anchor="middle" font-family="Inter" font-size="9" font-weight="800" fill="#fff">tự động"</text>
+          </g>
+          <!-- Tấm sau xếp lại -->
+          <g transform="translate(205, 50)">
+            <rect x="0" y="0" width="95" height="90" rx="4" fill="#f4f7fb" stroke="#6fcf97" stroke-width="2"/>
+            <!-- Các chi tiết -->
+            <rect x="4" y="4" width="42" height="36" rx="2" fill="#6fcf97" opacity=".85"/>
+            <rect x="50" y="4" width="41" height="36" rx="2" fill="#6fcf97" opacity=".85"/>
+            <rect x="4" y="44" width="28" height="26" rx="2" fill="#6fcf97" opacity=".85"/>
+            <rect x="36" y="44" width="28" height="26" rx="2" fill="#6fcf97" opacity=".85"/>
+            <rect x="68" y="44" width="23" height="26" rx="2" fill="#6fcf97" opacity=".85"/>
+            <!-- Dải dư dọc ĐÚNG hướng -->
+            <rect x="0" y="74" width="95" height="16" fill="none" stroke="#ffd878" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <text x="47" y="86" text-anchor="middle" font-family="Inter" font-size="7" fill="#ffd878">DỒN ĐÚNG HƯỚNG ✓</text>
+          </g>
+          <!-- Caption dưới -->
+          <text x="160" y="170" text-anchor="middle" font-family="Inter" font-size="10" font-weight="700" fill="rgba(255,255,255,.7)">Dải DC luôn dọc cạnh dài như chị đã chọn</text>
+          <g transform="translate(160, 200)">
+            <rect x="-90" y="-14" width="180" height="28" rx="14" fill="rgba(255,216,120,.18)" stroke="#ffd878"/>
+            <text x="0" y="5" text-anchor="middle" font-family="Inter" font-size="11" font-weight="800" fill="#ffd878">GIỮ ĐÚNG THÔNG SỐ</text>
+          </g>
+        </svg>
+      </div>
+      <div class="slide-body">
+        <div class="slide-no">Chủ động sơ đồ</div>
+        <h2 class="slide-title">Chọn ván để <span class="em">xếp lại</span> — giữ đúng dải DC</h2>
+        <div class="slide-sub">Không hài lòng tấm nào thì tick + xếp lại. Phần dư (DC) luôn được dồn gọn thành dải vuông vắn để cất kho, dùng cho đơn sau.</div>
+        <ul class="slide-bullets">
+          <li><i class="fa-solid fa-check"></i>Chọn <strong>cách xếp</strong> (nhanh / kỹ), <strong>góc xoay</strong>, <strong>hướng dồn DC</strong> riêng cho từng lần</li>
+          <li><i class="fa-solid fa-check"></i>Dồn DC <strong>dọc cạnh dài</strong> hoặc <strong>dọc cạnh ngắn</strong> — tấm DC dùng lại được</li>
+          <li><i class="fa-solid fa-check"></i>Xếp nhiều vật liệu chung một lần — mỗi vật liệu vẫn ra <strong>sơ đồ tối ưu riêng</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 7: Dán tem tự động -->
+  <section class="slide highlight">
+    <div class="slide-bg"></div>
+    <div class="slide-inner">
+      <div class="slide-viz">
+        <svg viewBox="0 0 320 240">
+          <!-- Phôi ván nền -->
+          <rect x="30" y="100" width="260" height="90" rx="4" fill="#fff8e4" stroke="#8a6a1e" stroke-width="2"/>
+          <!-- Chi tiết trên phôi -->
+          <rect x="40" y="110" width="60" height="30" rx="2" fill="#f3b43f" opacity=".3" stroke="#8a6a1e"/>
+          <rect x="106" y="110" width="80" height="30" rx="2" fill="#f3b43f" opacity=".3" stroke="#8a6a1e"/>
+          <rect x="192" y="110" width="88" height="30" rx="2" fill="#f3b43f" opacity=".3" stroke="#8a6a1e"/>
+          <rect x="40" y="146" width="100" height="36" rx="2" fill="#f3b43f" opacity=".3" stroke="#8a6a1e"/>
+          <rect x="146" y="146" width="134" height="36" rx="2" fill="#f3b43f" opacity=".3" stroke="#8a6a1e"/>
+          <!-- Các tem trên chi tiết (ô trắng nhỏ) -->
+          <rect x="52" y="117" width="20" height="14" rx="1" fill="#fff" stroke="#07395f"/>
+          <rect x="130" y="117" width="20" height="14" rx="1" fill="#fff" stroke="#07395f"/>
+          <rect x="220" y="117" width="20" height="14" rx="1" fill="#fff" stroke="#07395f"/>
+          <rect x="70" y="155" width="20" height="14" rx="1" fill="#fff" stroke="#07395f"/>
+          <rect x="195" y="155" width="20" height="14" rx="1" fill="#fff" stroke="#07395f"/>
+          <!-- Đầu dán tem (hình kim) -->
+          <g transform="translate(220, 60)">
+            <rect x="-14" y="0" width="28" height="30" rx="3" fill="#0b4f83" stroke="#07395f" stroke-width="2"/>
+            <rect x="-4" y="30" width="8" height="12" fill="#0b4f83"/>
+            <rect x="-10" y="42" width="20" height="4" rx="1" fill="#2a8a5a"/>
+            <circle cx="-7" cy="10" r="2" fill="#6fcf97"/>
+            <circle cx="7" cy="10" r="2" fill="#ffd878"/>
+          </g>
+          <!-- Mũi tên đầu dán di chuyển -->
+          <path d="M160,52 Q190,40 220,52" stroke="#ffd878" stroke-width="2" fill="none" stroke-dasharray="4,3" stroke-linecap="round" marker-end="url(#arrow7)"/>
+          <defs><marker id="arrow7" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffd878"/></marker></defs>
+          <!-- 3 Logo máy -->
+          <g transform="translate(30, 20)">
+            <rect x="0" y="0" width="80" height="22" rx="4" fill="#07395f" stroke="#ffd878" stroke-width="1"/>
+            <text x="40" y="15" text-anchor="middle" font-family="Inter" font-size="10" font-weight="800" fill="#ffd878">WOODTEC</text>
+          </g>
+          <g transform="translate(120, 20)">
+            <rect x="0" y="0" width="80" height="22" rx="4" fill="#07395f" stroke="#ffd878" stroke-width="1"/>
+            <text x="40" y="15" text-anchor="middle" font-family="Inter" font-size="10" font-weight="800" fill="#ffd878">NANXING</text>
+          </g>
+          <g transform="translate(210, 20)">
+            <rect x="0" y="0" width="80" height="22" rx="4" fill="#07395f" stroke="#ffd878" stroke-width="1"/>
+            <text x="40" y="15" text-anchor="middle" font-family="Inter" font-size="10" font-weight="800" fill="#ffd878">FEIKE</text>
+          </g>
+          <!-- Caption dưới -->
+          <text x="160" y="212" text-anchor="middle" font-family="Inter" font-size="10" font-weight="700" fill="rgba(255,255,255,.75)">Sinh file tem chuẩn từng hãng · 1 gói ZIP ra máy</text>
+          <!-- Phụp! -->
+          <text x="235" y="98" font-family="Inter" font-size="11" font-weight="900" fill="#ffd878">phụp!</text>
+        </svg>
+      </div>
+      <div class="slide-body">
+        <div class="slide-no">Dán tem tự động</div>
+        <h2 class="slide-title">Nối thẳng <span class="em">3 dòng máy dán tem</span></h2>
+        <div class="slide-sub">Sinh file tem đi kèm G-code đúng chuẩn từng máy — một gói ZIP mang thẳng ra xưởng, máy đọc là chạy.</div>
+        <ul class="slide-bullets">
+          <li><i class="fa-solid fa-check"></i><strong>WOODTEC · NANXING · FEIKE</strong> (máy nesting 2 mặt) — đều hỗ trợ</li>
+          <li><i class="fa-solid fa-check"></i>Tem tự <strong>tránh đè rãnh / lỗ khoan</strong>, tránh đè tem khác</li>
+          <li><i class="fa-solid fa-check"></i>Chi tiết nhỏ không vừa tem → in sẵn <strong>tem_dan_tay.pdf</strong> cho thợ dán tay</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 8: Mô phỏng quay video + loa -->
+  <section class="slide">
+    <div class="slide-bg"></div>
+    <div class="slide-inner">
+      <div class="slide-viz">
+        <svg viewBox="0 0 320 240">
+          <!-- Cửa sổ 3D simulator -->
+          <rect x="20" y="20" width="280" height="180" rx="8" fill="#0b2642" stroke="#607086" stroke-width="2"/>
+          <!-- Title bar -->
+          <rect x="20" y="20" width="280" height="22" rx="8" fill="#07192c"/>
+          <circle cx="32" cy="31" r="4" fill="#ff6b6b"/>
+          <circle cx="44" cy="31" r="4" fill="#ffd878"/>
+          <circle cx="56" cy="31" r="4" fill="#6fcf97"/>
+          <text x="160" y="35" text-anchor="middle" font-family="Inter" font-size="9" font-weight="700" fill="rgba(255,255,255,.6)">Mô phỏng 3D · DonHang_001.nc</text>
+          <!-- Phôi 3D (perspective rectangle) -->
+          <g transform="translate(160, 115)">
+            <!-- Mặt trên -->
+            <polygon points="-85,-30 70,-40 95,-10 -60,0" fill="#f3b43f" opacity=".8" stroke="#8a6a1e" stroke-width="1.5"/>
+            <!-- Mặt phải -->
+            <polygon points="70,-40 95,-10 95,10 70,-20" fill="#8a6a1e" opacity=".6"/>
+            <!-- Mặt trước -->
+            <polygon points="-85,-30 -60,0 95,10 70,-20" fill="#c29240" opacity=".7"/>
+            <!-- Rãnh cắt -->
+            <line x1="-50" y1="-15" x2="50" y2="-22" stroke="#fff" stroke-width="2" opacity=".8"/>
+            <!-- Dao router -->
+            <g transform="translate(20, -22)">
+              <rect x="-4" y="-50" width="8" height="40" fill="#607086"/>
+              <polygon points="-6,-10 6,-10 0,2" fill="#dfe7f0"/>
+              <circle cx="0" cy="0" r="3" fill="#ffd878"/>
+            </g>
+          </g>
+          <!-- Thanh thời gian -->
+          <rect x="30" y="165" width="260" height="6" rx="3" fill="rgba(255,255,255,.1)"/>
+          <rect x="30" y="165" width="90" height="6" rx="3" fill="#ffd878"/>
+          <text x="30" y="188" font-family="Inter" font-size="8" fill="rgba(255,255,255,.6)">00:42</text>
+          <text x="290" y="188" text-anchor="end" font-family="Inter" font-size="8" fill="rgba(255,255,255,.6)">02:05</text>
+          <!-- Nút REC (chấm đỏ) -->
+          <g transform="translate(260, 185)">
+            <circle cx="0" cy="0" r="10" fill="#ff4040" stroke="#fff" stroke-width="2"/>
+            <circle cx="0" cy="0" r="4" fill="#fff"/>
+          </g>
+          <!-- Badge "REC · MP4" -->
+          <g transform="translate(258, 158)">
+            <rect x="-28" y="-10" width="56" height="18" rx="9" fill="#ff4040"/>
+            <text x="0" y="3" text-anchor="middle" font-family="Inter" font-size="9" font-weight="800" fill="#fff">● REC MP4</text>
+          </g>
+          <!-- Icon loa + sóng âm -->
+          <g transform="translate(50, 220)">
+            <path d="M0,-8 L6,-8 L14,-14 L14,14 L6,8 L0,8 Z" fill="#6fcf97"/>
+            <path d="M18,-6 Q22,0 18,6" stroke="#6fcf97" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M24,-10 Q30,0 24,10" stroke="#6fcf97" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </g>
+          <text x="88" y="226" font-family="Inter" font-size="11" font-weight="800" fill="#6fcf97">+ TIẾNG MÁY THẬT</text>
+        </svg>
+      </div>
+      <div class="slide-body">
+        <div class="slide-no">Mô phỏng 3D</div>
+        <h2 class="slide-title">Xem dao chạy <span class="em">trên phôi thật</span> trước khi ra xưởng</h2>
+        <div class="slide-sub">Cửa sổ 3D hiển thị đầu dao đi từng đường, phôi bị gọt theo thời gian thực — có tiếng máy, quay được MP4 để dạy thợ hoặc gửi khách.</div>
+        <ul class="slide-bullets">
+          <li><i class="fa-solid fa-check"></i><strong>Cảnh báo dao ăn</strong> vào chi tiết khác — khoanh đỏ ngay chỗ lỗi</li>
+          <li><i class="fa-solid fa-check"></i><strong>Tiếng máy thật</strong>: động cơ đều + gỗ rào rào khi dao ăn + chọt khi cắm dao</li>
+          <li><i class="fa-solid fa-check"></i><strong>Quay MP4</strong> (H.264 + AAC) cả cửa sổ bằng 1 nút — có sẵn, không cần OBS</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 9: CNC Studio HOMAG -->
+  <section class="slide">
+    <div class="slide-bg"></div>
+    <div class="slide-inner">
+      <div class="slide-viz">
+        <svg viewBox="0 0 320 240">
+          <!-- Icon chi tiết 3D (phối cảnh ván) -->
+          <g transform="translate(160, 110)">
+            <!-- Khối 3D -->
+            <polygon points="-70,-30 50,-50 80,-30 -40,-10" fill="#f3b43f" opacity=".9" stroke="#8a6a1e" stroke-width="2"/>
+            <polygon points="50,-50 80,-30 80,30 50,10" fill="#8a6a1e" opacity=".8" stroke="#5a3d05" stroke-width="2"/>
+            <polygon points="-70,-30 -40,-10 -40,50 -70,30" fill="#c29240" opacity=".7" stroke="#8a6a1e" stroke-width="2"/>
+            <polygon points="-40,-10 50,10 50,70 -40,50" fill="#e0a550" opacity=".85" stroke="#8a6a1e" stroke-width="2"/>
+            <!-- Dao khoan ngang -->
+            <g transform="translate(60, -8)">
+              <rect x="0" y="-3" width="26" height="6" fill="#607086"/>
+              <polygon points="26,-4 32,0 26,4" fill="#dfe7f0"/>
+            </g>
+            <!-- Lỗ khoan cạnh -->
+            <circle cx="50" cy="-8" r="3" fill="#07192c"/>
+            <circle cx="50" cy="-30" r="3" fill="#07192c"/>
+            <circle cx="50" cy="14" r="3" fill="#07192c"/>
+            <!-- Rãnh xoi trên mặt -->
+            <rect x="-30" y="20" width="60" height="6" rx="2" fill="#07192c" opacity=".7"/>
+            <rect x="-30" y="32" width="40" height="6" rx="2" fill="#07192c" opacity=".7"/>
+          </g>
+          <!-- Nhãn mặt -->
+          <text x="80" y="50" font-family="Inter" font-size="9" font-weight="700" fill="#6fcf97">MẶT TRÊN</text>
+          <text x="218" y="100" font-family="Inter" font-size="9" font-weight="700" fill="#6fcf97">CẠNH</text>
+          <!-- Badge HOMAG woodWOP -->
+          <g transform="translate(160, 215)">
+            <rect x="-120" y="-14" width="240" height="28" rx="14" fill="#07395f" stroke="#ffd878" stroke-width="2"/>
+            <text x="0" y="5" text-anchor="middle" font-family="Inter" font-size="11" font-weight="800" fill="#ffd878">HOMAG woodWOP · .mpr · 5 / 6 mặt</text>
+          </g>
+          <!-- Badge góc -->
+          <g transform="translate(40, 30)">
+            <rect x="0" y="0" width="76" height="20" rx="10" fill="#ff4040"/>
+            <text x="38" y="14" text-anchor="middle" font-family="Inter" font-size="9" font-weight="800" fill="#fff">MỚI</text>
+          </g>
+        </svg>
+      </div>
+      <div class="slide-body">
+        <div class="slide-no">CNC Studio · Point to Point</div>
+        <h2 class="slide-title">Gia công <span class="em">từng chi tiết</span> — máy HOMAG 5 / 6 mặt</h2>
+        <div class="slide-sub">Có module riêng cho máy Point to Point. Xuất file .mpr chuẩn woodWOP, đầy đủ 6 mặt, hạ nền tròn, khoan ngang, chuẩn HOMAG.</div>
+        <ul class="slide-bullets">
+          <li><i class="fa-solid fa-check"></i>Cửa sổ xuất <strong>kiểu Bazis</strong>: lọc, tick, xoay, đặt mẫu tên file</li>
+          <li><i class="fa-solid fa-check"></i>Khóa mặt bằng <strong>biến woodWOP</strong> MAT1/MAT0 — thợ tick ở tab Biến</li>
+          <li><i class="fa-solid fa-check"></i>Thẻ <strong>3D</strong> xem chi tiết đầy đủ các mặt, không cần mở máy</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10: File máy cưa nhiều hãng -->
+  <section class="slide">
+    <div class="slide-bg"></div>
+    <div class="slide-inner">
+      <div class="slide-viz">
+        <svg viewBox="0 0 320 240">
+          <!-- File ZIP trung tâm -->
+          <g transform="translate(160, 115)">
+            <rect x="-28" y="-36" width="56" height="72" rx="6" fill="#ffd878" stroke="#5a3d05" stroke-width="2"/>
+            <text x="0" y="-12" text-anchor="middle" font-family="Inter" font-size="11" font-weight="900" fill="#5a3d05">ZIP</text>
+            <text x="0" y="4" text-anchor="middle" font-family="Inter" font-size="7" font-weight="700" fill="#5a3d05">.xml</text>
+            <text x="0" y="14" text-anchor="middle" font-family="Inter" font-size="7" font-weight="700" fill="#5a3d05">.CUT</text>
+            <text x="0" y="24" text-anchor="middle" font-family="Inter" font-size="7" font-weight="700" fill="#5a3d05">.ptx</text>
+            <!-- Zipper -->
+            <line x1="0" y1="-30" x2="0" y2="-22" stroke="#5a3d05" stroke-width="1"/>
+            <line x1="0" y1="-18" x2="0" y2="-14" stroke="#5a3d05" stroke-width="1"/>
+          </g>
+          <!-- 6 logo máy cưa xung quanh -->
+          <g transform="translate(40, 30)"><rect x="0" y="0" width="70" height="26" rx="4" fill="#0b4f83" stroke="#0f6fb8"/><text x="35" y="17" text-anchor="middle" font-family="Inter" font-size="10" font-weight="800" fill="#ffd878">KDT</text></g>
+          <g transform="translate(125, 20)"><rect x="0" y="0" width="70" height="26" rx="4" fill="#0b4f83" stroke="#0f6fb8"/><text x="35" y="17" text-anchor="middle" font-family="Inter" font-size="9" font-weight="800" fill="#ffd878">NANXING</text></g>
+          <g transform="translate(210, 30)"><rect x="0" y="0" width="70" height="26" rx="4" fill="#0b4f83" stroke="#0f6fb8"/><text x="35" y="17" text-anchor="middle" font-family="Inter" font-size="9" font-weight="800" fill="#ffd878">BIESSE</text></g>
+          <g transform="translate(40, 190)"><rect x="0" y="0" width="70" height="26" rx="4" fill="#0b4f83" stroke="#0f6fb8"/><text x="35" y="17" text-anchor="middle" font-family="Inter" font-size="7" font-weight="800" fill="#ffd878">SCM WinCut</text></g>
+          <g transform="translate(125, 200)"><rect x="0" y="0" width="70" height="26" rx="4" fill="#0b4f83" stroke="#0f6fb8"/><text x="35" y="17" text-anchor="middle" font-family="Inter" font-size="6" font-weight="800" fill="#ffd878">SCM Maestro</text></g>
+          <g transform="translate(210, 190)"><rect x="0" y="0" width="70" height="26" rx="4" fill="#0b4f83" stroke="#0f6fb8"/><text x="35" y="17" text-anchor="middle" font-family="Inter" font-size="10" font-weight="800" fill="#ffd878">HOMAG</text></g>
+          <!-- Đường kẻ nối -->
+          <path d="M100,56 L148,95" stroke="#ffd878" stroke-width="1.5" fill="none" opacity=".6"/>
+          <path d="M160,52 L160,74" stroke="#ffd878" stroke-width="1.5" fill="none" opacity=".6"/>
+          <path d="M220,56 L172,95" stroke="#ffd878" stroke-width="1.5" fill="none" opacity=".6"/>
+          <path d="M110,186 L150,140" stroke="#ffd878" stroke-width="1.5" fill="none" opacity=".6"/>
+          <path d="M160,196 L160,155" stroke="#ffd878" stroke-width="1.5" fill="none" opacity=".6"/>
+          <path d="M210,186 L170,140" stroke="#ffd878" stroke-width="1.5" fill="none" opacity=".6"/>
+          <text x="160" y="80" text-anchor="middle" font-family="Inter" font-size="9" font-weight="800" fill="#6fcf97">6 HÃNG MÁY CƯA</text>
+        </svg>
+      </div>
+      <div class="slide-body">
+        <div class="slide-no">Cutting Studio · Panel Saw</div>
+        <h2 class="slide-title">File cắt sẵn cho <span class="em">6 hãng máy cưa</span></h2>
+        <div class="slide-sub">Không bị khoá hãng. Xuất file đúng chuẩn từng máy cưa Panel Saw, một gói ZIP sẵn sàng mang ra xưởng.</div>
+        <ul class="slide-bullets">
+          <li><i class="fa-solid fa-check"></i><strong>KDT</strong> (.xml) · <strong>Nanxing</strong> (.CUT) · <strong>Biesse / Selco</strong> (.xml CutList)</li>
+          <li><i class="fa-solid fa-check"></i><strong>SCM WinCut</strong> · <strong>SCM Maestro Cut</strong> · <strong>HOMAG</strong> (.ptx)</li>
+          <li><i class="fa-solid fa-check"></i>Tấm giống hệt <strong>tự gộp × n</strong>, tem BMP sinh nhanh, PDF sơ đồ đầy đủ</li>
+          <li><i class="fa-solid fa-check"></i>Mô phỏng máy cưa 2D có <strong>loa tiếng lưỡi cưa</strong> + logo hãng máy trên sơ đồ</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 11: Project tự đủ -->
+  <section class="slide">
+    <div class="slide-bg"></div>
+    <div class="slide-inner">
+      <div class="slide-viz">
+        <svg viewBox="0 0 320 240">
+          <!-- Laptop A -->
+          <g transform="translate(55, 95)">
+            <polygon points="-38,0 38,0 42,30 -42,30" fill="#607086" stroke="#2a3745" stroke-width="1.5"/>
+            <rect x="-35" y="-50" width="70" height="50" rx="3" fill="#0b2642" stroke="#2a3745" stroke-width="1.5"/>
+            <rect x="-30" y="-46" width="60" height="42" rx="1" fill="#0f6fb8" opacity=".3"/>
+            <!-- File bên trong màn hình -->
+            <rect x="-14" y="-32" width="28" height="22" rx="2" fill="#ffd878"/>
+            <text x="0" y="-19" text-anchor="middle" font-family="Inter" font-size="7" font-weight="800" fill="#5a3d05">.m3proj</text>
+            <text x="0" y="22" text-anchor="middle" font-family="Inter" font-size="8" font-weight="700" fill="rgba(255,255,255,.7)">Máy A</text>
+          </g>
+          <!-- Mũi tên + USB -->
+          <g transform="translate(160, 110)">
+            <!-- File -->
+            <g>
+              <rect x="-18" y="-24" width="36" height="48" rx="4" fill="#ffd878" stroke="#5a3d05" stroke-width="2"/>
+              <text x="0" y="-8" text-anchor="middle" font-family="Inter" font-size="8" font-weight="900" fill="#5a3d05">.m3proj</text>
+              <!-- Icon bên trong -->
+              <rect x="-13" y="-2" width="26" height="4" rx="1" fill="#5a3d05" opacity=".4"/>
+              <rect x="-13" y="4" width="26" height="4" rx="1" fill="#5a3d05" opacity=".4"/>
+              <rect x="-13" y="10" width="20" height="4" rx="1" fill="#5a3d05" opacity=".4"/>
+              <rect x="-13" y="16" width="26" height="4" rx="1" fill="#5a3d05" opacity=".4"/>
+            </g>
+            <text x="0" y="48" text-anchor="middle" font-family="Inter" font-size="8" font-weight="700" fill="rgba(255,255,255,.7)">tự đủ · 1 file</text>
+          </g>
+          <!-- Laptop B -->
+          <g transform="translate(265, 95)">
+            <polygon points="-38,0 38,0 42,30 -42,30" fill="#607086" stroke="#2a3745" stroke-width="1.5"/>
+            <rect x="-35" y="-50" width="70" height="50" rx="3" fill="#0b2642" stroke="#6fcf97" stroke-width="2"/>
+            <rect x="-30" y="-46" width="60" height="42" rx="1" fill="#6fcf97" opacity=".3"/>
+            <!-- OK -->
+            <circle cx="0" cy="-26" r="13" fill="#6fcf97"/>
+            <path d="M-5,-27 L-1,-23 L6,-30" stroke="#07192c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <text x="0" y="22" text-anchor="middle" font-family="Inter" font-size="8" font-weight="700" fill="#6fcf97">Máy B · không mất gì</text>
+          </g>
+          <!-- Mũi tên -->
+          <path d="M100,100 L135,100" stroke="#ffd878" stroke-width="2" fill="none" marker-end="url(#arrow11a)" stroke-dasharray="3,2"/>
+          <path d="M185,100 L220,100" stroke="#6fcf97" stroke-width="2" fill="none" marker-end="url(#arrow11b)" stroke-dasharray="3,2"/>
+          <defs>
+            <marker id="arrow11a" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffd878"/></marker>
+            <marker id="arrow11b" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6fcf97"/></marker>
+          </defs>
+          <!-- Dòng chi tiết -->
+          <g transform="translate(160, 195)">
+            <rect x="-120" y="-16" width="240" height="32" rx="16" fill="rgba(111,207,151,.15)" stroke="#6fcf97"/>
+            <text x="0" y="-2" text-anchor="middle" font-family="Inter" font-size="9" font-weight="800" fill="#6fcf97">bản vẽ · sơ đồ · cấu hình máy · mốc xuất</text>
+            <text x="0" y="10" text-anchor="middle" font-family="Inter" font-size="8" font-weight="700" fill="rgba(255,255,255,.7)">— đều trong 1 file —</text>
+          </g>
+        </svg>
+      </div>
+      <div class="slide-body">
+        <div class="slide-no">Mang đi · Cộng tác</div>
+        <h2 class="slide-title">File <code>.m3proj</code> <span class="em">tự đủ</span> — chỉ 1 file duy nhất</h2>
+        <div class="slide-sub">Mang project từ máy này sang máy khác chỉ cần 1 file. Bên trong là gói ZIP đầy đủ bản vẽ gốc, sơ đồ, cấu hình máy, mốc xuất.</div>
+        <ul class="slide-bullets">
+          <li><i class="fa-solid fa-check"></i>Cài đặt <strong>thuộc dự án</strong>: mở ra không ghi đè cài đặt máy đang có</li>
+          <li><i class="fa-solid fa-check"></i>Sơ đồ Xếp ván / Cắt ván <strong>lưu trong gói</strong> — mở lại thấy đúng y nguyên</li>
+          <li><i class="fa-solid fa-check"></i>Theo dõi <strong>mốc xuất</strong> theo chi tiết: lần sau xuất gói, biết chi tiết nào đã ra máy</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 12: Outro -->
+  <section class="slide cover outro">
+    <div class="slide-bg"></div>
+    <div class="slide-inner">
+      <div class="slide-body">
+        <div class="slide-logo">
+          <div class="slide-logo-mark"><i class="fa-solid fa-cubes-stacked"></i></div>
+        </div>
+        <h1>Sẵn sàng<span class="brand">dùng thử?</span></h1>
+        <div class="slide-sub">Woodsoft Studio V0.1.17 · Mọi nguồn dữ liệu · Một lần cắt · Một file ZIP ra máy</div>
+        <div class="cta-row">
+          <a class="cta-btn" href="https://woodsoft.vn/optimizers/login" target="_blank" rel="noreferrer"><i class="fa-solid fa-user-plus"></i> Đăng ký tài khoản Woodsoft</a>
+          <a class="cta-btn outline" href="woodsoft-studio.html"><i class="fa-solid fa-arrow-left"></i> Trang giới thiệu đầy đủ</a>
+        </div>
+        <div style="margin-top:28px;font-size:.9rem;opacity:.65">Hotline <b>035 615 1084</b> · <b>anhltv@woodsoft.vn</b> · <b>woodsoft.vn</b></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="hint"><span><kbd>←</kbd> <kbd>→</kbd> chuyển slide</span><span><kbd>Space</kbd> tạm dừng</span><span><kbd>M</kbd> nhạc</span><span><kbd>F</kbd> toàn màn hình</span><span><kbd>Esc</kbd> thoát</span></div>
+
+<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const TOTAL = slides.length;
+const SLIDE_MS = 7000;
+let idx = 0, playing = true, tickId = null;
+const bar = document.getElementById('progressBar');
+const counter = document.getElementById('counter');
+const btnPause = document.getElementById('btnPause');
+const pauseIcon = document.getElementById('pauseIcon');
+const btnFs = document.getElementById('btnFullscreen');
+
+function show(n){
+  slides[idx].classList.remove('active');
+  slides[idx].classList.add('prev');
+  idx = (n + TOTAL) % TOTAL;
+  slides[idx].classList.add('active');
+  setTimeout(()=>slides.forEach(s=>{ if(s!==slides[idx]) s.classList.remove('prev'); }), 50);
+  counter.textContent = (idx+1) + ' / ' + TOTAL;
+  resetBar();
+}
+let barStart = 0;
+function resetBar(){ barStart = performance.now(); bar.style.width = '0%'; }
+function tickBar(t){
+  if(!playing) { requestAnimationFrame(tickBar); return; }
+  const pct = Math.min(100, (t - barStart) / SLIDE_MS * 100);
+  bar.style.width = pct + '%';
+  if(pct >= 100){ show(idx + 1); }
+  requestAnimationFrame(tickBar);
+}
+requestAnimationFrame(tickBar);
+resetBar();
+
+function setPlaying(p){
+  playing = p;
+  pauseIcon.className = p ? 'fa-solid fa-pause' : 'fa-solid fa-play';
+  if(p) barStart = performance.now() - (parseFloat(bar.style.width)/100 * SLIDE_MS);
+}
+
+document.getElementById('btnPrev').onclick = () => show(idx - 1);
+document.getElementById('btnNext').onclick = () => show(idx + 1);
+btnPause.onclick = () => setPlaying(!playing);
+btnFs.onclick = () => {
+  if(!document.fullscreenElement) document.documentElement.requestFullscreen();
+  else document.exitFullscreen();
+};
+
+document.addEventListener('keydown', e => {
+  if(e.key === 'ArrowLeft') show(idx - 1);
+  else if(e.key === 'ArrowRight') show(idx + 1);
+  else if(e.key === ' '){ e.preventDefault(); setPlaying(!playing); }
+  else if(e.key === 'f' || e.key === 'F') btnFs.click();
+  else if(e.key === 'Escape' && document.fullscreenElement) document.exitFullscreen();
+});
+
+// Click trên slide: dừng/chạy
+document.getElementById('stage').addEventListener('click', e => {
+  if(e.target.closest('a,button')) return;
+  setPlaying(!playing);
+});
+
+// ----- Nhạc nền Canon in D (Pachelbel) - tổng hợp bằng Web Audio API -----
+// Melody cổ điển du dương, piano arpeggio nhẹ, không lời, không bản quyền.
+// 8 hợp âm lặp lại: D - A - Bm - F#m - G - D - G - A, mỗi hợp âm 2 giây = 16s / vòng.
+// Mỗi hợp âm: 1 note trầm + 4 note arpeggio treble (0.5s/note).
+let audioCtx = null, musicOn = false, masterGain = null, loopTimer = null;
+const btnMusic = document.getElementById('btnMusic');
+const musicIcon = document.getElementById('musicIcon');
+
+// 8 hợp âm của Canon in D
+const CANON = [
+  { bass: 73.42,  arp: [293.66, 369.99, 440.00, 587.33] }, // D  : D2 + D4 F#4 A4 D5
+  { bass: 110.00, arp: [277.18, 329.63, 440.00, 554.37] }, // A  : A2 + C#4 E4 A4 C#5
+  { bass: 123.47, arp: [293.66, 369.99, 493.88, 587.33] }, // Bm : B2 + D4 F#4 B4 D5
+  { bass: 92.50,  arp: [277.18, 369.99, 440.00, 554.37] }, // F#m: F#2 + C#4 F#4 A4 C#5
+  { bass: 98.00,  arp: [293.66, 392.00, 493.88, 587.33] }, // G  : G2 + D4 G4 B4 D5
+  { bass: 73.42,  arp: [293.66, 369.99, 440.00, 587.33] }, // D
+  { bass: 98.00,  arp: [293.66, 392.00, 493.88, 587.33] }, // G
+  { bass: 110.00, arp: [277.18, 329.63, 440.00, 554.37] }, // A
+];
+const BAR_S = 2.0;      // 2 giây / hợp âm
+const LOOP_S = BAR_S * CANON.length; // 16s / vòng
+
+function initAudio(){
+  if(audioCtx) return;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  audioCtx = new AC();
+  masterGain = audioCtx.createGain();
+  masterGain.gain.value = 0;
+  // Lowpass lọc tiếng cho mềm, chỉ cho treble vừa đủ
+  const lp = audioCtx.createBiquadFilter();
+  lp.type = 'lowpass';
+  lp.frequency.value = 2200;
+  lp.Q.value = 0.4;
+  masterGain.connect(lp).connect(audioCtx.destination);
+}
+
+// Chơi 1 note có envelope ADSR giống piano (attack nhanh, decay dài)
+function playNote(freq, startTime, duration, peak, wave){
+  if(!audioCtx) return;
+  const osc = audioCtx.createOscillator();
+  osc.type = wave || 'sine';
+  osc.frequency.value = freq;
+  const g = audioCtx.createGain();
+  g.gain.setValueAtTime(0.0001, startTime);
+  g.gain.exponentialRampToValueAtTime(peak, startTime + 0.04);           // attack
+  g.gain.exponentialRampToValueAtTime(peak * 0.4, startTime + 0.2);      // decay
+  g.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);     // release dài
+  osc.connect(g).connect(masterGain);
+  osc.start(startTime);
+  osc.stop(startTime + duration + 0.05);
+}
+
+function scheduleBar(startTime, idx){
+  const c = CANON[idx];
+  // Bass: nốt trầm ngân cả bar (2s)
+  playNote(c.bass, startTime, BAR_S + 0.15, 0.09, 'triangle');
+  playNote(c.bass * 2, startTime, BAR_S + 0.15, 0.04, 'sine'); // octave trên nhẹ
+  // Arpeggio: 4 note treble, mỗi note 0.5s
+  const step = BAR_S / c.arp.length;
+  c.arp.forEach((f, i) => {
+    playNote(f, startTime + i * step, step * 1.6, 0.055, 'sine');
+  });
+}
+
+function scheduleLoop(){
+  if(!musicOn || !audioCtx) return;
+  const t0 = audioCtx.currentTime + 0.1;
+  for(let i = 0; i < CANON.length; i++){
+    scheduleBar(t0 + i * BAR_S, i);
+  }
+  // Xếp hàng vòng lặp kế tiếp, trừ 0.3s buffer để seamless
+  loopTimer = setTimeout(scheduleLoop, (LOOP_S - 0.3) * 1000);
+}
+
+function fadeMusic(target, seconds){
+  if(!masterGain) return;
+  const t = audioCtx.currentTime;
+  masterGain.gain.cancelScheduledValues(t);
+  masterGain.gain.setValueAtTime(masterGain.gain.value, t);
+  masterGain.gain.linearRampToValueAtTime(target, t + seconds);
+}
+
+function toggleMusic(){
+  initAudio();
+  if(audioCtx.state === 'suspended') audioCtx.resume();
+  musicOn = !musicOn;
+  if(musicOn){
+    fadeMusic(0.9, 2.0);  // masterGain lên 0.9 (volume thật nằm trong peak từng note)
+    scheduleLoop();
+    musicIcon.className = 'fa-solid fa-volume-high';
+    btnMusic.style.color = '#ffd878';
+  } else {
+    fadeMusic(0, 1.5);
+    clearTimeout(loopTimer);
+    musicIcon.className = 'fa-solid fa-volume-xmark';
+    btnMusic.style.color = '';
+  }
+}
+
+btnMusic.addEventListener('click', toggleMusic);
+document.addEventListener('keydown', e => {
+  if(e.key === 'm' || e.key === 'M') toggleMusic();
+});
+</script>
+</body>
+</html>

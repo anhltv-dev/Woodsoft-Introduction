@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="description" content="Woodsoft Studio - phần mềm Windows tổng hợp cho xưởng gỗ và CNC: xếp ván Nesting, cắt ván Panel Saw, gia công từng chi tiết HOMAG, điều phối NestSaw Gateway, mô phỏng G-code, dán tem tự động."/>
+<title>Woodsoft Studio | Phần mềm xưởng gỗ · CNC · Nesting · Panel Saw</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{
+  --bg:#f4f7fb;
+  --surface:#ffffff;
+  --surface-2:#f8fbfe;
+  --text:#172235;
+  --muted:#607086;
+  --line:#dfe7f0;
+  --primary:#0f6fb8;
+  --primary-dark:#0b4f83;
+  --primary-deep:#07395f;
+  --soft:#eaf4fb;
+  --accent:#f3b43f;
+  --accent-soft:#fff6df;
+  --success:#178a63;
+  --success-soft:#e9f7f2;
+  --danger:#d65745;
+  --shadow:0 18px 50px rgba(15,45,75,.10);
+  --shadow-sm:0 8px 24px rgba(15,45,75,.07);
+  --radius:22px;
+  --radius-sm:15px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{
+  margin:0;
+  font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 8% 0%,rgba(15,111,184,.10),transparent 28%),
+    radial-gradient(circle at 94% 12%,rgba(243,180,63,.09),transparent 22%),
+    var(--bg);
+  line-height:1.65;
+}
+a{color:inherit}
+
+.home-btn{
+  position:fixed;top:20px;right:20px;z-index:1000;
+  display:inline-flex;align-items:center;gap:10px;
+  padding:12px 20px;border-radius:999px;text-decoration:none;color:#fff;
+  font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  background:linear-gradient(135deg, #0f6fb8, #0b4f83 60%, #09395d);
+  border:1px solid rgba(255,255,255,.3);
+  box-shadow:0 12px 30px rgba(11,79,131,.28);
+  transition:transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+.home-btn:hover{transform:translateY(-2px);box-shadow:0 18px 36px rgba(11,79,131,.34);filter:brightness(1.04)}
+.home-btn::before{content:"🏠";font-size:18px;line-height:1}
+
+.page-shell{max-width:1240px;margin:0 auto;padding:32px 24px 12px}
+
+.hero{
+  position:relative;overflow:hidden;
+  border-radius:30px;padding:46px 46px 44px;
+  background:linear-gradient(130deg,#07395f 0%,#0b568d 52%,#0f6fb8 100%);
+  color:#fff;box-shadow:0 22px 60px rgba(7,57,95,.22);
+}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero:before{width:440px;height:440px;right:-145px;top:-220px;background:rgba(255,255,255,.07)}
+.hero:after{width:300px;height:300px;left:-175px;bottom:-215px;border:1px solid rgba(255,255,255,.10)}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(480px,1.1fr);gap:44px;align-items:center}
+.hero-copy{min-width:0;padding:2px 0}
+.hero-badge{display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.10);border-radius:999px;font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.hero-product{display:flex;align-items:center;gap:11px;margin:24px 0 10px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.22);font-size:1.12rem;font-weight:800;color:#fff;letter-spacing:-.01em;max-width:560px}
+.hero-product-icon{width:38px;height:38px;display:grid;place-items:center;flex:0 0 auto;border-radius:8px;border:1px solid rgba(255,255,255,.42);background:rgba(5,48,83,.30);color:#ffd878;font-size:.92rem}
+.hero-version{display:inline-block;padding:3px 10px;margin-left:8px;border-radius:999px;background:rgba(255,216,120,.18);color:#ffe09a;font-size:.68rem;font-weight:800;letter-spacing:.06em}
+.hero h1{margin:14px 0 18px;color:#ffe09a;font-size:clamp(2rem,3.3vw,3.25rem);line-height:1.04;letter-spacing:-.034em;text-transform:uppercase;max-width:620px}
+.hero p{margin:0 0 13px;color:rgba(255,255,255,.86);font-size:1rem;line-height:1.72;max-width:600px}
+.hero p strong{color:#fff}
+.hero-note{margin-top:19px;display:inline-flex;gap:10px;align-items:center;font-weight:800;color:#fff;background:rgba(3,30,52,.28);border:1px solid rgba(255,255,255,.13);padding:10px 14px;border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.hero-note i{color:#ffd878}
+
+.hero-media{position:relative;min-width:0}
+.hero-media-glow{position:absolute;z-index:0;inset:-18px;border-radius:34px;background:radial-gradient(120% 130% at 22% 10%,rgba(255,216,120,.20),transparent 55%),radial-gradient(90% 110% at 90% 100%,rgba(255,255,255,.14),transparent 50%);filter:blur(2px);pointer-events:none}
+.hero-image-frame{position:relative;z-index:1;aspect-ratio:16/10;overflow:hidden;border-radius:20px;border:1px solid rgba(255,255,255,.5);background:#f4f7fb;box-shadow:0 30px 64px rgba(1,25,45,.36),0 0 0 8px rgba(255,255,255,.06),inset 0 1px 0 rgba(255,255,255,.5)}
+.hero-screenshot{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center center;background:#fff}
+.hero-image-frame:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:20px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.hero-media-chip{position:absolute;z-index:3;right:14px;top:14px;max-width:calc(100% - 28px);display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;background:rgba(8,20,36,.5);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.02em;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.hero-media-chip i{color:#6fcf97;flex:0 0 auto}
+.hero-media-label{position:absolute;z-index:3;left:16px;bottom:14px;display:flex;align-items:center;gap:9px;padding:10px 14px;border-radius:12px;background:rgba(5,36,60,.55);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:.76rem;font-weight:800;letter-spacing:.02em;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.hero-media-label i{color:#ffd878}
+
+.section{margin:24px 0;padding:40px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+.section-head{display:flex;gap:17px;align-items:flex-start;margin-bottom:24px}
+.section-no{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;flex:0 0 auto;background:linear-gradient(145deg,var(--primary),var(--primary-dark));color:#fff;font-weight:900;box-shadow:0 9px 20px rgba(15,111,184,.20)}
+.section-eyebrow{font-size:.76rem;font-weight:850;letter-spacing:.105em;text-transform:uppercase;color:var(--primary);margin:1px 0 5px}
+h1,h2{text-wrap:balance}
+h2{margin:0;color:var(--text);font-size:clamp(1.55rem,3vw,2.15rem);line-height:1.18;letter-spacing:-.025em}
+h3{margin:0 0 8px;font-size:1.03rem;color:var(--text)}
+p{color:var(--muted);margin:0 0 14px;font-size:.99rem;line-height:1.78}
+.lead{font-size:1.08rem;color:#40536a;max-width:950px}
+strong{color:#24364b}
+.section-pill{display:inline-flex;align-items:center;gap:9px;padding:10px 18px;border-radius:999px;background:var(--primary-dark);color:#fff;font-size:.8rem;font-weight:850;letter-spacing:.07em;text-transform:uppercase;margin-bottom:18px}
+.section-pill i{color:#ffd878}
+
+/* Module grid - không ảnh, icon-first */
+.module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.module-card{border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:var(--shadow-sm);transition:.2s ease;padding:22px 20px 20px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.module-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.module-card::after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(15,111,184,.08),transparent 70%);pointer-events:none}
+.module-head{display:flex;align-items:center;gap:14px;margin-bottom:12px;position:relative;z-index:1}
+.module-icon{width:60px;height:60px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;background:#fff;border:1px solid var(--line);padding:6px;box-shadow:0 8px 18px rgba(15,111,184,.14)}
+.module-icon img{width:100%;height:100%;object-fit:contain;display:block}
+.module-icon.hub{background:linear-gradient(145deg,#fff8e8,#fff);border-color:#f3c870}
+.module-title{font-size:1.05rem;font-weight:800;color:var(--text);line-height:1.2}
+.module-sub{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.module-body{position:relative;z-index:1}
+.module-body p{font-size:.9rem;margin:0 0 10px;line-height:1.6}
+.module-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.module-tag{font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--primary-dark);border:1px solid #cfe5f4}
+
+/* Highlight grid - icon list 2 cột */
+.highlight-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.highlight-item{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:15px;background:var(--surface-2);border:1px solid var(--line);transition:.2s ease}
+.highlight-item:hover{background:#f0f7fc;border-color:#c9dcec}
+.highlight-icon{width:42px;height:42px;flex:0 0 auto;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#eaf4fb);color:var(--primary-dark);font-size:1.02rem;border:1px solid var(--line)}
+.highlight-body h3{font-size:.98rem;margin:0 0 3px}
+.highlight-body p{font-size:.86rem;margin:0;line-height:1.55;color:var(--muted)}
+
+/* Pipeline - luồng dữ liệu */
+.pipeline{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:18px}
+.pipe-step{display:flex;flex-direction:column;align-items:center;gap:7px;width:110px;text-align:center}
+.pipe-icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,var(--primary),var(--primary-dark));color:#fff;font-size:1.08rem;box-shadow:0 8px 18px rgba(15,111,184,.22)}
+.pipe-label{font-size:.78rem;font-weight:800;color:var(--primary-dark);line-height:1.3}
+.pipe-arrow{color:var(--primary);opacity:.45;font-size:.85rem}
+
+.core-section{position:relative;overflow:hidden;background:linear-gradient(145deg,#0b4f83,#07395f);color:#fff;border:0;box-shadow:0 20px 50px rgba(7,57,95,.20)}
+.core-section:after{content:"";position:absolute;right:-100px;bottom:-160px;width:360px;height:360px;border-radius:50%;border:55px solid rgba(255,255,255,.035)}
+.core-section .section-no{background:#fff;color:var(--primary-dark)}
+.core-section .section-eyebrow{color:#9dd4f7}.core-section h2,.core-section strong{color:#fff}.core-section p{color:#d1e2ef}
+.value-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.value-item{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:15px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#e5f1f8;font-size:.93rem;font-weight:700;transition:.2s ease}
+.value-item:hover{background:rgba(255,255,255,.13);transform:translateY(-2px);border-color:rgba(255,255,255,.22)}
+.value-icon{width:44px;height:44px;flex:0 0 auto;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#ffe7a9,var(--accent));color:#5a3d05;font-size:1.08rem;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+
+.final-section{text-align:center;padding:44px 38px}
+.final-section .section-eyebrow{margin-bottom:7px}
+.final-section h2{max-width:900px;margin:0 auto 16px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.final-statement{margin:26px auto 22px;max-width:980px;padding:22px 26px;border-radius:17px;background:linear-gradient(130deg,var(--soft),#f7fbff);border:1px solid #d5e8f5;color:var(--primary-dark);font-size:1.18rem;font-weight:900;line-height:1.55}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:12px}
+.cta-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;text-decoration:none;font-weight:800;letter-spacing:.02em;font-size:.94rem;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+.cta-btn.primary{color:#fff;background:linear-gradient(135deg,#0f6fb8,#0b4f83);box-shadow:0 12px 30px rgba(11,79,131,.28)}
+.cta-btn.outline{color:var(--primary-dark);background:#fff;border:1px solid #cfe0ee;box-shadow:var(--shadow-sm)}
+.cta-btn:hover{transform:translateY(-2px);filter:brightness(1.04);box-shadow:0 18px 36px rgba(11,79,131,.3)}
+
+.woodsoft-footer{max-width:1200px;margin:38px auto 0;padding:14px 20px;background:rgba(255,255,255,.9);border:1px solid rgba(148,163,184,.25);border-radius:999px;box-shadow:0 8px 20px rgba(15,23,42,.05)}
+.woodsoft-footer-inner{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;min-height:32px}
+.footer-logo{display:block;height:28px;width:auto}
+.copyright{color:var(--muted);font-size:.92rem;font-weight:600;letter-spacing:.02em}
+.social-links{display:flex;align-items:center;gap:10px}
+.social-links a{display:inline-flex;align-items:center;justify-content:center;width:33px;height:33px;border-radius:50%;color:#fff;background:linear-gradient(135deg,#0f6fb8,#0b4f83);box-shadow:0 8px 18px rgba(11,79,131,.18);transition:transform .18s ease,box-shadow .18s ease}
+.social-links a:hover{transform:translateY(-2px);box-shadow:0 12px 20px rgba(11,79,131,.22)}
+.social-links a i{font-size:.95rem}
+
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}.reveal.visible{opacity:1;transform:none}
+
+@media(max-width:1080px){
+  .hero{padding:38px 32px 34px}
+  .hero-grid{grid-template-columns:1fr;gap:28px}
+  .hero-image-frame{aspect-ratio:16/10}
+  .module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+  .page-shell{padding:18px 14px}
+  .home-btn{top:12px;right:12px;padding:9px 14px;font-size:13px}
+  .hero{padding:30px 20px 22px;border-radius:22px}
+  .hero-product{margin:20px 0 10px;font-size:1.02rem;flex-wrap:wrap}
+  .hero p{font-size:.94rem;line-height:1.62}
+  .hero-image-frame{border-radius:14px;aspect-ratio:16/11}
+  .hero-media-chip{display:none}
+  .hero-media-label{left:10px;bottom:10px;font-size:.68rem;padding:8px 10px}
+  .section{padding:27px 20px;margin:16px 0;border-radius:18px}
+  .section-head{gap:12px}
+  .section-no{width:41px;height:41px;border-radius:12px}
+  .module-grid{grid-template-columns:1fr}
+  .highlight-grid{grid-template-columns:1fr}
+  .value-grid{grid-template-columns:1fr}
+  .final-section{padding:30px 18px}
+  .final-statement{font-size:1rem;padding:18px}
+  .pipe-step{width:90px}
+  .pipe-icon{width:44px;height:44px;border-radius:12px;font-size:.96rem}
+  .pipe-label{font-size:.72rem}
+}
+</style>
+</head>
+<body>
+
+<a class="home-btn" href="index.html" aria-label="Về trang chủ">HOME</a>
+
+<main class="page-shell">
+
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="hero-badge"><i class="fa-solid fa-desktop"></i> Phần mềm Windows cho xưởng gỗ · CNC</div>
+        <div class="hero-product">
+          <span class="hero-product-icon"><i class="fa-solid fa-cubes"></i></span>
+          <span>Woodsoft Studio</span>
+          <span class="hero-version">V0.1.17 · 01/12/2026</span>
+        </div>
+        <h1>Mọi nguồn dữ liệu · Một lần cắt · Một file ZIP ra máy</h1>
+        <p><strong>Woodsoft Studio</strong> là phần mềm desktop tổng hợp của Woodsoft, chạy ngoại tuyến trên máy tính xưởng. Một phần mềm — nhiều module — đi xuyên suốt từ nhận dữ liệu thiết kế đến xuất file sang mọi loại máy CNC, Panel Saw, Point to Point.</p>
+        <p>Người dựng dùng Bazis, SketchUp, Polyboard hay chỉ có bảng Excel đều cùng xuất về một bảng chi tiết. Phần mềm tự <strong>xếp ván</strong>, <strong>sinh G-code</strong>, <strong>dán tem tự động</strong> và <strong>mô phỏng 3D</strong> trước khi chạy máy thật.</p>
+        <div class="hero-note"><i class="fa-solid fa-bullseye"></i> Tự động khi cần · Chủ động khi muốn</div>
+        <a href="woodsoft-studio-whatsnew.html" style="display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:11px 20px;border-radius:999px;background:linear-gradient(135deg,#ffe09a,#f3b43f);color:#5a3d05;text-decoration:none;font-weight:800;letter-spacing:.02em;font-size:.9rem;box-shadow:0 12px 26px rgba(243,180,63,.3);transition:transform .2s ease"><i class="fa-solid fa-circle-play"></i> Xem nhanh "Điểm đặc sắc" · 90 giây</a>
+      </div>
+      <div class="hero-media" aria-label="Màn hình chính Woodsoft Studio">
+        <div class="hero-image-frame">
+          <img class="hero-screenshot" src="images/woodsoft-studio/home.png" alt="Màn hình chính Woodsoft Studio - 4 module Nesting Studio, ReCUT Details, Cutting Studio, Smart Reporter">
+          <div class="hero-media-chip"><i class="fa-solid fa-circle-check"></i> V0.1.17 · Màn hình chính thực tế</div>
+          <div class="hero-media-label"><i class="fa-solid fa-desktop"></i> Woodsoft Studio · Smart Automation · Your Control</div>
+        </div>
+        <div class="hero-media-glow" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" id="modules">
+    <div class="section-head">
+      <div class="section-no">1</div>
+      <div>
+        <div class="section-eyebrow">Kiến trúc module</div>
+        <h2>Một phần mềm, 6 module công việc</h2>
+      </div>
+    </div>
+    <p class="lead">Mở Woodsoft Studio lên: trung tâm là <strong>NestSaw Gateway</strong> điều phối. Hai Studio chính Nesting và Cutting nằm song song. Bên dưới là các công cụ phụ trợ: CNC từng chi tiết, ReCUT, Smart Reporter, và 2 Simulator mô phỏng G-code.</p>
+
+    <div class="module-grid">
+      <article class="module-card">
+        <div class="module-head">
+          <div class="module-icon hub"><img src="images/woodsoft-studio/icon_gateway.png" alt="NestSaw Gateway"></div>
+          <div>
+            <div class="module-title">NestSaw Gateway</div>
+            <div class="module-sub">Trung tâm điều phối</div>
+          </div>
+        </div>
+        <div class="module-body">
+          <p>Phân luồng chi tiết sang Nesting hay Cutting, điều độ máy, dự toán. Nhìn toàn cảnh đơn hàng trước khi giao xuống xưởng.</p>
+          <div class="module-tags">
+            <span class="module-tag">Phân luồng</span>
+            <span class="module-tag">Điều độ</span>
+            <span class="module-tag">Dự toán</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="module-card">
+        <div class="module-head">
+          <div class="module-icon"><img src="images/woodsoft-studio/icon_nesting.png" alt="Nesting Studio"></div>
+          <div>
+            <div class="module-title">Nesting Studio</div>
+            <div class="module-sub">Xếp ván CNC</div>
+          </div>
+        </div>
+        <div class="module-body">
+          <p>Xếp ván tự động theo biên dạng thật (MaxRects + NFP), chi tiết cong lồng vào lỗ khoét. Chỉnh tay chèn bổ sung vào phần dư. Hiệu suất thường trên 95%.</p>
+          <div class="module-tags">
+            <span class="module-tag">Biên dạng cong</span>
+            <span class="module-tag">Xếp tự động</span>
+            <span class="module-tag">Chèn bổ sung</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="module-card">
+        <div class="module-head">
+          <div class="module-icon"><img src="images/woodsoft-studio/icon_cutting.png" alt="Cutting Studio"></div>
+          <div>
+            <div class="module-title">Cutting Studio</div>
+            <div class="module-sub">Cắt ván Panel Saw</div>
+          </div>
+        </div>
+        <div class="module-body">
+          <p>Sinh sơ đồ cắt cưa guillotine, tối ưu dải dư, xuất file cho nhiều hãng máy: KDT, Nanxing, Biesse, SCM, HOMAG. Tấm giống hệt gộp tự động × n.</p>
+          <div class="module-tags">
+            <span class="module-tag">KDT</span>
+            <span class="module-tag">Nanxing</span>
+            <span class="module-tag">Biesse</span>
+            <span class="module-tag">SCM · HOMAG</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="module-card">
+        <div class="module-head">
+          <div class="module-icon"><img src="images/woodsoft-studio/icon_cnc.png" alt="CNC Studio"></div>
+          <div>
+            <div class="module-title">CNC Studio</div>
+            <div class="module-sub">Gia công từng chi tiết</div>
+          </div>
+        </div>
+        <div class="module-body">
+          <p>Xuất file .mpr HOMAG woodWOP cho máy 5 mặt / 6 mặt / khoan ngang Point to Point. Xem 3D chi tiết trước khi xuất.</p>
+          <div class="module-tags">
+            <span class="module-tag">HOMAG</span>
+            <span class="module-tag">5/6 mặt</span>
+            <span class="module-tag">Xem 3D</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="module-card">
+        <div class="module-head">
+          <div class="module-icon"><img src="images/woodsoft-studio/icon_recut.png" alt="ReCUT Details"></div>
+          <div>
+            <div class="module-title">ReCUT Details</div>
+            <div class="module-sub">Chi tiết cắt lại</div>
+          </div>
+        </div>
+        <div class="module-body">
+          <p>Xử lý nhanh chi tiết bị lỗi cần làm lại: in tem, sửa vân, bản vẽ 2D, xuất ZIP RECUT cho xưởng.</p>
+          <div class="module-tags">
+            <span class="module-tag">In tem</span>
+            <span class="module-tag">Bản vẽ 2D</span>
+            <span class="module-tag">Xuất lại</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="module-card">
+        <div class="module-head">
+          <div class="module-icon"><img src="images/woodsoft-studio/icon_reporter.png" alt="Smart Reporter"></div>
+          <div>
+            <div class="module-title">Smart Reporter</div>
+            <div class="module-sub">Chọn sơ đồ · Báo cáo</div>
+          </div>
+        </div>
+        <div class="module-body">
+          <p>Lọc các sơ đồ cắt theo hiệu suất, review tem PDF, đánh lại số, xuất gói sơ đồ tốt kèm PDF tổng hợp.</p>
+          <div class="module-tags">
+            <span class="module-tag">Lọc SDC</span>
+            <span class="module-tag">Tổng hợp PDF</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section reveal" id="noi-bat">
+    <div class="section-head">
+      <div class="section-no">2</div>
+      <div>
+        <div class="section-eyebrow">Điểm nổi bật</div>
+        <h2>Không chỉ xếp ván — làm trọn gói cho xưởng</h2>
+      </div>
+    </div>
+
+    <div class="highlight-grid">
+      <div class="highlight-item">
+        <div class="highlight-icon"><i class="fa-solid fa-file-import"></i></div>
+        <div class="highlight-body">
+          <h3>Nhận mọi nguồn dữ liệu</h3>
+          <p>ZIP DXF từ Bazis, Polyboard, SketchUp; bảng chi tiết Excel; DXF rời. Chọn nhiều ZIP cùng lúc, phần mềm tự gộp về một bảng.</p>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon"><i class="fa-solid fa-pen-ruler"></i></div>
+        <div class="highlight-body">
+          <h3>Editor chi tiết trực quan</h3>
+          <p>Vẽ hình, khoét, xoi, khoan, bo góc, vát — kéo thả trên hình, bấm số kích thước để sửa. Dán nẹp cạnh trực tiếp.</p>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon"><i class="fa-solid fa-tags"></i></div>
+        <div class="highlight-body">
+          <h3>Dán tem tự động 3 kiểu máy</h3>
+          <p>WOODTEC, NANXING, FEIKE: sinh file tem đi kèm G-code. Tem tránh đè rãnh / lỗ khoan; chi tiết nhỏ in sẵn tem dán tay.</p>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon"><i class="fa-solid fa-cube"></i></div>
+        <div class="highlight-body">
+          <h3>Mô phỏng 3D máy CNC</h3>
+          <p>Xem dao chạy trên phôi, có tiếng máy, quay video MP4. Cảnh báo dao ăn vào chi tiết khác trước khi ra xưởng.</p>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="highlight-body">
+          <h3>Phát hiện thiếu gia công</h3>
+          <p>Đối chiếu sơ đồ với G-code: rãnh nào có trên bản vẽ mà dao không làm được sẽ bị khoanh đỏ, đề xuất bổ sung nhanh.</p>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon"><i class="fa-solid fa-boxes-packing"></i></div>
+        <div class="highlight-body">
+          <h3>Một file ZIP ra xưởng</h3>
+          <p>G-code, tem, bản vẽ DXF, PDF tổng hợp gọn trong một file ZIP — mang thẳng sang máy, không lo thiếu.</p>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon"><i class="fa-solid fa-language"></i></div>
+        <div class="highlight-body">
+          <h3>3 ngôn ngữ · Đa hãng máy</h3>
+          <p>Giao diện Việt / Anh / Nga. Hỗ trợ máy KDT, Nanxing, Biesse Selco, SCM WinCut / Maestro, HOMAG, FEIKE.</p>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon"><i class="fa-solid fa-floppy-disk"></i></div>
+        <div class="highlight-body">
+          <h3>Project tự đủ · Lưu đem đi</h3>
+          <p>File .m3proj mang theo cả bản vẽ gốc, sơ đồ, cấu hình máy. Mở trên máy khác không mất gì.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" id="luong">
+    <div class="section-head">
+      <div class="section-no">3</div>
+      <div>
+        <div class="section-eyebrow">Luồng công việc</div>
+        <h2>Từ bản vẽ đến file sẵn sàng ra máy</h2>
+      </div>
+    </div>
+    <div class="pipeline">
+      <div class="pipe-step"><span class="pipe-icon"><i class="fa-solid fa-file-import"></i></span><span class="pipe-label">Nhập dữ liệu</span></div>
+      <span class="pipe-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+      <div class="pipe-step"><span class="pipe-icon"><i class="fa-solid fa-magnifying-glass"></i></span><span class="pipe-label">Phân tích</span></div>
+      <span class="pipe-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+      <div class="pipe-step"><span class="pipe-icon"><i class="fa-solid fa-code-branch"></i></span><span class="pipe-label">Phân luồng</span></div>
+      <span class="pipe-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+      <div class="pipe-step"><span class="pipe-icon"><i class="fa-solid fa-shapes"></i></span><span class="pipe-label">Xếp / Cắt ván</span></div>
+      <span class="pipe-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+      <div class="pipe-step"><span class="pipe-icon"><i class="fa-solid fa-cube"></i></span><span class="pipe-label">Mô phỏng</span></div>
+      <span class="pipe-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+      <div class="pipe-step"><span class="pipe-icon"><i class="fa-solid fa-boxes-packing"></i></span><span class="pipe-label">File ra máy</span></div>
+    </div>
+  </section>
+
+  <section class="section core-section reveal" id="gia-tri">
+    <div class="section-head">
+      <div class="section-no"><i class="fa-solid fa-gem"></i></div>
+      <div>
+        <div class="section-eyebrow">Giá trị cốt lõi</div>
+        <h2>Một phần mềm đi cùng xưởng từ bản vẽ đến xuất xưởng</h2>
+      </div>
+    </div>
+    <p>Trước đây mỗi công đoạn một phần mềm: xếp ván một app, sinh G-code app khác, chuyển sang Panel Saw lại thêm phần mềm riêng của hãng máy. Woodsoft Studio gom tất cả về một chỗ, dữ liệu liên thông, thao tác cùng một ngôn ngữ.</p>
+    <div class="value-grid">
+      <div class="value-item"><span class="value-icon"><i class="fa-solid fa-stopwatch"></i></span>Chuẩn bị gói CNC trong vài phút</div>
+      <div class="value-item"><span class="value-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>Tự động hóa nặng — không gõ tay nhiều</div>
+      <div class="value-item"><span class="value-icon"><i class="fa-solid fa-chart-line"></i></span>Tận dụng ván trên 95%</div>
+      <div class="value-item"><span class="value-icon"><i class="fa-solid fa-triangle-exclamation"></i></span>Báo lỗi trước khi ra xưởng</div>
+      <div class="value-item"><span class="value-icon"><i class="fa-solid fa-link"></i></span>Dữ liệu liên thông giữa các module</div>
+      <div class="value-item"><span class="value-icon"><i class="fa-solid fa-plug"></i></span>Hỗ trợ đa hãng máy, không phụ thuộc</div>
+      <div class="value-item"><span class="value-icon"><i class="fa-solid fa-lock"></i></span>Chạy ngoại tuyến · bản quyền chặt</div>
+      <div class="value-item"><span class="value-icon"><i class="fa-solid fa-arrows-rotate"></i></span>Cập nhật liên tục theo xưởng dùng</div>
+    </div>
+  </section>
+
+  <section class="section final-section reveal">
+    <div class="section-eyebrow">Sẵn sàng dùng thử</div>
+    <h2>Mang xưởng của bạn vào Woodsoft Studio</h2>
+    <div class="final-statement">Mọi nguồn dữ liệu, một lần cắt, một file ZIP ra máy. Tự động khi cần, chủ động khi muốn.</div>
+    <div class="cta-row">
+      <a class="cta-btn primary" href="woodsoft-studio-whatsnew.html"><i class="fa-solid fa-circle-play"></i> Xem nhanh "Điểm đặc sắc" · 90 giây</a>
+      <a class="cta-btn outline" href="https://woodsoft.vn/optimizers/login" target="_blank" rel="noreferrer"><i class="fa-solid fa-user-plus"></i> Đăng ký tài khoản Woodsoft</a>
+      <a class="cta-btn outline" href="tel:+84356151084"><i class="fa-solid fa-phone"></i> Hotline 035 615 1084</a>
+      <a class="cta-btn outline" href="mailto:anhltv@woodsoft.vn"><i class="fa-solid fa-envelope"></i> anhltv@woodsoft.vn</a>
+    </div>
+  </section>
+</main>
+
+<footer class="woodsoft-footer">
+  <div class="woodsoft-footer-inner">
+    <img class="footer-logo" src="images/logo.png" alt="Woodsoft logo">
+    <span class="copyright">Copyright © 2026 woodsoft.vn</span>
+    <div class="social-links" aria-label="Woodsoft social media">
+      <a href="https://www.facebook.com/bazismebelshik" target="_blank" rel="noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="https://www.youtube.com/@WoodsoftVi%E1%BB%87tNam" target="_blank" rel="noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      <a href="tel:+84356151084" aria-label="Phone"><i class="fa-solid fa-phone"></i></a>
+      <a href="mailto:anhltv@woodsoft.vn" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const revealObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{ if(entry.isIntersecting) entry.target.classList.add('visible'); });
+  },{threshold:.08});
+  document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+</script>
+</body>
+</html>
