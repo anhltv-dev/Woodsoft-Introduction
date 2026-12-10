@@ -43,14 +43,18 @@ html,body{height:100%;background:var(--bg);color:#fff;font-family:Inter,"Segoe U
 .slide.highlight .slide-viz{background:linear-gradient(145deg,rgba(255,216,120,.14),rgba(243,180,63,.05));border-color:rgba(255,216,120,.3)}
 @media(max-width:920px){.slide-viz{width:240px;height:200px;padding:14px;border-radius:22px}}
 
+.slide-shot{width:min(560px,46vw);border-radius:18px;overflow:hidden;background:#fff;border:1px solid rgba(255,255,255,.18);box-shadow:0 30px 70px rgba(0,0,0,.5);flex:0 0 auto}
+.slide-shot img{display:block;width:100%;height:auto}
+@media(max-width:920px){.slide-shot{width:100%;max-width:520px;margin:0 auto}}
+
 .slide-body{max-width:780px}
 .slide-no{font-size:.8rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);opacity:.9;margin-bottom:10px}
 .slide-title{font-size:clamp(1.9rem,3.4vw,3.1rem);font-weight:850;line-height:1.08;letter-spacing:-.02em;margin-bottom:18px;color:#fff;text-wrap:balance}
 .slide-title .em{color:var(--accent)}
 .slide-sub{font-size:1.14rem;color:rgba(255,255,255,.82);font-weight:500;margin-bottom:22px;max-width:720px;text-wrap:balance}
 .slide-bullets{list-style:none;display:grid;gap:11px;margin:0;padding:0}
-.slide-bullets li{display:flex;gap:14px;align-items:flex-start;color:rgba(255,255,255,.9);font-size:1.02rem;line-height:1.55}
-.slide-bullets li i{color:var(--mint);font-size:.95rem;margin-top:5px;flex:0 0 auto;width:18px}
+.slide-bullets li{display:block;position:relative;padding-left:32px;color:rgba(255,255,255,.9);font-size:1.02rem;line-height:1.55}
+.slide-bullets li i{position:absolute;left:0;top:5px;color:var(--mint);font-size:.95rem;width:18px}
 .slide-bullets li strong{color:var(--accent)}
 
 .slide-badge{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:.82rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:20px}
@@ -111,7 +115,7 @@ html,body{height:100%;background:var(--bg);color:#fff;font-family:Inter,"Segoe U
 <a class="home-link" href="woodsoft-studio.html"><i class="fa-solid fa-arrow-left"></i> Về trang giới thiệu</a>
 
 <div class="controls">
-  <span class="ctrl-counter" id="counter">1 / 12</span>
+  <span class="ctrl-counter" id="counter">1 / 14</span>
   <button class="ctrl-btn" id="btnMusic" title="Bật / tắt nhạc nền (M)"><i class="fa-solid fa-volume-xmark" id="musicIcon"></i></button>
   <button class="ctrl-btn" id="btnPause" title="Tạm dừng / Chạy (Space)"><i class="fa-solid fa-pause" id="pauseIcon"></i></button>
   <button class="ctrl-btn" id="btnFullscreen" title="Toàn màn hình (F)"><i class="fa-solid fa-expand"></i></button>
@@ -132,7 +136,62 @@ html,body{height:100%;background:var(--bg);color:#fff;font-family:Inter,"Segoe U
         </div>
         <h1>WOODSOFT STUDIO<span class="brand">Điểm đặc sắc</span></h1>
         <div class="slide-sub">Phần mềm desktop cho xưởng gỗ · CNC · Panel Saw · Point to Point</div>
-        <div class="slide-tag"><i class="fa-solid fa-circle-play"></i> 11 điểm nổi bật · Tự chạy trong 90 giây</div>
+        <div class="slide-tag"><i class="fa-solid fa-circle-play"></i> 13 điểm nổi bật · Tự chạy trong 100 giây</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Màn hình chính (ảnh thật, bản mới nhất) -->
+  <section class="slide">
+    <div class="slide-bg"></div>
+    <div class="slide-inner">
+      <div class="slide-shot"><img src="images/woodsoft-studio/home.png" alt="Màn hình chính Woodsoft Studio"></div>
+      <div class="slide-body">
+        <div class="slide-no">Màn hình chính</div>
+        <h2 class="slide-title">Mở lên là thấy <span class="em">cả xưởng</span> trên một màn hình</h2>
+        <div class="slide-sub">Ảnh chụp thật từ bản mới nhất. Mọi công việc nằm gọn trong một phần mềm, chọn đúng việc cần làm là vào.</div>
+        <ul class="slide-bullets">
+          <li><i class="fa-solid fa-check"></i><strong>NestSaw Gateway</strong>: chia chi tiết sang máy CNC hay máy cưa, điều độ, dự toán</li>
+          <li><i class="fa-solid fa-check"></i>3 Studio chính: <strong>Nesting</strong>, <strong>Cutting</strong>, <strong>CNC Studio</strong></li>
+          <li><i class="fa-solid fa-check"></i>Công cụ hỗ trợ: <strong>mô phỏng máy</strong>, chi tiết cắt lại, báo cáo</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mới: sửa chi tiết DXF ngay trong phần mềm -->
+  <section class="slide highlight">
+    <div class="slide-bg"></div>
+    <div class="slide-inner">
+      <div class="slide-viz">
+        <svg viewBox="0 0 320 240">
+          <rect x="40" y="36" width="240" height="150" rx="8" fill="#fff" fill-opacity=".95" stroke="#0b4f83" stroke-width="2.5"/>
+          <!-- rãnh xoi đã có -->
+          <rect x="62" y="58" width="120" height="12" rx="2" fill="#6fcf97" opacity=".8" stroke="#2a8a5a" stroke-width="1.5"/>
+          <!-- lỗ khoan đang dời -->
+          <circle cx="78" cy="150" r="8" fill="#6fcf97" opacity=".8" stroke="#2a8a5a" stroke-width="1.5"/>
+          <circle cx="112" cy="150" r="8" fill="none" stroke="#2a8a5a" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <circle cx="140" cy="150" r="8" fill="#ffd878" stroke="#c98a12" stroke-width="2"/>
+          <path d="M120 150 L128 150" stroke="#c98a12" stroke-width="2" marker-end="url(#arr)"/>
+          <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c98a12"/></marker></defs>
+          <!-- khoét mới thêm -->
+          <circle cx="225" cy="120" r="30" fill="#ffd878" fill-opacity=".55" stroke="#c98a12" stroke-width="2.5"/>
+          <text x="225" y="125" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#7a4f00">Ø60</text>
+          <g transform="translate(160, 212)">
+            <rect x="-92" y="0" width="184" height="24" rx="12" fill="#f3b43f"/>
+            <text x="0" y="16" text-anchor="middle" fill="#4a3101" font-family="Inter,sans-serif" font-size="12" font-weight="800">SỬA NGAY TRÊN HÌNH</text>
+          </g>
+        </svg>
+      </div>
+      <div class="slide-body">
+        <div class="slide-no">Mới trong bản này</div>
+        <h2 class="slide-title">Sửa chi tiết DXF <span class="em">ngay trong phần mềm</span></h2>
+        <div class="slide-sub">Bản vẽ cần đổi một lỗ khoan, thêm một hốc khoét? Sửa luôn trên hình, không phải mở lại phần mềm thiết kế rồi xuất lại.</div>
+        <ul class="slide-bullets">
+          <li><i class="fa-solid fa-check"></i>Thêm, dời, xoá <strong>lỗ khoan</strong>; vẽ, sửa <strong>rãnh xoi</strong>; thêm <strong>khoét, hạ nền</strong></li>
+          <li><i class="fa-solid fa-check"></i>Sơ đồ xếp ván, file máy, tem, bản vẽ <strong>tự theo hình mới</strong></li>
+          <li><i class="fa-solid fa-check"></i>Project <strong>nhớ lần xuất gần nhất</strong>; mất điện đột ngột vẫn <strong>khôi phục</strong> được</li>
+        </ul>
       </div>
     </div>
   </section>
