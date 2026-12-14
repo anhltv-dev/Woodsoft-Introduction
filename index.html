@@ -548,6 +548,41 @@
     .canvas-wrap{ padding:16px; }
     .page-head h1{ font-size:19px; }
   }
+
+  /* ---- Demo: Woodsoft Studio frame ---- */
+  .canvas{ height:570px; }
+  svg.connectors{ height:570px; }
+  .demo-note{
+    display:inline-flex; align-items:center; gap:8px;
+    margin:0 0 14px; padding:6px 12px; border-radius:999px;
+    background:#FFF6DD; color:#7A5208; font-size:12px; font-weight:700;
+    border:1px solid #F3D58A;
+  }
+  .studio-frame{
+    position:absolute; left:190px; top:252px; width:768px; height:196px;
+    background:linear-gradient(180deg, rgba(255,232,170,.28), rgba(255,232,170,.12));
+    border:1.6px dashed #E0A93A; border-radius:22px;
+  }
+  .studio-label{
+    position:absolute; left:206px; top:241px;
+    padding:3px 12px; border-radius:999px;
+    background:linear-gradient(135deg,#ffe09a,#f3b43f); color:#5a3d05;
+    font-size:11px; font-weight:850; letter-spacing:.06em;
+    box-shadow:0 3px 8px rgba(243,180,63,.3);
+  }
+  .studio-label span{ font-weight:600; letter-spacing:0; opacity:.85; }
+  .studio-label i{ margin-right:4px; }
+  .tools-label{
+    position:absolute; left:208px; top:273px;
+    font-size:10.5px; font-weight:700; color:#9A6B12; text-transform:uppercase; letter-spacing:.06em;
+  }
+  svg.connectors line.bus{ stroke-width:2.2; }
+  svg.connectors text.ftag{ font-size:10px; font-weight:700; fill:#64748B; font-family:inherit; letter-spacing:.03em; }
+  .node.studio{ padding:0 12px; background:linear-gradient(155deg, #2E9FDB, #146B9E); border:1.5px solid rgba(255,216,120,.9); }
+  .node.tool{ background:#fff; color:var(--ink); border:1px solid #E8D3A0; box-shadow:0 1px 2px rgba(16,24,40,.06); }
+  .node.tool .icon{ background:#FFF3D6; color:#9A6B12; }
+  .node .icon.img{ background:#fff; padding:2px; }
+  .node .icon.img img{ width:100%; height:100%; object-fit:contain; }
 </style>
 </head>
 <body>
@@ -568,8 +603,11 @@
 <div class="canvas-wrap">
   <div class="canvas">
     <div class="band"></div>
+    <div class="studio-frame"></div>
+    <div class="studio-label"><i class="fa-solid fa-desktop"></i> WOODSOFT STUDIO <span>· một phần mềm, nhiều module</span></div>
+    <div class="tools-label">Công cụ hỗ trợ</div>
 
-    <svg class="connectors" viewBox="0 0 1180 520">
+    <svg class="connectors" viewBox="0 0 1180 570">
       <defs>
         <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
           <path d="M2 1L8 5L2 9" fill="none" stroke="#8B95A1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -583,16 +621,30 @@
       <line x1="115" y1="93" x2="115" y2="158" marker-end="url(#arrow)"/>
       <!-- Dựng hình -> CNC -->
       <path d="M170,93 L170,140 L290,140 L290,158" marker-end="url(#arrow)"/>
-      <!-- CNC -> Data Analyzer -->
-      <path d="M365,184 L720,184 L720,233" marker-end="url(#arrow)"/>
-      <!-- Data Analyzer -> 3 machines -->
-      <path d="M720,300 L720,326 L480,326 L480,353" marker-end="url(#arrow)"/>
-      <line x1="720" y1="300" x2="720" y2="353" marker-end="url(#arrow)"/>
-      <path d="M720,300 L720,326 L940,326 L940,353" marker-end="url(#arrow)"/>
+      <!-- Nguồn dữ liệu -> trục chung -> NestSaw Gateway -->
+      <line x1="290" y1="208" x2="290" y2="230"/>
+      <line x1="545" y1="206" x2="545" y2="230"/>
+      <line x1="725" y1="206" x2="725" y2="230"/>
+      <line x1="897" y1="133" x2="897" y2="230"/>
+      <line class="bus" x1="290" y1="230" x2="897" y2="230"/>
+      <line x1="669" y1="230" x2="669" y2="270" marker-end="url(#arrow)"/>
+      <text class="ftag" x="296" y="224">DXF</text>
+      <text class="ftag" x="551" y="224">DWG · DXF</text>
+      <text class="ftag" x="731" y="224">XLSX</text>
+      <text class="ftag" x="903" y="224">Plugin</text>
+      <!-- Gateway -> 3 Studio -->
+      <path d="M669,332 L669,352 L481,352 L481,373" marker-end="url(#arrow)"/>
+      <line x1="669" y1="332" x2="669" y2="373" marker-end="url(#arrow)"/>
+      <path d="M669,332 L669,352 L857,352 L857,373" marker-end="url(#arrow)"/>
+      <!-- Gateway -> Packing manager -->
+      <path d="M839,301 L1044,301 L1044,373" marker-end="url(#arrow)"/>
+      <!-- Studio -> máy -->
+      <line x1="481" y1="430" x2="481" y2="496" marker-end="url(#arrow)"/>
+      <line x1="669" y1="430" x2="669" y2="496" marker-end="url(#arrow)"/>
+      <line x1="857" y1="430" x2="857" y2="496" marker-end="url(#arrow)"/>
+      <line x1="1044" y1="430" x2="1044" y2="496" marker-end="url(#arrow)"/>
       <!-- Dự toán -> Xuất kho -->
-      <line x1="115" y1="208" x2="115" y2="426" marker-end="url(#arrow)"/>
-      <!-- CNC -> Máy 5 mặt caption -->
-      <line x1="290" y1="208" x2="290" y2="426" marker-end="url(#arrow)"/>
+      <line x1="115" y1="208" x2="115" y2="496" marker-end="url(#arrow)"/>
     </svg>
 
     <!-- Row 1: design tools band -->
@@ -619,7 +671,7 @@
       <span class="num">5</span>
     </div>
 
-    <!-- Row 2: single-line, wider -->
+    <!-- Row 2 -->
     <div class="node small" data-id="du-toan" data-href="du-toan.html" style="left:30px; top:160px; width:170px; height:48px;">
       <div class="icon"><i class="fa-solid fa-calculator"></i></div>
       <div class="txt"><span class="title">BAZIS – Dự toán</span></div>
@@ -632,57 +684,83 @@
       <span class="num">3</span>
     </div>
 
-    <!-- Data Analyzer, shifted right -->
-    <div class="node woodsoft" data-id="analyzer" data-href="analyzer.html" style="left:550px; top:235px; width:340px; height:65px;">
-      <div class="icon"><i class="fa-solid fa-diagram-project"></i></div>
+    <!-- Nguồn file khác vào Gateway -->
+    <div class="node small external" data-id="autocad" style="left:475px; top:162px; width:140px; height:44px;">
+      <div class="icon"><i class="fa-solid fa-compass-drafting"></i></div>
+      <div class="txt"><span class="title">AutoCAD</span></div>
+    </div>
+    <div class="node small external" data-id="excel" style="left:655px; top:162px; width:140px; height:44px;">
+      <div class="icon"><i class="fa-solid fa-file-excel"></i></div>
+      <div class="txt"><span class="title">Excel</span></div>
+    </div>
+
+    <!-- Woodsoft Studio -->
+    <div class="node studio" data-id="gateway" data-href="woodsoft-studio.html#modules" style="left:499px; top:272px; width:340px; height:60px;">
+      <div class="icon img"><img src="images/woodsoft-studio/icon_gateway.png" alt=""></div>
       <div class="txt">
-        <span class="title">Woodsoft Data Analyzer</span>
-        <span class="sub">Phân luồng sản xuất</span>
+        <span class="title">NestSaw Gateway</span>
+        <span class="sub">Phân luồng · Điều độ · Dự toán</span>
       </div>
-      <span class="num">6</span>
     </div>
 
-    <!-- Row 3: machines, vivid icon badges -->
-    <div class="node" data-id="panelsaw" data-href="panelsaw.html" style="left:360px; top:353px; width:240px; height:55px;">
-      <div class="icon vivid" style="color:#E4572E;"><i class="fa-solid fa-scissors"></i></div>
-      <div class="txt"><span class="title" style="font-size:11.5px;">BAZIS – Cutting panel saw</span></div>
-      <span class="num">4</span>
+    <div class="node studio" data-id="cutting-studio" data-href="woodsoft-studio.html#modules" style="left:396px; top:375px; width:170px; height:55px;">
+      <div class="icon img"><img src="images/woodsoft-studio/icon_cutting.png" alt=""></div>
+      <div class="txt"><span class="title">Cutting Studio</span><span class="sub">Cắt ván Panel Saw</span></div>
     </div>
 
-    <div class="node woodsoft" data-id="nesting" data-href="nesting.html" style="left:620px; top:353px; width:200px; height:55px;">
-      <div class="icon vivid" style="color:#7C5CFC;"><i class="fa-solid fa-layer-group"></i></div>
-      <div class="txt"><span class="title" style="font-size:12.5px;">Woodsoft nesting</span></div>
-      <span class="num">7</span>
+    <div class="node studio" data-id="nesting-studio" data-href="woodsoft-studio.html#modules" style="left:584px; top:375px; width:170px; height:55px;">
+      <div class="icon img"><img src="images/woodsoft-studio/icon_nesting.png" alt=""></div>
+      <div class="txt"><span class="title">Nesting Studio</span><span class="sub">Xếp ván CNC</span></div>
     </div>
 
-    <div class="node woodsoft" data-id="packing" data-href="packing.html" style="left:840px; top:353px; width:200px; height:55px;">
+    <div class="node studio" data-id="cnc-studio" data-href="woodsoft-studio.html#modules" style="left:772px; top:375px; width:170px; height:55px;">
+      <div class="icon img"><img src="images/woodsoft-studio/icon_cnc.png" alt=""></div>
+      <div class="txt"><span class="title">CNC Studio</span><span class="sub">Gia công từng chi tiết</span></div>
+    </div>
+
+    <!-- Công cụ hỗ trợ trong Studio -->
+    <div class="node small tool" data-id="recut" data-href="woodsoft-studio.html#modules" style="left:206px; top:292px; width:170px; height:36px;">
+      <div class="icon img"><img src="images/woodsoft-studio/icon_recut.png" alt=""></div>
+      <div class="txt"><span class="title">ReCUT Details</span></div>
+    </div>
+    <div class="node small tool" data-id="reporter" data-href="woodsoft-studio.html#modules" style="left:206px; top:336px; width:170px; height:36px;">
+      <div class="icon img"><img src="images/woodsoft-studio/icon_reporter.png" alt=""></div>
+      <div class="txt"><span class="title">Smart Reporter</span></div>
+    </div>
+    <div class="node small tool" data-id="simulator" data-href="woodsoft-studio.html#modules" style="left:206px; top:380px; width:170px; height:36px;">
+      <div class="icon"><i class="fa-solid fa-display"></i></div>
+      <div class="txt"><span class="title">2 Simulator</span></div>
+    </div>
+
+    <!-- Packing manager (ngoài Studio) -->
+    <div class="node woodsoft" data-id="packing" data-href="packing.html" style="left:960px; top:375px; width:168px; height:55px; padding:0 12px;">
       <div class="icon vivid" style="color:#16A34A;"><i class="fa-solid fa-box"></i></div>
       <div class="txt"><span class="title" style="font-size:12.5px;">Packing manager</span></div>
       <span class="num">8</span>
     </div>
 
-    <!-- Caption chips with vivid icons -->
-    <div class="chip" data-id="xuatkho" style="left:40px; top:436px; width:150px;">
+    <!-- Caption chips -->
+    <div class="chip" data-id="xuatkho" style="left:40px; top:506px; width:150px;">
       <div class="badge" style="background:#F59E0B;"><i class="fa-solid fa-warehouse"></i></div>
       <div class="label">Xuất kho</div>
     </div>
 
-    <div class="chip" data-id="may56mat" style="left:215px; top:436px; width:150px;">
-      <div class="badge" style="background:#0891B2;"><i class="fa-solid fa-industry"></i></div>
-      <div class="label">Máy 5 mặt/ 6 mặt/ P2P</div>
-    </div>
-
-    <div class="chip" data-id="panelsaw" style="left:405px; top:436px; width:150px;">
+    <div class="chip" data-id="panelsaw" style="left:406px; top:506px; width:150px;">
       <div class="badge" style="background:#E4572E;"><i class="fa-solid fa-scissors"></i></div>
       <div class="label">Panel saw</div>
     </div>
 
-    <div class="chip" data-id="nesting" style="left:645px; top:436px; width:150px;">
+    <div class="chip" data-id="nesting" style="left:594px; top:506px; width:150px;">
       <div class="badge" style="background:#7C5CFC;"><i class="fa-solid fa-layer-group"></i></div>
       <div class="label">Máy CNC nesting</div>
     </div>
 
-    <div class="chip" data-id="packing" style="left:865px; top:436px; width:150px;">
+    <div class="chip" data-id="may56mat" style="left:782px; top:506px; width:150px;">
+      <div class="badge" style="background:#0891B2;"><i class="fa-solid fa-industry"></i></div>
+      <div class="label">Máy 5 mặt/ 6 mặt/ P2P</div>
+    </div>
+
+    <div class="chip" data-id="packing" style="left:969px; top:506px; width:150px;">
       <div class="badge" style="background:#16A34A;"><i class="fa-solid fa-box-open"></i></div>
       <div class="label">Bộ phận đóng gói</div>
     </div>
@@ -1022,6 +1100,18 @@ const DATA = {
     title:'SketchUp',
     desc:'Phần mềm dựng hình 3D được dùng song song với BAZIS, phù hợp cho các thiết kế linh hoạt hoặc ngoài hệ thống chuẩn.',
     list:['Xuất dữ liệu qua Plugin Woodsoft','Gửi mô hình sang Wood Viewer để xem trước']
+  },
+  'autocad': {
+    icon:'fa-compass-drafting', tag:'Nguồn dữ liệu',
+    title:'AutoCAD',
+    desc:'Bản vẽ chi tiết từ AutoCAD (DWG/DXF) được đưa thẳng vào NestSaw Gateway để phân luồng và xếp ván, không cần dựng lại trên BAZIS.',
+    list:['Gửi file DWG/DXF vào NestSaw Gateway']
+  },
+  'excel': {
+    icon:'fa-file-excel', tag:'Nguồn dữ liệu',
+    title:'Excel',
+    desc:'Danh sách chi tiết dạng bảng Excel (tên, kích thước, vật liệu, số lượng) được nhập vào NestSaw Gateway để cắt ván Panel Saw hoặc xếp ván Nesting.',
+    list:['Nhập bảng chi tiết vào NestSaw Gateway']
   },
   'plugin': {
     icon:'fa-puzzle-piece', tag:'Kết nối dữ liệu',
