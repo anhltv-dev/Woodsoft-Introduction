@@ -836,6 +836,30 @@
   .canvas.fit svg.connectors line.bus:not(.seg){ opacity:.12; }
   .canvas.fit svg.connectors .seg.fit-on{ display:inline; }
   .canvas.fit svg.connectors .byp.fit-on{ display:inline; }
+  /* ===== Điện thoại ===== */
+  .rotate-hint{ display:none; }
+  .fit-short{ display:none; }
+  @media (max-width:760px){
+    body{ padding:16px 10px 40px; }
+    .top-bar{ gap:10px; }
+    .top-bar .logo{ height:48px; }
+    .corner-link{ font-size:11px; padding:6px 10px; gap:6px; }
+    .page-head{ margin-bottom:12px; }
+    .page-head h1{ font-size:18px; }
+    .fit-bar{ display:flex; flex-direction:column; align-items:stretch; gap:8px; width:100%; padding:10px; border-radius:16px; position:relative; }
+    .fit-grp{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; gap:5px; min-width:0; }
+    .fit-grp::-webkit-scrollbar{ display:none; }
+    .fit-long{ display:none; } .fit-short{ display:inline; }
+    .rotate-hint i{ margin-right:5px; }
+    .fit-grp > span{ flex:none; width:76px; text-align:left; font-size:10.5px; white-space:nowrap; margin-right:0; }
+    .fit-b{ flex:none; white-space:nowrap; padding:5px 9px; font-size:11.5px; }
+    .fit-reset{ position:absolute; top:-10px; right:-6px; display:none; box-shadow:0 2px 6px rgba(16,24,40,.2); background:#fff; }
+    .fit-bar.active .fit-reset{ display:block; }
+    .fit-sum{ font-size:11.5px; line-height:1.5; }
+    .canvas-wrap{ padding:10px; border-radius:14px; overflow:hidden; }
+    .rotate-hint{ display:block; text-align:center; font-size:11px; color:var(--ink-faint); margin:0 0 8px; }
+  }
+  @media (max-width:760px) and (orientation:landscape){ .rotate-hint{ display:none; } }
 </style>
 </head>
 <body>
@@ -850,19 +874,20 @@
   <h1>Luồng dữ liệu sản xuất Woodsoft</h1>
   <div class="fit-bar" id="fitBar">
     <div class="fit-grp" data-g="src"><span>Thiết kế bằng</span>
-      <button type="button" class="fit-b" data-k="bazis">BAZIS</button><button type="button" class="fit-b" data-k="sketchup">SketchUp</button><button type="button" class="fit-b" data-k="other" title="SolidWorks, AutoCAD, Inventor… xuất file DXF hoặc Excel">Phần mềm khác (DXF / Excel)</button>
+      <button type="button" class="fit-b" data-k="bazis">BAZIS</button><button type="button" class="fit-b" data-k="sketchup">SketchUp</button><button type="button" class="fit-b" data-k="other" title="SolidWorks, AutoCAD, Inventor… xuất file DXF hoặc Excel"><span class="fit-long">Phần mềm khác (DXF / Excel)</span><span class="fit-short">Khác (DXF/Excel)</span></button>
     </div>
     <div class="fit-grp" data-g="mac"><span>Xưởng có máy</span>
-      <button type="button" class="fit-b" data-k="panelsaw">Cưa</button><button type="button" class="fit-b" data-k="nesting">Nesting</button><button type="button" class="fit-b" data-k="may56mat">Khoan 5/6 mặt</button>
+      <button type="button" class="fit-b" data-k="panelsaw">Cưa</button><button type="button" class="fit-b" data-k="nesting">Nesting</button><button type="button" class="fit-b" data-k="may56mat"><span class="fit-long">Khoan 5/6 mặt</span><span class="fit-short">5/6 mặt</span></button>
     </div>
     <div class="fit-grp" data-g="add"><span>Dùng thêm</span>
-      <button type="button" class="fit-b" data-k="dutoan" data-need="bazis" title="Chỉ dùng với BAZIS">Dự toán</button><button type="button" class="fit-b" data-k="baogoi" data-need="bazis" title="Chỉ dùng với BAZIS · hàng xuất khẩu">Bao gói</button><button type="button" class="fit-b" data-k="viewer" title="Chỉ dùng với BAZIS hoặc SketchUp">Wood Viewer</button><button type="button" class="fit-b" data-k="packing" title="Chỉ dùng với BAZIS hoặc SketchUp">Packing</button>
+      <button type="button" class="fit-b" data-k="dutoan" data-need="bazis" title="Chỉ dùng với BAZIS">Dự toán</button><button type="button" class="fit-b" data-k="baogoi" data-need="bazis" title="Chỉ dùng với BAZIS · hàng xuất khẩu">Bao gói</button><button type="button" class="fit-b" data-k="viewer" title="Chỉ dùng với BAZIS hoặc SketchUp"><span class="fit-long">Wood Viewer</span><span class="fit-short">Viewer</span></button><button type="button" class="fit-b" data-k="packing" title="Chỉ dùng với BAZIS hoặc SketchUp">Packing</button>
     </div>
     <button type="button" class="fit-reset" id="fitReset" title="Xem toàn bộ"><i class="fa-solid fa-xmark"></i></button>
   </div>
   <div class="fit-sum" id="fitSum"></div>
   </div>
 
+<div class="rotate-hint"><i class="fa-solid fa-mobile-screen-button fa-rotate-90"></i> Xoay ngang điện thoại để xem sơ đồ rõ hơn</div>
 <div class="canvas-wrap">
   <div class="canvas ed-desk">
     <div class="band"></div>
@@ -1846,6 +1871,18 @@ mExtra.addEventListener('click', e => {
   modalEl.parentElement.scrollTop = 0;
 });
 let currentModalId = null;
+
+/* Thu nhỏ cả sơ đồ cho vừa bề ngang màn hình (điện thoại) */
+(function(){
+  const wrap = document.querySelector('.canvas-wrap'), cv = wrap.querySelector('.canvas');
+  function fit(){
+    const cs = getComputedStyle(wrap);
+    const w = wrap.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    cv.style.zoom = Math.min(1, w / 1180);
+  }
+  fit();
+  window.addEventListener('resize', fit);
+})();
 
 /* ===== Lọc theo khách: chọn phần mềm thiết kế + máy -> chỉ sáng các module dùng được ===== */
 (function(){
