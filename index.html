@@ -823,7 +823,11 @@
   .canvas.fit .ed-flow, .canvas.fit .wv-halo{ opacity:.13 !important; filter:grayscale(1); }
   .canvas.fit .node.fit-on{ opacity:1 !important; }
   .canvas.fit svg.connectors [data-l]:not(.fit-on){ opacity:.12; }
-  .canvas.fit svg.connectors [data-l].fit-on{ stroke:var(--blue-600) !important; stroke-width:2.2; }
+  .canvas.fit svg.connectors [data-l].fit-on{ stroke:var(--blue-600) !important; stroke-width:2.4; stroke-dasharray:8 5; animation:fitFlow .9s linear infinite; }
+  .canvas.fit svg.connectors [data-l].fit-on[marker-end]{ marker-end:url(#arrowFit); }
+  .canvas.fit svg.connectors [data-l].fit-on.rev{ animation-direction:reverse; }
+  @keyframes fitFlow{ to{ stroke-dashoffset:-26; } }
+  @media (prefers-reduced-motion:reduce){ .canvas.fit svg.connectors [data-l].fit-on{ animation:none; stroke-dasharray:none; } }
   svg.connectors .byp, svg.connectors .seg{ display:none; }
   /* Phần mềm khác (DXF / Excel): chỉ có bản Desktop · Woodsoft Studio */
   body.fit-desk-only .st-ed-switch[data-to="web"]{ display:none !important; }
@@ -888,6 +892,9 @@
       <defs>
         <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
           <path d="M2 1L8 5L2 9" fill="none" stroke="#8B95A1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+        <marker id="arrowFit" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" style="stroke:#1E86C4;stroke-width:2;stroke-dasharray:none;fill:none" stroke-linecap="round" stroke-linejoin="round"/>
         </marker>
       </defs>
       <!-- Dựng hình -> Wood viewer -->
@@ -1863,6 +1870,9 @@ let currentModalId = null;
     bar.classList.toggle('active', active);
     cv.querySelectorAll('.node, .chip').forEach(n => n.classList.toggle('fit-on', lit.has(n.dataset.id)));
     cv.querySelectorAll('svg.connectors [data-l]').forEach(l => l.classList.toggle('fit-on', l.dataset.l.split(' ').every(t => lit.has(t))));
+    // dòng chảy trên trục ngang: chạy về phía Phân luồng (x=669) hoặc về lối rẽ thẳng (x=897)
+    const T = lit.has('gateway') ? 669 : 897;
+    cv.querySelectorAll('svg.connectors .seg').forEach(l => l.classList.toggle('rev', +l.getAttribute('x1') >= T));
     if(!active){ sum.innerHTML = ''; return; }
     const names = order.filter(id => lit.has(id)).map(id => {
       const n = cv.querySelector('.node[data-id="' + id + '"]');
