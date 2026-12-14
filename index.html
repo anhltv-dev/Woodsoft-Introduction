@@ -1857,8 +1857,8 @@ let currentModalId = null;
     // Phân luồng chỉ cần khi xưởng vừa có Cưa vừa có Nesting (chia chi tiết giữa 2 cách cắt)
     if(mac.includes('panelsaw') && mac.includes('nesting')) lit.add('gateway'); else if(src.length && mac.length) lit.add('bypass');
     if(add.includes('packing') && !lit.has('gateway')) lit.add('bypass-pk');
-    const X = {bazis:290, other:545, sketchup:897};
-    const xs = src.filter(k => X[k]).map(k => X[k]).concat(lit.has('gateway') ? 669 : 897);
+    const X = {bazis:[290], other:[545,725], sketchup:[897]};
+    const xs = src.filter(k => X[k]).flatMap(k => X[k]).concat(lit.has('gateway') ? 669 : 897);
     const lo = Math.min(...xs), hi = Math.max(...xs);
     [['seg-a',290,545],['seg-b',545,669],['seg-c',669,725],['seg-d',725,897]].forEach(([k,a,b]) => { if(a >= lo && b <= hi) lit.add(k); });
     const active = on.length > 0;
