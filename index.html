@@ -812,6 +812,7 @@
   .fit-grp > span{ font-weight:700; color:var(--ink-faint); margin-right:4px; }
   .fit-b{ border:1px solid #E4E7EC; background:#fff; border-radius:999px; padding:4px 11px; font:inherit; font-weight:600; color:var(--ink-soft); cursor:pointer; transition:background .15s, color .15s, border-color .15s; }
   .fit-b:hover{ border-color:var(--blue-500); color:var(--blue-700); }
+  .fit-b:disabled{ opacity:.35; cursor:not-allowed; border-color:#E4E7EC; color:var(--ink-faint); }
   .fit-b.on{ background:var(--blue-600); border-color:var(--blue-600); color:#fff; }
   .fit-reset{ width:26px; height:26px; border-radius:50%; border:none; background:#F1F3F6; color:var(--ink-soft); cursor:pointer; visibility:hidden; }
   .fit-bar.active .fit-reset{ visibility:visible; }
@@ -845,6 +846,9 @@
     </div>
     <div class="fit-grp" data-g="mac"><span>Xưởng có máy</span>
       <button type="button" class="fit-b" data-k="panelsaw">Cưa</button><button type="button" class="fit-b" data-k="nesting">Nesting</button><button type="button" class="fit-b" data-k="may56mat">Khoan 5/6 mặt</button>
+    </div>
+    <div class="fit-grp" data-g="add"><span>Dùng thêm</span>
+      <button type="button" class="fit-b" data-k="viewer" title="Chỉ dùng với BAZIS hoặc SketchUp">Wood Viewer</button><button type="button" class="fit-b" data-k="packing" title="Chỉ dùng với BAZIS hoặc SketchUp">Packing</button>
     </div>
     <button type="button" class="fit-reset" id="fitReset" title="Xem toàn bộ"><i class="fa-solid fa-xmark"></i></button>
   </div>
@@ -911,11 +915,12 @@
       <line data-l="cutting-studio panelsaw" x1="481" y1="430" x2="481" y2="496" marker-end="url(#arrow)"/>
       <line data-l="nesting-studio nesting" x1="669" y1="430" x2="669" y2="496" marker-end="url(#arrow)"/>
       <line data-l="cnc-studio may56mat" x1="857" y1="430" x2="857" y2="496" marker-end="url(#arrow)"/>
-      <line data-l="packing packing-x" x1="1044" y1="430" x2="1044" y2="496" marker-end="url(#arrow)"/>
+      <line data-l="packing" x1="1044" y1="430" x2="1044" y2="496" marker-end="url(#arrow)"/>
       <!-- Lọc theo khách: 1 máy thì đi thẳng, không qua phân luồng -->
       <path class="byp" data-l="bypass cutting-studio" d="M897,230 L897,352 L481,352 L481,373" marker-end="url(#arrow)"/>
       <path class="byp" data-l="bypass nesting-studio" d="M897,230 L897,352 L669,352 L669,373" marker-end="url(#arrow)"/>
       <path class="byp" data-l="bypass cnc-studio" d="M897,230 L897,352 L857,352 L857,373" marker-end="url(#arrow)"/>
+      <path class="byp" data-l="bypass-pk packing" d="M897,301 L1044,301 L1044,373" marker-end="url(#arrow)"/>
       <!-- Dự toán -> Xuất kho -->
       <line data-l="du-toan xuatkho" x1="115" y1="208" x2="115" y2="496" marker-end="url(#arrow)"/>
     </svg>
@@ -1822,28 +1827,34 @@ let currentModalId = null;
 (function(){
   const PICK = {
     bazis:['dung-hinh','cnc'], sketchup:['sketchup','plugin'], autocad:['autocad'], excel:['excel'],
+    viewer:['wood-viewer'], packing:['packing'],
     panelsaw:['cutting-studio','panelsaw'], nesting:['nesting-studio','nesting'], may56mat:['cnc-studio','may56mat']
   };
   const bar = document.getElementById('fitBar'), sum = document.getElementById('fitSum');
   const cv = document.querySelector('.canvas');
-  const order = ['dung-hinh','cnc','plugin','gateway','cutting-studio','nesting-studio','cnc-studio'];
+  const order = ['dung-hinh','cnc','plugin','gateway','cutting-studio','nesting-studio','cnc-studio','wood-viewer','packing'];
   function apply(){
+    const pick = g => [...bar.querySelectorAll('[data-g="' + g + '"] .fit-b.on')].map(b => b.dataset.k);
+    const src = pick('src'), mac = pick('mac');
+    // Wood Viewer / Packing chỉ dùng được khi khách thiết kế bằng BAZIS hoặc SketchUp
+    const addOk = src.includes('bazis') || src.includes('sketchup');
+    bar.querySelectorAll('[data-g="add"] .fit-b').forEach(b => { b.disabled = !addOk; if(!addOk) b.classList.remove('on'); });
+    const add = pick('add');
     const on = [...bar.querySelectorAll('.fit-b.on')];
-    const src = on.filter(b => b.closest('[data-g="src"]')).map(b => b.dataset.k);
-    const mac = on.filter(b => b.closest('[data-g="mac"]')).map(b => b.dataset.k);
     const lit = new Set();
-    [...src, ...mac].forEach(k => PICK[k].forEach(id => lit.add(id)));
-    if(src.length && mac.length) lit.add('bus');
+    [...src, ...mac, ...add].forEach(k => PICK[k].forEach(id => lit.add(id)));
+    if(src.length && (mac.length || add.includes('packing'))) lit.add('bus');
     // Phân luồng chỉ cần khi xưởng vừa có Cưa vừa có Nesting (chia chi tiết giữa 2 cách cắt)
     if(mac.includes('panelsaw') && mac.includes('nesting')) lit.add('gateway'); else if(src.length && mac.length) lit.add('bypass');
+    if(add.includes('packing') && !lit.has('gateway')) lit.add('bypass-pk');
     const X = {bazis:290, autocad:545, excel:725, sketchup:897};
-    const xs = src.map(k => X[k]).concat(lit.has('gateway') ? 669 : 897);
+    const xs = src.filter(k => X[k]).map(k => X[k]).concat(lit.has('gateway') ? 669 : 897);
     const lo = Math.min(...xs), hi = Math.max(...xs);
     [['seg-a',290,545],['seg-b',545,669],['seg-c',669,725],['seg-d',725,897]].forEach(([k,a,b]) => { if(a >= lo && b <= hi) lit.add(k); });
     const active = on.length > 0;
     cv.classList.toggle('fit', active);
     bar.classList.toggle('active', active);
-    cv.querySelectorAll('.node, .chip').forEach(n => n.classList.toggle('fit-on', lit.has(n.dataset.id) && !(n.classList.contains('chip') && n.dataset.id === 'packing')));
+    cv.querySelectorAll('.node, .chip').forEach(n => n.classList.toggle('fit-on', lit.has(n.dataset.id)));
     cv.querySelectorAll('svg.connectors [data-l]').forEach(l => l.classList.toggle('fit-on', l.dataset.l.split(' ').every(t => lit.has(t))));
     if(!active){ sum.innerHTML = ''; return; }
     const names = order.filter(id => lit.has(id)).map(id => {
