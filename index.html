@@ -856,7 +856,7 @@
       <button type="button" class="fit-b" data-k="panelsaw">Cưa</button><button type="button" class="fit-b" data-k="nesting">Nesting</button><button type="button" class="fit-b" data-k="may56mat">Khoan 5/6 mặt</button>
     </div>
     <div class="fit-grp" data-g="add"><span>Dùng thêm</span>
-      <button type="button" class="fit-b" data-k="dutoan" data-need="bazis" title="Chỉ dùng với BAZIS">Dự toán</button><button type="button" class="fit-b" data-k="viewer" title="Chỉ dùng với BAZIS hoặc SketchUp">Wood Viewer</button><button type="button" class="fit-b" data-k="packing" title="Chỉ dùng với BAZIS hoặc SketchUp">Packing</button>
+      <button type="button" class="fit-b" data-k="dutoan" data-need="bazis" title="Chỉ dùng với BAZIS">Dự toán</button><button type="button" class="fit-b" data-k="baogoi" data-need="bazis" title="Chỉ dùng với BAZIS · hàng xuất khẩu">Bao gói</button><button type="button" class="fit-b" data-k="viewer" title="Chỉ dùng với BAZIS hoặc SketchUp">Wood Viewer</button><button type="button" class="fit-b" data-k="packing" title="Chỉ dùng với BAZIS hoặc SketchUp">Packing</button>
     </div>
     <button type="button" class="fit-reset" id="fitReset" title="Xem toàn bộ"><i class="fa-solid fa-xmark"></i></button>
   </div>
@@ -907,7 +907,7 @@
       <!-- Dựng hình -> Dự toán -->
       <line data-l="dung-hinh du-toan" x1="115" y1="93" x2="115" y2="158" marker-end="url(#arrow)"/>
       <!-- Dựng hình -> CNC -->
-      <path data-l="dung-hinh cnc" d="M170,93 L170,140 L290,140 L290,158" marker-end="url(#arrow)"/>
+      <path data-l="dung-hinh cnc" d="M250,93 L250,140 L290,140 L290,158" marker-end="url(#arrow)"/>
       <!-- Nguồn dữ liệu -> trục chung -> NestSaw Gateway -->
       <line data-l="cnc bus" x1="290" y1="208" x2="290" y2="230"/>
       <line data-l="autocad bus" x1="545" y1="206" x2="545" y2="230"/>
@@ -933,7 +933,9 @@
       <path class="byp" data-l="bypass cnc-studio" d="M897,230 L897,352 L857,352 L857,373" marker-end="url(#arrow)"/>
       <path class="byp" data-l="bypass-pk packing" d="M897,301 L1044,301 L1044,373" marker-end="url(#arrow)"/>
       <!-- Dự toán -> Xuất kho -->
-      <line data-l="du-toan xuatkho" x1="115" y1="208" x2="115" y2="496" marker-end="url(#arrow)"/>
+      <path data-l="du-toan xuatkho" d="M37,208 L37,523 L94,523" marker-end="url(#arrow)"/>
+      <!-- Dựng hình -> Bao gói (đi thẳng, không qua Dự toán) -->
+      <path data-l="dung-hinh bao-goi" d="M207,93 L207,218 L170,218 L170,230" marker-end="url(#arrow)"/>
     </svg>
 
     <!-- Row 1: design tools band -->
@@ -992,6 +994,11 @@
       <div class="icon"><i class="fa-solid fa-calculator"></i></div>
       <div class="txt"><span class="title">BAZIS – Dự toán</span></div>
       <span class="num">2</span>
+    </div>
+
+    <div class="node small" data-id="bao-goi" style="left:44px; top:232px; width:142px; height:44px; padding:0 9px; gap:7px;">
+      <div class="icon"><i class="fa-solid fa-boxes-packing"></i></div>
+      <div class="txt"><span class="title" style="font-size:11.5px; white-space:nowrap;">BAZIS – Bao gói</span></div>
     </div>
 
     <div class="node small" data-id="cnc" data-href="cnc.html" style="left:215px; top:160px; width:150px; height:48px;">
@@ -1605,6 +1612,12 @@ const DATA = {
     desc:'Tính toán khối lượng vật tư và chi phí sản xuất dựa trên dữ liệu từ BAZIS – Dựng hình, phục vụ công tác xuất kho.',
     list:['Nhận dữ liệu từ BAZIS – Dựng hình','Xuất bảng vật tư phục vụ xuất kho']
   },
+  'bao-goi': {
+    icon:'fa-boxes-packing', tag:'Đóng gói',
+    title:'BAZIS Bao gói',
+    desc:'Đóng gói sản phẩm trực tiếp từ dữ liệu BAZIS – Dựng hình, không cần qua Dự toán. Phù hợp cho các đơn vị làm hàng xuất khẩu.',
+    list:['Nhận dữ liệu từ BAZIS – Dựng hình']
+  },
   'cnc': {
     icon:'fa-gears', tag:'Xuất file gia công',
     title:'BAZIS CNC',
@@ -1838,12 +1851,12 @@ let currentModalId = null;
 (function(){
   const PICK = {
     bazis:['dung-hinh','workflow','cnc'], sketchup:['sketchup','plugin'], other:['autocad','excel'],
-    viewer:['wood-viewer'], packing:['packing'], dutoan:['du-toan','xuatkho'],
+    viewer:['wood-viewer'], packing:['packing'], dutoan:['du-toan','xuatkho'], baogoi:['bao-goi'],
     panelsaw:['cutting-studio','panelsaw'], nesting:['nesting-studio','nesting'], may56mat:['cnc-studio','may56mat']
   };
   const bar = document.getElementById('fitBar'), sum = document.getElementById('fitSum');
   const cv = document.querySelector('.canvas');
-  const order = ['dung-hinh','workflow','cnc','plugin','gateway','cutting-studio','nesting-studio','cnc-studio','du-toan','wood-viewer','packing'];
+  const order = ['dung-hinh','workflow','cnc','plugin','gateway','cutting-studio','nesting-studio','cnc-studio','du-toan','bao-goi','wood-viewer','packing'];
   function apply(){
     const pick = g => [...bar.querySelectorAll('[data-g="' + g + '"] .fit-b.on')].map(b => b.dataset.k);
     const src = pick('src'), mac = pick('mac');
