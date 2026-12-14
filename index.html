@@ -842,7 +842,7 @@
   <h1>Luồng dữ liệu sản xuất Woodsoft</h1>
   <div class="fit-bar" id="fitBar">
     <div class="fit-grp" data-g="src"><span>Thiết kế bằng</span>
-      <button type="button" class="fit-b" data-k="bazis">BAZIS</button><button type="button" class="fit-b" data-k="sketchup">SketchUp</button><button type="button" class="fit-b" data-k="autocad">AutoCAD</button><button type="button" class="fit-b" data-k="excel">Excel</button>
+      <button type="button" class="fit-b" data-k="bazis">BAZIS</button><button type="button" class="fit-b" data-k="sketchup">SketchUp</button><button type="button" class="fit-b" data-k="other" title="SolidWorks, AutoCAD, Inventor… xuất file DXF hoặc Excel">Phần mềm khác (DXF / Excel)</button>
     </div>
     <div class="fit-grp" data-g="mac"><span>Xưởng có máy</span>
       <button type="button" class="fit-b" data-k="panelsaw">Cưa</button><button type="button" class="fit-b" data-k="nesting">Nesting</button><button type="button" class="fit-b" data-k="may56mat">Khoan 5/6 mặt</button>
@@ -1826,7 +1826,7 @@ let currentModalId = null;
 /* ===== Lọc theo khách: chọn phần mềm thiết kế + máy -> chỉ sáng các module dùng được ===== */
 (function(){
   const PICK = {
-    bazis:['dung-hinh','cnc'], sketchup:['sketchup','plugin'], autocad:['autocad'], excel:['excel'],
+    bazis:['dung-hinh','cnc'], sketchup:['sketchup','plugin'], other:['autocad','excel'],
     viewer:['wood-viewer'], packing:['packing'],
     panelsaw:['cutting-studio','panelsaw'], nesting:['nesting-studio','nesting'], may56mat:['cnc-studio','may56mat']
   };
@@ -1847,7 +1847,7 @@ let currentModalId = null;
     // Phân luồng chỉ cần khi xưởng vừa có Cưa vừa có Nesting (chia chi tiết giữa 2 cách cắt)
     if(mac.includes('panelsaw') && mac.includes('nesting')) lit.add('gateway'); else if(src.length && mac.length) lit.add('bypass');
     if(add.includes('packing') && !lit.has('gateway')) lit.add('bypass-pk');
-    const X = {bazis:290, autocad:545, excel:725, sketchup:897};
+    const X = {bazis:290, other:545, sketchup:897};
     const xs = src.filter(k => X[k]).map(k => X[k]).concat(lit.has('gateway') ? 669 : 897);
     const lo = Math.min(...xs), hi = Math.max(...xs);
     [['seg-a',290,545],['seg-b',545,669],['seg-c',669,725],['seg-d',725,897]].forEach(([k,a,b]) => { if(a >= lo && b <= hi) lit.add(k); });
@@ -1863,6 +1863,7 @@ let currentModalId = null;
       if(id.endsWith('-studio')) t = 'Woodsoft ' + t;
       return '<b>' + t + '</b>';
     });
+    if(src.includes('other')) names.unshift('<b>Xuất file DXF / Excel</b>');
     sum.innerHTML = names.length ? 'Module khách cần: ' + names.join(' → ') : '';
   }
   bar.addEventListener('click', e => {
