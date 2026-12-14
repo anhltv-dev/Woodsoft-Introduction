@@ -1834,7 +1834,8 @@ let currentModalId = null;
     const lit = new Set();
     [...src, ...mac].forEach(k => PICK[k].forEach(id => lit.add(id)));
     if(src.length && mac.length) lit.add('bus');
-    if(mac.length >= 2) lit.add('gateway'); else if(src.length && mac.length) lit.add('bypass');
+    // Phân luồng chỉ cần khi xưởng vừa có Cưa vừa có Nesting (chia chi tiết giữa 2 cách cắt)
+    if(mac.includes('panelsaw') && mac.includes('nesting')) lit.add('gateway'); else if(src.length && mac.length) lit.add('bypass');
     const X = {bazis:290, autocad:545, excel:725, sketchup:897};
     const xs = src.map(k => X[k]).concat(lit.has('gateway') ? 669 : 897);
     const lo = Math.min(...xs), hi = Math.max(...xs);
