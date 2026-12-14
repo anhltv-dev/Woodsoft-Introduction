@@ -837,6 +837,7 @@
   .canvas.fit svg.connectors .seg.fit-on{ display:inline; }
   .canvas.fit svg.connectors .byp.fit-on{ display:inline; }
   /* ===== Điện thoại ===== */
+  html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   .rotate-hint{ display:none; }
   .fit-short{ display:none; }
   @media (max-width:760px){
@@ -1878,7 +1879,12 @@ let currentModalId = null;
   function fit(){
     const cs = getComputedStyle(wrap);
     const w = wrap.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    cv.style.zoom = Math.min(1, w / 1180);
+    // transform (không dùng zoom: Safari iPhone phóng chữ sai khi zoom)
+    const k = Math.min(1, w / 1180);
+    cv.style.transformOrigin = '0 0';
+    cv.style.transform = k < 1 ? 'scale(' + k + ')' : '';
+    cv.style.marginBottom = k < 1 ? (-cv.offsetHeight * (1 - k)) + 'px' : '';
+    wrap.style.overflow = k < 1 ? 'hidden' : '';
   }
   fit();
   window.addEventListener('resize', fit);
