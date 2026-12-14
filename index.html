@@ -1888,6 +1888,9 @@ let currentModalId = null;
   }
   fit();
   window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+  window.addEventListener('pageshow', fit);   // quay lại từ trang module (Safari giữ trang trong bộ nhớ)
+  window.addEventListener('orientationchange', () => setTimeout(fit, 200));
 })();
 
 /* ===== Lọc theo khách: chọn phần mềm thiết kế + máy -> chỉ sáng các module dùng được ===== */
