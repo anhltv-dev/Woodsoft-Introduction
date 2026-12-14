@@ -806,6 +806,27 @@
   @keyframes botBlink{ 0%,92%,100%{ transform:scaleY(1); } 95%{ transform:scaleY(.1); } }
   @keyframes botAnt{ 0%,100%{ opacity:1; filter:drop-shadow(0 0 0 #FBBF24); } 50%{ opacity:.75; filter:drop-shadow(0 0 3px #FBBF24); } }
   .node.workflow:hover{ border-color:#F59E0B !important; box-shadow:0 6px 16px rgba(49,46,129,.18) !important; }
+  /* ===== Lọc theo khách (trình chiếu) ===== */
+  .fit-bar{ display:inline-flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:6px 16px; margin-top:14px; padding:5px 6px 5px 14px; background:#fff; border:1px solid #E4E7EC; border-radius:999px; font-size:12px; }
+  .fit-grp{ display:flex; align-items:center; gap:4px; }
+  .fit-grp > span{ font-weight:700; color:var(--ink-faint); margin-right:4px; }
+  .fit-b{ border:1px solid #E4E7EC; background:#fff; border-radius:999px; padding:4px 11px; font:inherit; font-weight:600; color:var(--ink-soft); cursor:pointer; transition:background .15s, color .15s, border-color .15s; }
+  .fit-b:hover{ border-color:var(--blue-500); color:var(--blue-700); }
+  .fit-b.on{ background:var(--blue-600); border-color:var(--blue-600); color:#fff; }
+  .fit-reset{ width:26px; height:26px; border-radius:50%; border:none; background:#F1F3F6; color:var(--ink-soft); cursor:pointer; visibility:hidden; }
+  .fit-bar.active .fit-reset{ visibility:visible; }
+  .fit-sum{ min-height:18px; margin-top:8px; font-size:12.5px; font-weight:600; color:var(--ink-soft); }
+  .fit-sum b{ color:var(--blue-700); }
+  .node, .chip, svg.connectors [data-l]{ transition:opacity .3s ease, filter .3s ease; }
+  .canvas.fit .node:not(.fit-on), .canvas.fit .chip:not(.fit-on), .canvas.fit .wf-bot, .canvas.fit .aux-tag,
+  .canvas.fit .ed-flow, .canvas.fit .wv-halo{ opacity:.13 !important; filter:grayscale(1); }
+  .canvas.fit .node.fit-on{ opacity:1 !important; }
+  .canvas.fit svg.connectors [data-l]:not(.fit-on){ opacity:.12; }
+  .canvas.fit svg.connectors [data-l].fit-on{ stroke:var(--blue-600) !important; stroke-width:2.2; }
+  svg.connectors .byp, svg.connectors .seg{ display:none; }
+  .canvas.fit svg.connectors line.bus:not(.seg){ opacity:.12; }
+  .canvas.fit svg.connectors .seg.fit-on{ display:inline; }
+  .canvas.fit svg.connectors .byp.fit-on{ display:inline; }
 </style>
 </head>
 <body>
@@ -818,6 +839,16 @@
 <div class="page-head">
   <div class="eyebrow">Quy trình sản xuất</div>
   <h1>Luồng dữ liệu sản xuất Woodsoft</h1>
+  <div class="fit-bar" id="fitBar">
+    <div class="fit-grp" data-g="src"><span>Thiết kế bằng</span>
+      <button type="button" class="fit-b" data-k="bazis">BAZIS</button><button type="button" class="fit-b" data-k="sketchup">SketchUp</button><button type="button" class="fit-b" data-k="autocad">AutoCAD</button><button type="button" class="fit-b" data-k="excel">Excel</button>
+    </div>
+    <div class="fit-grp" data-g="mac"><span>Xưởng có máy</span>
+      <button type="button" class="fit-b" data-k="panelsaw">Cưa</button><button type="button" class="fit-b" data-k="nesting">Nesting</button><button type="button" class="fit-b" data-k="may56mat">Khoan 5/6 mặt</button>
+    </div>
+    <button type="button" class="fit-reset" id="fitReset" title="Xem toàn bộ"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="fit-sum" id="fitSum"></div>
   </div>
 
 <div class="canvas-wrap">
@@ -853,35 +884,40 @@
         </marker>
       </defs>
       <!-- Dựng hình -> Wood viewer -->
-      <line x1="270" y1="65" x2="446" y2="65" marker-end="url(#arrow)"/>
+      <line data-l="dung-hinh wood-viewer" x1="270" y1="65" x2="446" y2="65" marker-end="url(#arrow)"/>
       <!-- SketchUp -> Wood viewer -->
-      <line x1="804" y1="65" x2="654" y2="65" marker-end="url(#arrow)"/>
+      <line data-l="sketchup wood-viewer" x1="804" y1="65" x2="654" y2="65" marker-end="url(#arrow)"/>
       <!-- Woodsoft Workflow chạy trong BAZIS (nét đứt) -->
-      <path class="wf-link" d="M270,82 L286,82 L286,127 L298,127"/>
+      <path data-l="dung-hinh workflow" class="wf-link" d="M270,82 L286,82 L286,127 L298,127"/>
       <!-- Dựng hình -> Dự toán -->
-      <line x1="115" y1="93" x2="115" y2="158" marker-end="url(#arrow)"/>
+      <line data-l="dung-hinh du-toan" x1="115" y1="93" x2="115" y2="158" marker-end="url(#arrow)"/>
       <!-- Dựng hình -> CNC -->
-      <path d="M170,93 L170,140 L290,140 L290,158" marker-end="url(#arrow)"/>
+      <path data-l="dung-hinh cnc" d="M170,93 L170,140 L290,140 L290,158" marker-end="url(#arrow)"/>
       <!-- Nguồn dữ liệu -> trục chung -> NestSaw Gateway -->
-      <line x1="290" y1="208" x2="290" y2="230"/>
-      <line x1="545" y1="206" x2="545" y2="230"/>
-      <line x1="725" y1="206" x2="725" y2="230"/>
-      <line x1="897" y1="133" x2="897" y2="230"/>
+      <line data-l="cnc bus" x1="290" y1="208" x2="290" y2="230"/>
+      <line data-l="autocad bus" x1="545" y1="206" x2="545" y2="230"/>
+      <line data-l="excel bus" x1="725" y1="206" x2="725" y2="230"/>
+      <line data-l="plugin bus" x1="897" y1="133" x2="897" y2="230"/>
       <line class="bus" x1="290" y1="230" x2="897" y2="230"/>
-      <line x1="669" y1="230" x2="669" y2="270" marker-end="url(#arrow)"/>
+      <line class="bus seg" data-l="bus seg-a" x1="290" y1="230" x2="545" y2="230"/><line class="bus seg" data-l="bus seg-b" x1="545" y1="230" x2="669" y2="230"/><line class="bus seg" data-l="bus seg-c" x1="669" y1="230" x2="725" y2="230"/><line class="bus seg" data-l="bus seg-d" x1="725" y1="230" x2="897" y2="230"/>
+      <line data-l="bus gateway" x1="669" y1="230" x2="669" y2="270" marker-end="url(#arrow)"/>
       <!-- Gateway -> 3 Studio -->
-      <path d="M669,332 L669,352 L481,352 L481,373" marker-end="url(#arrow)"/>
-      <line x1="669" y1="332" x2="669" y2="373" marker-end="url(#arrow)"/>
-      <path d="M669,332 L669,352 L857,352 L857,373" marker-end="url(#arrow)"/>
+      <path data-l="gateway cutting-studio" d="M669,332 L669,352 L481,352 L481,373" marker-end="url(#arrow)"/>
+      <line data-l="gateway nesting-studio" x1="669" y1="332" x2="669" y2="373" marker-end="url(#arrow)"/>
+      <path data-l="gateway cnc-studio" d="M669,332 L669,352 L857,352 L857,373" marker-end="url(#arrow)"/>
       <!-- Gateway -> Packing manager -->
-      <path d="M839,301 L1044,301 L1044,373" marker-end="url(#arrow)"/>
+      <path data-l="gateway packing" d="M839,301 L1044,301 L1044,373" marker-end="url(#arrow)"/>
       <!-- Studio -> máy -->
-      <line x1="481" y1="430" x2="481" y2="496" marker-end="url(#arrow)"/>
-      <line x1="669" y1="430" x2="669" y2="496" marker-end="url(#arrow)"/>
-      <line x1="857" y1="430" x2="857" y2="496" marker-end="url(#arrow)"/>
-      <line x1="1044" y1="430" x2="1044" y2="496" marker-end="url(#arrow)"/>
+      <line data-l="cutting-studio panelsaw" x1="481" y1="430" x2="481" y2="496" marker-end="url(#arrow)"/>
+      <line data-l="nesting-studio nesting" x1="669" y1="430" x2="669" y2="496" marker-end="url(#arrow)"/>
+      <line data-l="cnc-studio may56mat" x1="857" y1="430" x2="857" y2="496" marker-end="url(#arrow)"/>
+      <line data-l="packing packing-x" x1="1044" y1="430" x2="1044" y2="496" marker-end="url(#arrow)"/>
+      <!-- Lọc theo khách: 1 máy thì đi thẳng, không qua phân luồng -->
+      <path class="byp" data-l="bypass cutting-studio" d="M897,230 L897,352 L481,352 L481,373" marker-end="url(#arrow)"/>
+      <path class="byp" data-l="bypass nesting-studio" d="M897,230 L897,352 L669,352 L669,373" marker-end="url(#arrow)"/>
+      <path class="byp" data-l="bypass cnc-studio" d="M897,230 L897,352 L857,352 L857,373" marker-end="url(#arrow)"/>
       <!-- Dự toán -> Xuất kho -->
-      <line x1="115" y1="208" x2="115" y2="496" marker-end="url(#arrow)"/>
+      <line data-l="du-toan xuatkho" x1="115" y1="208" x2="115" y2="496" marker-end="url(#arrow)"/>
     </svg>
 
     <!-- Row 1: design tools band -->
@@ -1781,6 +1817,49 @@ mExtra.addEventListener('click', e => {
   modalEl.parentElement.scrollTop = 0;
 });
 let currentModalId = null;
+
+/* ===== Lọc theo khách: chọn phần mềm thiết kế + máy -> chỉ sáng các module dùng được ===== */
+(function(){
+  const PICK = {
+    bazis:['dung-hinh','cnc'], sketchup:['sketchup','plugin'], autocad:['autocad'], excel:['excel'],
+    panelsaw:['cutting-studio','panelsaw'], nesting:['nesting-studio','nesting'], may56mat:['cnc-studio','may56mat']
+  };
+  const bar = document.getElementById('fitBar'), sum = document.getElementById('fitSum');
+  const cv = document.querySelector('.canvas');
+  const order = ['dung-hinh','cnc','plugin','gateway','cutting-studio','nesting-studio','cnc-studio'];
+  function apply(){
+    const on = [...bar.querySelectorAll('.fit-b.on')];
+    const src = on.filter(b => b.closest('[data-g="src"]')).map(b => b.dataset.k);
+    const mac = on.filter(b => b.closest('[data-g="mac"]')).map(b => b.dataset.k);
+    const lit = new Set();
+    [...src, ...mac].forEach(k => PICK[k].forEach(id => lit.add(id)));
+    if(src.length && mac.length) lit.add('bus');
+    if(mac.length >= 2) lit.add('gateway'); else if(src.length && mac.length) lit.add('bypass');
+    const X = {bazis:290, autocad:545, excel:725, sketchup:897};
+    const xs = src.map(k => X[k]).concat(lit.has('gateway') ? 669 : 897);
+    const lo = Math.min(...xs), hi = Math.max(...xs);
+    [['seg-a',290,545],['seg-b',545,669],['seg-c',669,725],['seg-d',725,897]].forEach(([k,a,b]) => { if(a >= lo && b <= hi) lit.add(k); });
+    const active = on.length > 0;
+    cv.classList.toggle('fit', active);
+    bar.classList.toggle('active', active);
+    cv.querySelectorAll('.node, .chip').forEach(n => n.classList.toggle('fit-on', lit.has(n.dataset.id) && !(n.classList.contains('chip') && n.dataset.id === 'packing')));
+    cv.querySelectorAll('svg.connectors [data-l]').forEach(l => l.classList.toggle('fit-on', l.dataset.l.split(' ').every(t => lit.has(t))));
+    if(!active){ sum.innerHTML = ''; return; }
+    const names = order.filter(id => lit.has(id)).map(id => {
+      const n = cv.querySelector('.node[data-id="' + id + '"]');
+      let t = id === 'gateway' ? (EDITION === 'web' ? 'Layout Studio' : 'NestSaw Gateway') + ' (phân luồng)' : n.querySelector('.title').textContent.trim();
+      if(id.endsWith('-studio')) t = 'Woodsoft ' + t;
+      return '<b>' + t + '</b>';
+    });
+    sum.innerHTML = names.length ? 'Module khách cần: ' + names.join(' → ') : '';
+  }
+  bar.addEventListener('click', e => {
+    const b = e.target.closest('.fit-b');
+    if(b){ b.classList.toggle('on'); apply(); return; }
+    if(e.target.closest('#fitReset')){ bar.querySelectorAll('.fit-b.on').forEach(x => x.classList.remove('on')); apply(); }
+  });
+  document.querySelectorAll('.ed-card[data-ed]').forEach(c => c.addEventListener('click', () => setTimeout(apply, 0)));
+})();
 
 mFeatures.addEventListener('click', e => {
   const card = e.target.closest('.feature-card');
