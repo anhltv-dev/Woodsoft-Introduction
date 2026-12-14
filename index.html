@@ -819,12 +819,13 @@
   .fit-sum{ min-height:18px; margin-top:8px; font-size:12.5px; font-weight:600; color:var(--ink-soft); }
   .fit-sum b{ color:var(--blue-700); }
   .node, .chip, svg.connectors [data-l]{ transition:opacity .3s ease, filter .3s ease; }
-  .canvas.fit .node:not(.fit-on), .canvas.fit .chip:not(.fit-on), .canvas.fit .wf-bot, .canvas.fit .aux-tag,
+  .canvas.fit .node:not(.fit-on), .canvas.fit .chip:not(.fit-on), .canvas.fit:not(.fit-wf) .wf-bot, .canvas.fit .aux-tag,
   .canvas.fit .ed-flow, .canvas.fit .wv-halo{ opacity:.13 !important; filter:grayscale(1); }
   .canvas.fit .node.fit-on{ opacity:1 !important; }
   .canvas.fit svg.connectors [data-l]:not(.fit-on){ opacity:.12; }
   .canvas.fit svg.connectors [data-l].fit-on{ stroke:var(--blue-600) !important; stroke-width:2.4; stroke-dasharray:8 5; animation:fitFlow .9s linear infinite; }
   .canvas.fit svg.connectors [data-l].fit-on[marker-end]{ marker-end:url(#arrowFit); }
+  .canvas.fit svg.connectors path.wf-link.fit-on{ stroke:#F59E0B !important; }
   .canvas.fit svg.connectors [data-l].fit-on.rev{ animation-direction:reverse; }
   @keyframes fitFlow{ to{ stroke-dashoffset:-26; } }
   @media (prefers-reduced-motion:reduce){ .canvas.fit svg.connectors [data-l].fit-on{ animation:none; stroke-dasharray:none; } }
@@ -1836,13 +1837,13 @@ let currentModalId = null;
 /* ===== Lọc theo khách: chọn phần mềm thiết kế + máy -> chỉ sáng các module dùng được ===== */
 (function(){
   const PICK = {
-    bazis:['dung-hinh','cnc'], sketchup:['sketchup','plugin'], other:['autocad','excel'],
+    bazis:['dung-hinh','workflow','cnc'], sketchup:['sketchup','plugin'], other:['autocad','excel'],
     viewer:['wood-viewer'], packing:['packing'],
     panelsaw:['cutting-studio','panelsaw'], nesting:['nesting-studio','nesting'], may56mat:['cnc-studio','may56mat']
   };
   const bar = document.getElementById('fitBar'), sum = document.getElementById('fitSum');
   const cv = document.querySelector('.canvas');
-  const order = ['dung-hinh','cnc','plugin','gateway','cutting-studio','nesting-studio','cnc-studio','wood-viewer','packing'];
+  const order = ['dung-hinh','workflow','cnc','plugin','gateway','cutting-studio','nesting-studio','cnc-studio','wood-viewer','packing'];
   function apply(){
     const pick = g => [...bar.querySelectorAll('[data-g="' + g + '"] .fit-b.on')].map(b => b.dataset.k);
     const src = pick('src'), mac = pick('mac');
@@ -1865,6 +1866,7 @@ let currentModalId = null;
     const deskOnly = src.includes('other');
     if(deskOnly && EDITION !== 'desk') setEdition('desk');
     cv.classList.toggle('fit-desk-only', deskOnly);
+    cv.classList.toggle('fit-wf', lit.has('workflow'));
     document.body.classList.toggle('fit-desk-only', deskOnly);
     cv.classList.toggle('fit', active);
     bar.classList.toggle('active', active);
