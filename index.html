@@ -826,6 +826,7 @@
   .canvas.fit svg.connectors [data-l].fit-on{ stroke:var(--blue-600) !important; stroke-width:2.2; }
   svg.connectors .byp, svg.connectors .seg{ display:none; }
   /* Phần mềm khác (DXF / Excel): chỉ có bản Desktop · Woodsoft Studio */
+  body.fit-desk-only .st-ed-switch[data-to="web"]{ display:none !important; }
   .canvas.fit-desk-only .ed-card.web{ opacity:.15 !important; filter:grayscale(1); pointer-events:none; }
   .canvas.fit svg.connectors line.bus:not(.seg){ opacity:.12; }
   .canvas.fit svg.connectors .seg.fit-on{ display:inline; }
@@ -1857,6 +1858,7 @@ let currentModalId = null;
     const deskOnly = src.includes('other');
     if(deskOnly && EDITION !== 'desk') setEdition('desk');
     cv.classList.toggle('fit-desk-only', deskOnly);
+    document.body.classList.toggle('fit-desk-only', deskOnly);
     cv.classList.toggle('fit', active);
     bar.classList.toggle('active', active);
     cv.querySelectorAll('.node, .chip').forEach(n => n.classList.toggle('fit-on', lit.has(n.dataset.id)));
