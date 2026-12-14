@@ -645,6 +645,49 @@
   .st-more-row .st-more{ margin:0; }
   .st-more.yt{ background:#fff; color:#B4231A; border:1px solid #F1C4C0; }
   .st-more{ display:inline-flex; align-items:center; gap:8px; margin:0 0 18px; padding:9px 16px; border-radius:999px; background:linear-gradient(135deg,#ffe09a,#f3b43f); color:#5a3d05; font-size:12.5px; font-weight:800; text-decoration:none; }
+  .ver-pills{ position:absolute; right:8px; bottom:-9px; display:flex; gap:4px; z-index:2; }
+  .vp{ display:inline-flex; align-items:center; gap:3px; padding:1px 6px; border-radius:999px; font-size:9px; font-weight:800; letter-spacing:.02em; line-height:1.5; white-space:nowrap; border:1.5px solid #fff; }
+  .vp i{ font-size:8px; }
+  .vp.web{ background:#10B981; color:#fff; }
+  .vp.desk{ background:#1E3A8A; color:#fff; }
+  .node.studio .num{ display:none; }
+  .ver-legend{ position:absolute; left:198px; top:454px; display:grid; gap:4px; font-size:11px; font-weight:600; color:var(--ink-soft); }
+  .ver-legend .vp{ margin-right:4px; }
+  .vp .bolt{ color:#FBBF24; font-size:8.5px; margin-left:1px; }
+  .vp{ transition:transform .2s ease, box-shadow .2s ease; }
+  .ver-legend{ top:452px !important; font-size:10.5px !important; }
+  .vi{ position:relative; width:20px; height:20px; border-radius:50%; display:grid; place-items:center; color:#fff; font-size:9.5px; border:2px solid #fff; box-shadow:0 2px 5px rgba(16,24,40,.25); transition:transform .2s ease, box-shadow .2s ease; }
+  .vi.web{ background:#10B981; }
+  .vi.desk{ background:#1E3A8A; }
+  .vi b{ position:absolute; right:-5px; top:-6px; width:12px; height:12px; border-radius:50%; background:#FBBF24; color:#1E1B4B; font-size:6.5px; display:grid; place-items:center; }
+  .ver-pills{ bottom:-11px !important; gap:5px !important; }
+  .ver-legend .lg{ display:flex; align-items:center; gap:8px; }
+  .ver-legend .vi{ flex:none; }
+  .ver-legend{ top:458px !important; gap:7px !important; width:270px; }
+  .ver-legend .lg > span:last-child{ line-height:1.35; }
+  .vi.web{ border-color:#FBBF24 !important; box-shadow:0 0 0 1.5px #fff, 0 2px 5px rgba(16,24,40,.25) !important; }
+  .vi.web{ border-color:#fff !important; box-shadow:0 2px 5px rgba(16,24,40,.25) !important; }
+  /* Workflow = helper module: same light card as Studio support tools */
+  .node.workflow{ background:#fff !important; color:var(--ink) !important; border:1px solid #E8D3A0 !important;
+    box-shadow:0 1px 2px rgba(16,24,40,.06) !important; animation:none !important; }
+  .node.workflow .txt .sub{ color:var(--ink-faint) !important; }
+  .node.workflow .icon.img{ background:transparent; }
+  svg.connectors path.wf-link{ stroke:#F59E0B !important; }
+  .aux-tag{ position:absolute; left:420px; top:91px; z-index:3; pointer-events:none; padding:0 6px; border-radius:999px;
+    background:#FFF3D6; color:#9A6B12; border:1px solid #E8D3A0; font-size:8.5px; font-weight:800; letter-spacing:.08em; }
+  /* little bot on the Workflow card */
+  .wf-bot{
+    position:absolute; left:468px; top:99px; z-index:3; pointer-events:none;
+    width:32px; height:32px; filter:drop-shadow(0 3px 5px rgba(49,46,129,.35));
+    animation:botFloat 3s ease-in-out infinite;
+  }
+  .wf-bot svg{ display:block; overflow:visible; }
+  .bot-eyes{ transform-box:fill-box; transform-origin:center; animation:botBlink 4s infinite; }
+  .bot-ant{ animation:botAnt 1.6s ease-in-out infinite; }
+  @keyframes botFloat{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-3px); } }
+  @keyframes botBlink{ 0%,92%,100%{ transform:scaleY(1); } 95%{ transform:scaleY(.1); } }
+  @keyframes botAnt{ 0%,100%{ opacity:1; filter:drop-shadow(0 0 0 #FBBF24); } 50%{ opacity:.75; filter:drop-shadow(0 0 3px #FBBF24); } }
+  .node.workflow:hover{ border-color:#F59E0B !important; box-shadow:0 6px 16px rgba(49,46,129,.18) !important; }
 </style>
 </head>
 <body>
@@ -663,8 +706,12 @@
   <div class="canvas">
     <div class="band"></div>
     <div class="studio-frame"></div>
-    <div class="studio-label"><i class="fa-solid fa-desktop"></i> WOODSOFT STUDIO <span>· một phần mềm, nhiều module</span></div>
+    <div class="studio-label"><i class="fa-solid fa-layer-group"></i> WOODSOFT STUDIO <span>· mỗi module có bản Web và bản Desktop</span></div>
     <div class="tools-label">Công cụ hỗ trợ</div>
+    <div class="ver-legend">
+      <div class="lg"><span class="vi web"><i class="fa-solid fa-globe"></i></span> <span><b>Web</b>: nhanh gọn, tự tối ưu toàn bộ</span></div>
+      <div class="lg"><span class="vi desk"><i class="fa-solid fa-desktop"></i></span> <span><b>Desktop</b>: chỉnh sửa chuyên sâu</span></div>
+    </div>
 
     <svg class="connectors" viewBox="0 0 1180 570">
       <defs>
@@ -721,11 +768,29 @@
       <span class="num">9</span>
     </div>
 
-    <div class="node small workflow" data-id="workflow" style="left:300px; top:99px; width:172px; height:38px;">
+    <div class="node small workflow" data-id="workflow" style="left:300px; top:99px; width:184px; height:38px;">
       <div class="icon img"><img src="images/woodsoft-workflow/icon.png" alt=""></div>
-      <div class="txt"><span class="title">Woodsoft Workflow</span><span class="sub">1 cú bấm · chạy tự động</span></div>
+      <div class="txt"><span class="title">Woodsoft Workflow</span><span class="sub">Tự động xuất file</span></div>
     </div>
-    <div class="auto-ribbon"><i class="fa-solid fa-bolt"></i> AUTOMATION</div>
+    <div class="wf-bot" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="32" height="32">
+        <defs>
+          <linearGradient id="botHead" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#818CF8"/><stop offset="1" stop-color="#4338CA"/></linearGradient>
+          <radialGradient id="botGlow"><stop offset="0" stop-color="#FDE68A"/><stop offset="1" stop-color="#F59E0B"/></radialGradient>
+        </defs>
+        <line x1="16" y1="4.5" x2="16" y2="9" stroke="#A5B4FC" stroke-width="1.6" stroke-linecap="round"/>
+        <circle class="bot-ant" cx="16" cy="3.6" r="2.3" fill="url(#botGlow)"/>
+        <rect x="2.6" y="14" width="3" height="7.5" rx="1.5" fill="#6366F1"/>
+        <rect x="26.4" y="14" width="3" height="7.5" rx="1.5" fill="#6366F1"/>
+        <rect x="5" y="8.6" width="22" height="18.4" rx="7" fill="url(#botHead)"/>
+        <rect x="8.6" y="12.6" width="14.8" height="10" rx="5" fill="#1E1B4B"/>
+        <g class="bot-eyes" fill="#67E8F9">
+          <rect x="11.6" y="15.2" width="2.8" height="3.8" rx="1.4"/>
+          <rect x="17.6" y="15.2" width="2.8" height="3.8" rx="1.4"/>
+        </g>
+        <path d="M14.2 20.6 Q16 21.7 17.8 20.6" fill="none" stroke="#67E8F9" stroke-width="1" stroke-linecap="round"/>
+      </svg>
+    </div>
 
 
     <div class="node small external" data-id="sketchup" style="left:804px; top:45px; width:186px; height:40px;">
@@ -764,24 +829,28 @@
 
     <!-- Woodsoft Studio -->
     <div class="node studio" data-id="gateway" style="left:499px; top:272px; width:340px; height:60px;">
+      <div class="ver-pills"><span class="vi web" title="Bản Web: nhanh gọn, tự tối ưu toàn bộ, chạy tự động bằng Woodsoft Workflow"><i class="fa-solid fa-globe"></i></span><span class="vi desk" title="Bản Desktop: chỉnh sửa chuyên sâu"><i class="fa-solid fa-desktop"></i></span></div>
       <div class="icon img"><img src="images/woodsoft-studio/icon_gateway.png" alt=""></div>
       <div class="txt">
-        <span class="title">NestSaw Gateway</span>
+        <span class="title">Data Analyzer · NestSaw Gateway</span>
         <span class="sub">Phân luồng · Điều độ · Dự toán</span>
       </div>
     </div>
 
     <div class="node studio" data-id="cutting-studio" style="left:396px; top:375px; width:170px; height:55px;">
+      <div class="ver-pills"><span class="vi web" title="Bản Web: nhanh gọn, tự tối ưu toàn bộ, chạy tự động bằng Woodsoft Workflow"><i class="fa-solid fa-globe"></i></span><span class="vi desk" title="Bản Desktop: chỉnh sửa chuyên sâu"><i class="fa-solid fa-desktop"></i></span></div>
       <div class="icon img"><img src="images/woodsoft-studio/icon_cutting.png" alt=""></div>
       <div class="txt"><span class="title">Cutting Studio</span><span class="sub">Cắt ván Panel Saw</span></div>
     </div>
 
     <div class="node studio" data-id="nesting-studio" style="left:584px; top:375px; width:170px; height:55px;">
+      <div class="ver-pills"><span class="vi web" title="Bản Web: nhanh gọn, tự tối ưu toàn bộ, chạy tự động bằng Woodsoft Workflow"><i class="fa-solid fa-globe"></i></span><span class="vi desk" title="Bản Desktop: chỉnh sửa chuyên sâu"><i class="fa-solid fa-desktop"></i></span></div>
       <div class="icon img"><img src="images/woodsoft-studio/icon_nesting.png" alt=""></div>
       <div class="txt"><span class="title">Nesting Studio</span><span class="sub">Xếp ván CNC</span></div>
     </div>
 
     <div class="node studio" data-id="cnc-studio" style="left:772px; top:375px; width:170px; height:55px;">
+      <div class="ver-pills"><span class="vi web" title="Bản Web: nhanh gọn, tự tối ưu toàn bộ, chạy tự động bằng Woodsoft Workflow"><i class="fa-solid fa-globe"></i></span><span class="vi desk" title="Bản Desktop: chỉnh sửa chuyên sâu"><i class="fa-solid fa-desktop"></i></span></div>
       <div class="icon img"><img src="images/woodsoft-studio/icon_cnc.png" alt=""></div>
       <div class="txt"><span class="title">CNC Studio</span><span class="sub">Gia công từng chi tiết</span></div>
     </div>
