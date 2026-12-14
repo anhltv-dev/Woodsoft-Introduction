@@ -673,7 +673,7 @@
   .canvas.ed-web .node[data-id="packing"]{ padding-left:16px !important; }
   .canvas.ed-web .node[data-id="packing"]{ border-color:#7DD3FC !important; }
   /* Wood Viewer also belongs to Optimizers: mini blue frame in web mode */
-  .wv-halo{ position:absolute; left:440px; top:28px; width:220px; height:75px; border:1.6px dashed #38BDF8; border-radius:18px;
+  .wv-halo{ position:absolute; left:440px; top:31px; width:220px; height:69px; border:1.6px dashed #38BDF8; border-radius:18px;
     background:linear-gradient(180deg, rgba(186,230,253,.45), rgba(186,230,253,.2)); opacity:0; transform:scale(.92); transition:opacity .4s ease, transform .4s ease; pointer-events:none; }
   .canvas.ed-web .wv-halo{ opacity:1; transform:none; }
   .canvas.ed-web .node[data-id="wood-viewer"] .cloud-badge, .canvas.ed-web .node[data-id="wood-viewer"] .icon{ display:none; }
@@ -795,7 +795,7 @@
     background:#FFF3D6; color:#9A6B12; border:1px solid #E8D3A0; font-size:8.5px; font-weight:800; letter-spacing:.08em; }
   /* little bot on the Workflow card */
   .wf-bot{
-    position:absolute; left:486px; top:99px; z-index:3; pointer-events:none;
+    position:absolute; left:486px; top:111px; z-index:3; pointer-events:none;
     width:32px; height:32px; filter:drop-shadow(0 3px 5px rgba(49,46,129,.35));
     animation:botFloat 3s ease-in-out infinite;
   }
@@ -834,12 +834,12 @@
         </linearGradient>
       </defs>
       <rect class="ef-line" x="190.8" y="252.8" width="948.4" height="194.4" rx="22"/>
-      <rect class="ef-line" x="440.8" y="28.8" width="218.4" height="73.4" rx="18"/>
-      <path class="ef-line ef-link" d="M640,103 L640,252"/>
-      <circle class="ef-dot" r="3.2"><animateMotion dur="1.6s" repeatCount="indefinite" path="M640,103 L640,252"/></circle>
+      <rect class="ef-line" x="440.8" y="31.8" width="218.4" height="67.4" rx="16"/>
+      <path class="ef-line ef-link" d="M640,100 L640,252"/>
+      <circle class="ef-dot" r="3.2"><animateMotion dur="1.6s" repeatCount="indefinite" path="M640,100 L640,252"/></circle>
     </svg>
     <div class="ed-panel">
-      <div class="ed-head"><i class="fa-solid fa-layer-group"></i> HAI PHIÊN BẢN</div>
+      <div class="ed-head"><i class="fa-solid fa-layer-group"></i> 2 PHIÊN BẢN</div>
       <div class="ed-card web" data-ed="web" role="button" tabindex="0" title="Bấm để xem bản Web"><span class="vi web"><i class="fa-solid fa-cloud"></i></span><div><b>Woodsoft Optimizers</b><span>Web · nhanh, tối ưu toàn bộ</span></div></div>
       <div class="ed-card desk" data-ed="desk" role="button" tabindex="0" title="Bấm để xem bản Desktop"><span class="vi desk"><i class="fa-solid fa-desktop"></i></span><div><b>Woodsoft Studio</b><span>Desktop · chỉnh sửa chuyên sâu</span></div></div>
       <div class="ed-acc"><i class="fa-solid fa-user-check"></i> Dùng chung 1 tài khoản đăng nhập</div>
@@ -857,7 +857,7 @@
       <!-- SketchUp -> Wood viewer -->
       <line x1="804" y1="65" x2="654" y2="65" marker-end="url(#arrow)"/>
       <!-- Woodsoft Workflow chạy trong BAZIS (nét đứt) -->
-      <path class="wf-link" d="M270,82 L286,82 L286,116 L298,116"/>
+      <path class="wf-link" d="M270,82 L286,82 L286,127 L298,127"/>
       <!-- Dựng hình -> Dự toán -->
       <line x1="115" y1="93" x2="115" y2="158" marker-end="url(#arrow)"/>
       <!-- Dựng hình -> CNC -->
@@ -898,7 +898,7 @@
       <span class="num">6</span>
     </div>
 
-    <div class="node small workflow" data-id="workflow" style="left:300px; top:99px; width:202px; height:38px;">
+    <div class="node small workflow" data-id="workflow" style="left:300px; top:108px; width:202px; height:38px;">
       <div class="icon img"><img src="images/woodsoft-workflow/icon.png" alt=""></div>
       <div class="txt"><span class="title">Woodsoft Workflow</span><span class="sub">Tự động xuất file</span></div>
       <span class="num">4</span>
