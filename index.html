@@ -856,7 +856,7 @@
       <button type="button" class="fit-b" data-k="panelsaw">Cưa</button><button type="button" class="fit-b" data-k="nesting">Nesting</button><button type="button" class="fit-b" data-k="may56mat">Khoan 5/6 mặt</button>
     </div>
     <div class="fit-grp" data-g="add"><span>Dùng thêm</span>
-      <button type="button" class="fit-b" data-k="viewer" title="Chỉ dùng với BAZIS hoặc SketchUp">Wood Viewer</button><button type="button" class="fit-b" data-k="packing" title="Chỉ dùng với BAZIS hoặc SketchUp">Packing</button>
+      <button type="button" class="fit-b" data-k="dutoan" data-need="bazis" title="Chỉ dùng với BAZIS">Dự toán</button><button type="button" class="fit-b" data-k="viewer" title="Chỉ dùng với BAZIS hoặc SketchUp">Wood Viewer</button><button type="button" class="fit-b" data-k="packing" title="Chỉ dùng với BAZIS hoặc SketchUp">Packing</button>
     </div>
     <button type="button" class="fit-reset" id="fitReset" title="Xem toàn bộ"><i class="fa-solid fa-xmark"></i></button>
   </div>
@@ -1838,18 +1838,21 @@ let currentModalId = null;
 (function(){
   const PICK = {
     bazis:['dung-hinh','workflow','cnc'], sketchup:['sketchup','plugin'], other:['autocad','excel'],
-    viewer:['wood-viewer'], packing:['packing'],
+    viewer:['wood-viewer'], packing:['packing'], dutoan:['du-toan','xuatkho'],
     panelsaw:['cutting-studio','panelsaw'], nesting:['nesting-studio','nesting'], may56mat:['cnc-studio','may56mat']
   };
   const bar = document.getElementById('fitBar'), sum = document.getElementById('fitSum');
   const cv = document.querySelector('.canvas');
-  const order = ['dung-hinh','workflow','cnc','plugin','gateway','cutting-studio','nesting-studio','cnc-studio','wood-viewer','packing'];
+  const order = ['dung-hinh','workflow','cnc','plugin','gateway','cutting-studio','nesting-studio','cnc-studio','du-toan','wood-viewer','packing'];
   function apply(){
     const pick = g => [...bar.querySelectorAll('[data-g="' + g + '"] .fit-b.on')].map(b => b.dataset.k);
     const src = pick('src'), mac = pick('mac');
     // Wood Viewer / Packing chỉ dùng được khi khách thiết kế bằng BAZIS hoặc SketchUp
     const addOk = src.includes('bazis') || src.includes('sketchup');
-    bar.querySelectorAll('[data-g="add"] .fit-b').forEach(b => { b.disabled = !addOk; if(!addOk) b.classList.remove('on'); });
+    bar.querySelectorAll('[data-g="add"] .fit-b').forEach(b => {
+      const ok = b.dataset.need ? src.includes(b.dataset.need) : addOk;   // Dự toán: chỉ BAZIS
+      b.disabled = !ok; if(!ok) b.classList.remove('on');
+    });
     const add = pick('add');
     const on = [...bar.querySelectorAll('.fit-b.on')];
     const lit = new Set();
