@@ -572,6 +572,88 @@
   }
   .studio-label span{ font-weight:600; letter-spacing:0; opacity:.85; }
   .studio-label i{ margin-right:4px; }
+  /* two editions of the same module set */
+  .studio-label.ed2{ display:flex; align-items:center; gap:8px; padding:3px 6px; background:#fff; border:1.5px solid #E0A93A; box-shadow:0 3px 8px rgba(243,180,63,.25); letter-spacing:.02em; top:239px; gap:6px; }
+  .studio-label .ed{ display:inline-flex; align-items:center; gap:6px; padding:2px 10px 2px 3px; border-radius:999px; font-weight:850; }
+  .studio-label .ed.desk{ background:linear-gradient(135deg,#ffe09a,#f3b43f); color:#5a3d05; }
+  .studio-label .ed.web{ background:#D1FAE5; color:#065F46; }
+  .studio-label .ed em{ font-style:normal; font-weight:600; letter-spacing:0; opacity:.8; }
+  .studio-label .ed .vi{ width:18px; height:18px; font-size:8.5px; border-width:1.5px; margin:0; }
+  .studio-label .ed-or{ font-size:10px; font-weight:600; letter-spacing:0; color:#9A6B12; font-style:italic; }
+  .studio-label.ed2 i{ margin:0; }
+  .ver-legend .lg.note{ font-size:9.5px; font-weight:500; font-style:italic; color:var(--ink-faint); padding-left:28px; }
+  .ver-legend{ top:456px !important; gap:5px !important; width:280px !important; white-space:nowrap; font-size:10px !important; }
+  .ed-panel{ position:absolute; left:204px; top:266px; width:182px; display:grid; gap:7px; }
+  .ed-head{ font-size:10.5px; font-weight:850; letter-spacing:.08em; color:#9A6B12; }
+  .ed-head i{ margin-right:3px; }
+  .ed-card{ display:flex; align-items:center; gap:7px; padding:7px 8px; border-radius:12px; background:#fff; border:1px solid #F0D9A0; box-shadow:0 1px 3px rgba(16,24,40,.06); }
+  .ed-card .vi{ flex:none; width:22px; height:22px; font-size:10px; }
+  .ed-card b{ display:block; white-space:nowrap; font-size:11.5px; font-weight:800; color:var(--ink); line-height:1.2; }
+  .ed-card span:not(.vi){ display:block; white-space:nowrap; font-size:9px; color:var(--ink-faint); line-height:1.3; margin-top:1px; }
+  .ed-card.desk{ border-left:3px solid #1E3A8A; }
+  .ed-card.web{ border-left:3px solid #10B981; }
+  .ed-note{ font-size:9.5px; font-style:italic; color:#9A6B12; padding-left:2px; }
+  .ed-note i{ font-size:8.5px; margin-left:2px; }
+  .cloud-badge{ position:absolute; right:-7px; bottom:-8px; width:22px; height:22px; border-radius:50%; background:#fff; color:#0EA5E9; display:grid; place-items:center; font-size:11px; border:1.5px solid #BAE6FD; box-shadow:0 2px 5px rgba(16,24,40,.2); z-index:2; }
+  .gw-names .gw-sep{ opacity:.55; font-weight:600; margin:0 2px; }
+  .gw-names .gw-web{ white-space:nowrap; }
+  .gw-names .gw-web i{ color:#BAE6FD; font-size:.85em; margin-right:2px; }
+  .vi.web{ background:#0EA5E9 !important; }
+  .ed-card.web{ border-left-color:#0EA5E9 !important; }
+  .ed-note .fa-cloud{ color:#0EA5E9; font-size:9px; margin:0 1px 0 0; }
+  .node.src-lite{ background:#fff !important; color:#475569 !important; border:1px solid #CBD5E1 !important; box-shadow:none !important; padding:0 10px !important; gap:7px !important; }
+  .node.src-lite .icon{ background:#F1F5F9 !important; color:#64748B !important; width:22px !important; height:22px !important; font-size:11px !important; box-shadow:none !important; }
+  .node.src-lite .txt .title{ font-size:11.5px !important; font-weight:700 !important; color:#475569 !important; }
+  .node.src-lite{ opacity:.55; background:rgba(255,255,255,.7) !important; border:1px dashed #CBD5E1 !important; transition:opacity .2s ease; }
+  .node.src-lite .icon{ background:transparent !important; color:#94A3B8 !important; }
+  .node.src-lite .txt .title{ color:#94A3B8 !important; font-weight:600 !important; }
+  .node.src-lite:hover{ opacity:1; }
+  .node.src-lite:hover{ border-color:#94A3B8 !important; box-shadow:0 3px 8px rgba(16,24,40,.1) !important; }
+  .st-web{ background:#F0F9FF; border:1px solid #BAE6FD; border-radius:14px; padding:12px 14px 6px; margin:0 0 16px; }
+  .st-web-head{ display:flex; gap:10px; align-items:center; margin-bottom:8px; }
+  .st-web-head .vi{ flex:none; width:26px; height:26px; font-size:12px; }
+  .st-web-head b{ display:block; font-size:13px; color:#075985; }
+  .st-web-head span:not(.vi){ display:block; font-size:12px; color:#0369A1; }
+  .st-web-feats{ list-style:none; margin:0 0 10px !important; padding:0 !important; display:grid; gap:5px; }
+  .st-web-feats li{ display:flex; gap:8px; font-size:12.5px; line-height:1.45; color:#334155; }
+  .st-web-feats li i{ color:#0EA5E9; font-size:11px; margin-top:4px; }
+  .st-desk-head{ display:flex; align-items:center; gap:8px; margin:4px 0 10px; padding-top:12px; border-top:1px dashed #E2E8F0; }
+  .st-desk-head .vi{ flex:none; width:24px; height:24px; font-size:11px; }
+  .st-desk-head b{ font-size:13px; color:#1E3A8A; }
+  .st-desk-head span:not(.vi){ font-size:12px; color:var(--ink-faint); }
+  /* ===== edition switch (Web / Desktop) ===== */
+  .ed-card{ cursor:pointer; transition:opacity .25s ease, transform .2s ease, box-shadow .25s ease, background .25s ease; }
+  .ed-card:hover{ transform:translateX(2px); }
+  .canvas.ed-web .ed-card.desk, .canvas.ed-desk .ed-card.web{ opacity:.5; box-shadow:none; }
+  .canvas.ed-web .ed-card.web{ background:#E0F2FE; border-color:#7DD3FC; box-shadow:0 0 0 2px rgba(14,165,233,.25), 0 4px 10px rgba(14,165,233,.18); }
+  .canvas.ed-desk .ed-card.desk{ background:#FFF7E0; border-color:#E0A93A; box-shadow:0 0 0 2px rgba(30,58,138,.18), 0 4px 10px rgba(30,58,138,.15); }
+  .ed-note .fa-hand-pointer{ font-size:9px; margin-right:2px; }
+  .studio-frame{ transition:background .4s ease, border-color .4s ease; }
+  .canvas.ed-web .studio-frame{ background:linear-gradient(180deg, rgba(186,230,253,.38), rgba(186,230,253,.16)); border-color:#38BDF8; }
+  .canvas.ed-web .ed-head{ color:#0369A1; }
+  .gw-names .gw-web-name, .gw-names .gw-desk-name{ white-space:nowrap; }
+  .canvas.ed-web .gw-desk-name, .canvas.ed-desk .gw-web-name{ display:none; }
+  .ed-badge{ position:absolute; right:-7px; bottom:-8px; width:22px; height:22px; border-radius:50%; background:#fff; display:grid; place-items:center; font-size:10.5px; border:1.5px solid #BAE6FD; box-shadow:0 2px 5px rgba(16,24,40,.2); z-index:2; }
+  .ed-badge i{ grid-area:1/1; }
+  .ed-badge .fa-cloud{ color:#0EA5E9; }
+  .ed-badge .fa-desktop{ color:#1E3A8A; font-size:9.5px; }
+  .canvas.ed-web .ed-badge .fa-desktop, .canvas.ed-desk .ed-badge .fa-cloud{ display:none; }
+  .canvas.ed-desk .ed-badge{ border-color:#C7D2FE; }
+  .node.studio.ed-flip{ animation:edFlip .5s ease; }
+  @keyframes edFlip{ 0%{ transform:rotateX(0); } 50%{ transform:rotateX(90deg); } 100%{ transform:rotateX(0); } }
+  #m-extra[data-ed="web"] .st-desk-wrap, #m-extra[data-ed="desk"] .st-web{ display:none; }
+  #m-extra[data-ed="desk"] .st-desk-head{ border-top:none; padding-top:0; }
+  .st-web-soon{ font-size:12.5px; color:#0369A1; margin:2px 0 8px; }
+  .st-ed-switch{ display:inline-flex; align-items:center; gap:6px; margin:4px 0 14px; padding:6px 12px; border-radius:999px; border:1px solid #CBD5E1; background:#fff; color:#334155; font-size:12px; font-weight:700; cursor:pointer; }
+  .st-ed-switch:hover{ border-color:#94A3B8; }
+  /* web mode: one cloud for all modules, no app icons */
+  .canvas.ed-web .node.studio .icon.img{ display:none; }
+  .canvas.ed-web .node.studio .ed-badge{ display:none; }
+  .canvas.ed-web .node.studio{ padding-left:16px; border-color:#7DD3FC !important; }
+  .ed-cloud-tag{ position:absolute; left:806px; top:238px; z-index:3; display:none; align-items:center; gap:7px; padding:4px 14px 4px 10px; border-radius:999px; background:#fff; color:#0369A1; border:1.5px solid #38BDF8; font-size:12px; font-weight:800; box-shadow:0 3px 10px rgba(14,165,233,.25); white-space:nowrap; }
+  .ed-cloud-tag i{ font-size:17px; color:#0EA5E9; }
+  .canvas.ed-web .ed-cloud-tag{ display:inline-flex; animation:edTagIn .45s ease; }
+  @keyframes edTagIn{ from{ opacity:0; transform:translateY(-6px); } to{ opacity:1; transform:none; } }
   .tools-label{
     position:absolute; left:208px; top:273px;
     font-size:10.5px; font-weight:700; color:#9A6B12; text-transform:uppercase; letter-spacing:.06em;
@@ -703,14 +785,15 @@
   </div>
 
 <div class="canvas-wrap">
-  <div class="canvas">
+  <div class="canvas ed-web">
     <div class="band"></div>
     <div class="studio-frame"></div>
-    <div class="studio-label"><i class="fa-solid fa-layer-group"></i> WOODSOFT STUDIO <span>· mỗi module có bản Web và bản Desktop</span></div>
-    <div class="tools-label">Công cụ hỗ trợ</div>
-    <div class="ver-legend">
-      <div class="lg"><span class="vi web"><i class="fa-solid fa-globe"></i></span> <span><b>Web</b>: nhanh gọn, tự tối ưu toàn bộ</span></div>
-      <div class="lg"><span class="vi desk"><i class="fa-solid fa-desktop"></i></span> <span><b>Desktop</b>: chỉnh sửa chuyên sâu</span></div>
+    <div class="ed-cloud-tag"><i class="fa-solid fa-cloud"></i> Woodsoft Optimizers</div>
+    <div class="ed-panel">
+      <div class="ed-head"><i class="fa-solid fa-layer-group"></i> HAI PHIÊN BẢN</div>
+      <div class="ed-card web" data-ed="web" role="button" tabindex="0" title="Bấm để xem bản Web"><span class="vi web"><i class="fa-solid fa-cloud"></i></span><div><b>Woodsoft Optimizers</b><span>Web · nhanh, tối ưu toàn bộ</span></div></div>
+      <div class="ed-card desk" data-ed="desk" role="button" tabindex="0" title="Bấm để xem bản Desktop"><span class="vi desk"><i class="fa-solid fa-desktop"></i></span><div><b>Woodsoft Studio</b><span>Desktop · chỉnh sửa chuyên sâu</span></div></div>
+      <div class="ed-note"><i class="fa-solid fa-hand-pointer"></i> Bấm để chọn phiên bản</div>
     </div>
 
     <svg class="connectors" viewBox="0 0 1180 570">
@@ -736,10 +819,6 @@
       <line x1="897" y1="133" x2="897" y2="230"/>
       <line class="bus" x1="290" y1="230" x2="897" y2="230"/>
       <line x1="669" y1="230" x2="669" y2="270" marker-end="url(#arrow)"/>
-      <text class="ftag" x="296" y="224">DXF</text>
-      <text class="ftag" x="551" y="224">DWG · DXF</text>
-      <text class="ftag" x="731" y="224">XLSX</text>
-      <text class="ftag" x="903" y="224">Plugin</text>
       <!-- Gateway -> 3 Studio -->
       <path d="M669,332 L669,352 L481,352 L481,373" marker-end="url(#arrow)"/>
       <line x1="669" y1="332" x2="669" y2="373" marker-end="url(#arrow)"/>
@@ -766,6 +845,7 @@
       <div class="icon"><i class="fa-solid fa-eye"></i></div>
       <div class="txt"><span class="title">Wood Viewer</span></div>
       <span class="num">9</span>
+      <span class="cloud-badge" title="Bản Web"><i class="fa-solid fa-cloud"></i></span>
     </div>
 
     <div class="node small workflow" data-id="workflow" style="left:300px; top:99px; width:184px; height:38px;">
@@ -818,62 +898,50 @@
     </div>
 
     <!-- Nguồn file khác vào Gateway -->
-    <div class="node small external" data-id="autocad" style="left:475px; top:162px; width:140px; height:44px;">
+    <div class="node small src-lite" data-id="autocad" style="left:490px; top:174px; width:110px; height:32px;">
       <div class="icon"><i class="fa-solid fa-compass-drafting"></i></div>
       <div class="txt"><span class="title">AutoCAD</span></div>
     </div>
-    <div class="node small external" data-id="excel" style="left:655px; top:162px; width:140px; height:44px;">
+    <div class="node small src-lite" data-id="excel" style="left:670px; top:174px; width:110px; height:32px;">
       <div class="icon"><i class="fa-solid fa-file-excel"></i></div>
       <div class="txt"><span class="title">Excel</span></div>
     </div>
 
     <!-- Woodsoft Studio -->
     <div class="node studio" data-id="gateway" style="left:499px; top:272px; width:340px; height:60px;">
-      <div class="ver-pills"><span class="vi web" title="Bản Web: nhanh gọn, tự tối ưu toàn bộ, chạy tự động bằng Woodsoft Workflow"><i class="fa-solid fa-globe"></i></span><span class="vi desk" title="Bản Desktop: chỉnh sửa chuyên sâu"><i class="fa-solid fa-desktop"></i></span></div>
       <div class="icon img"><img src="images/woodsoft-studio/icon_gateway.png" alt=""></div>
       <div class="txt">
-        <span class="title">Data Analyzer · NestSaw Gateway</span>
-        <span class="sub">Phân luồng · Điều độ · Dự toán</span>
+        <span class="title gw-names"><span class="gw-desk-name">NestSaw Gateway</span><span class="gw-web-name">Layout Studio</span></span>
+        <span class="sub">Phân luồng · Điều độ</span>
       </div>
+      <span class="ed-badge"><i class="fa-solid fa-cloud"></i><i class="fa-solid fa-desktop"></i></span>
     </div>
 
     <div class="node studio" data-id="cutting-studio" style="left:396px; top:375px; width:170px; height:55px;">
-      <div class="ver-pills"><span class="vi web" title="Bản Web: nhanh gọn, tự tối ưu toàn bộ, chạy tự động bằng Woodsoft Workflow"><i class="fa-solid fa-globe"></i></span><span class="vi desk" title="Bản Desktop: chỉnh sửa chuyên sâu"><i class="fa-solid fa-desktop"></i></span></div>
       <div class="icon img"><img src="images/woodsoft-studio/icon_cutting.png" alt=""></div>
-      <div class="txt"><span class="title">Cutting Studio</span><span class="sub">Cắt ván Panel Saw</span></div>
+      <div class="txt"><span class="title">Cutting</span><span class="sub">Cắt ván Panel Saw</span></div>
+      <span class="ed-badge"><i class="fa-solid fa-cloud"></i><i class="fa-solid fa-desktop"></i></span>
     </div>
 
     <div class="node studio" data-id="nesting-studio" style="left:584px; top:375px; width:170px; height:55px;">
-      <div class="ver-pills"><span class="vi web" title="Bản Web: nhanh gọn, tự tối ưu toàn bộ, chạy tự động bằng Woodsoft Workflow"><i class="fa-solid fa-globe"></i></span><span class="vi desk" title="Bản Desktop: chỉnh sửa chuyên sâu"><i class="fa-solid fa-desktop"></i></span></div>
       <div class="icon img"><img src="images/woodsoft-studio/icon_nesting.png" alt=""></div>
-      <div class="txt"><span class="title">Nesting Studio</span><span class="sub">Xếp ván CNC</span></div>
+      <div class="txt"><span class="title">Nesting</span><span class="sub">Xếp ván CNC</span></div>
+      <span class="ed-badge"><i class="fa-solid fa-cloud"></i><i class="fa-solid fa-desktop"></i></span>
     </div>
 
     <div class="node studio" data-id="cnc-studio" style="left:772px; top:375px; width:170px; height:55px;">
-      <div class="ver-pills"><span class="vi web" title="Bản Web: nhanh gọn, tự tối ưu toàn bộ, chạy tự động bằng Woodsoft Workflow"><i class="fa-solid fa-globe"></i></span><span class="vi desk" title="Bản Desktop: chỉnh sửa chuyên sâu"><i class="fa-solid fa-desktop"></i></span></div>
       <div class="icon img"><img src="images/woodsoft-studio/icon_cnc.png" alt=""></div>
-      <div class="txt"><span class="title">CNC Studio</span><span class="sub">Gia công từng chi tiết</span></div>
+      <div class="txt"><span class="title">CNC</span><span class="sub">Gia công từng chi tiết</span></div>
+      <span class="ed-badge"><i class="fa-solid fa-cloud"></i><i class="fa-solid fa-desktop"></i></span>
     </div>
 
-    <!-- Công cụ hỗ trợ trong Studio -->
-    <div class="node small tool" data-id="recut" style="left:206px; top:292px; width:170px; height:36px;">
-      <div class="icon img"><img src="images/woodsoft-studio/icon_recut.png" alt=""></div>
-      <div class="txt"><span class="title">ReCUT Details</span></div>
-    </div>
-    <div class="node small tool" data-id="reporter" style="left:206px; top:336px; width:170px; height:36px;">
-      <div class="icon img"><img src="images/woodsoft-studio/icon_reporter.png" alt=""></div>
-      <div class="txt"><span class="title">Smart Reporter</span></div>
-    </div>
-    <div class="node small tool" data-id="simulator" style="left:206px; top:380px; width:170px; height:36px;">
-      <div class="icon"><i class="fa-solid fa-display"></i></div>
-      <div class="txt"><span class="title">2 Simulator</span></div>
-    </div>
 
     <!-- Packing manager (ngoài Studio) -->
     <div class="node woodsoft" data-id="packing" data-href="packing.html" style="left:960px; top:375px; width:168px; height:55px; padding:0 12px;">
       <div class="icon vivid" style="color:#16A34A;"><i class="fa-solid fa-box"></i></div>
       <div class="txt"><span class="title" style="font-size:12.5px;">Packing manager</span></div>
       <span class="num">8</span>
+      <span class="cloud-badge" title="Bản Web"><i class="fa-solid fa-cloud"></i></span>
     </div>
 
     <!-- Caption chips -->
@@ -1093,6 +1161,12 @@ function stFeats(items){
 function stShot(src, cap){
   return '<figure class="st-shot"><img src="' + src + '" alt="' + cap + '" loading="lazy"><figcaption>' + cap + '</figcaption></figure>';
 }
+function stWeb(o){
+  return '<div class="st-web"><div class="st-web-head"><span class="vi web"><i class="fa-solid fa-cloud"></i></span><div><b>Bản Web · ' + (o.webName || 'Woodsoft Optimizers') + '</b><span>' + o.lead + '</span></div></div>' +
+    '<ul class="st-web-feats">' + o.feats.map(t => '<li><i class="fa-solid fa-check"></i>' + t + '</li>').join('') + '</ul>' +
+    (o.video ? '<div class="st-player st-web-player" data-yt="' + o.video[0] + '"><img src="https://i.ytimg.com/vi/' + o.video[0] + '/hqdefault.jpg" alt="' + o.video[1] + '" loading="lazy"><span class="st-play"><i class="fa-solid fa-play"></i></span></div><div class="st-vtitle">' + o.video[1] + '</div>' : '') +
+    '</div><div class="st-desk-head"><span class="vi desk"><i class="fa-solid fa-desktop"></i></span><b>Bản Desktop · ' + (o.deskName || 'Woodsoft Studio') + '</b><span>chỉnh sửa chuyên sâu</span></div>';
+}
 const ST_PLAYLIST = 'https://www.youtube.com/playlist?list=PLEJmd3irzrr0';
 function stVideos(list){
   const main = list[0];
@@ -1269,9 +1343,12 @@ const DATA = {
   },
   'autocad': {
     icon:'fa-compass-drafting', tag:'Nguồn dữ liệu',
-    title:'AutoCAD',
-    desc:'Bản vẽ chi tiết từ AutoCAD (DWG/DXF) được đưa thẳng vào NestSaw Gateway để phân luồng và xếp ván, không cần dựng lại trên BAZIS.',
-    list:['Gửi file DWG/DXF vào NestSaw Gateway']
+    title:'AutoCAD · file DWG / DXF',
+    desc:'Xưởng không dựng hình trên BAZIS vẫn đưa được dữ liệu vào dây chuyền: mọi bản vẽ chi tiết dạng DWG/DXF đều được nhận thẳng vào NestSaw Gateway để phân luồng và xếp ván, không cần dựng lại.',
+    list:['Bóc tách chi tiết thủ công trên AutoCAD',
+          'Xuất từ phần mềm thiết kế 3D như SolidWorks, Inventor',
+          'File DWG/DXF từ các phần mềm thiết kế khác hoặc do khách hàng gửi',
+          'Tất cả đi chung một cửa vào NestSaw Gateway']
   },
   'excel': {
     icon:'fa-file-excel', tag:'Nguồn dữ liệu',
@@ -1312,25 +1389,44 @@ const DATA = {
     list:['Chạy trong: BAZIS – Dựng hình (menu Scripts)','Tự làm thay: đánh số trong BAZIS, Wood Viewer, bản vẽ 2D, BAZIS CNC, Nesting']
   },
   'gateway': {
-    icon:'fa-route', tag:'Woodsoft Studio · Trung tâm điều phối',
-    title:'NestSaw Gateway',
+    icon:'fa-route', tag:'Trung tâm điều phối · bản Web và bản Desktop',
+    title:'NestSaw Gateway / Layout Studio', ed:true, titleWeb:'Layout Studio', titleDesk:'NestSaw Gateway',
+    descWeb:'Bản Web của trung tâm điều phối: đọc file thiết kế, tự chia từng chi tiết về đúng line CNC hay máy cưa và cân bằng tải, nhanh gọn ngay trên web.',
     desc:'Cửa ngõ nhận dữ liệu của Woodsoft Studio. Gateway đọc file từ mọi nguồn, phân tích rồi tự phân luồng từng chi tiết sang máy cưa Panel Saw hay máy CNC nesting, cân bằng tải giữa các máy và cho nhìn toàn cảnh đơn hàng trước khi giao xuống xưởng.',
-    extraHTML: stShot('images/woodsoft-studio/gateway_flow.png','NestSaw Gateway phân luồng chi tiết SAW ↔ NEST') +
+    extraHTML: stWeb({webName:'Layout Studio', deskName:'NestSaw Gateway',
+        lead:'Đọc file thiết kế, tự chia mỗi chi tiết về đúng line sản xuất CNC hay máy cưa, tự cân bằng tải.',
+        feats:['Chi tiết biên dạng và chi tiết có lỗ khoét xuyên luôn chạy CNC',
+               'Tiêu chí tùy chỉnh: gia công 2 mặt ưu tiên máy cưa, chi tiết nhỏ ưu tiên CNC; đổi kích thước và thứ tự ưu tiên',
+               'Kéo thanh Mục tiêu máy cưa để đặt tỷ lệ, tính riêng từng vật liệu theo số chi tiết hoặc diện tích',
+               'Buộc chi tiết chạy máy mong muốn; chặn trường hợp máy cưa không cắt được',
+               'Xếp cả hai tuyến bằng một nút, xem chung trong một dự án',
+               'Mô phỏng G-code CNC 3D ngay trên web; file máy cưa KDT chạy giả lập được trên phần mềm máy cưa'],
+        video:['7eQmgZtvbmU','Woodsoft Optimizers · Chia line sản xuất Máy CNC / Máy cưa']}) +
+      stShot('images/woodsoft-studio/gateway_flow.png','NestSaw Gateway phân luồng chi tiết SAW ↔ NEST') +
       stFeats(['Nhận ZIP DXF từ BAZIS, Polyboard, SketchUp; bảng chi tiết Excel; DXF rời. Chọn nhiều ZIP cùng lúc, tự gộp về một bảng',
                'Phân luồng SAW ↔ NEST cho từng chi tiết',
                'Cân bằng tải giữa máy cưa và máy CNC, định tuyến máy tiếp theo',
                'Xuất 2 gói riêng cho 2 bộ phận, chuyển thông tin đóng kiện',
-               'Dự toán, nhìn toàn cảnh đơn hàng']) +
+               'Nhìn toàn cảnh đơn hàng trước khi giao xuống xưởng']) +
       stVideos([['Dipp5MqmgfM','Xưởng nhiều máy mà máy quá tải, máy ngồi chơi? · NestSaw Gateway'],
                 ['Pitu2xglInI','Kết nối dữ liệu, đồng bộ dây chuyền, tối ưu sản xuất'],
                 ['Zdgnlqvc0OI','Mỗi người một phần mềm, xưởng vẫn cắt chung 1 lần']]) + ST_MORE,
     list:['Nhận: BAZIS CNC (DXF), AutoCAD (DWG/DXF), Excel (XLSX), Plugin SketchUp','Gửi tới: Cutting Studio, Nesting Studio, CNC Studio, Packing manager']
   },
   'cutting-studio': {
-    icon:'fa-scissors', tag:'Woodsoft Studio · Cắt ván Panel Saw',
-    title:'Cutting Studio',
+    icon:'fa-scissors', tag:'Cắt ván Panel Saw · bản Web và bản Desktop',
+    title:'Cutting', ed:true, titleWeb:'Cutting', titleDesk:'Cutting Studio',
+    descWeb:'Nhận thẳng file DXF hoặc Excel từ phần mềm thiết kế, rồi xuất ra file cắt và tem cho máy Panel Saw.',
     desc:'Sinh sơ đồ cắt cưa guillotine theo tầng, tối ưu dải dư và xuất file đúng chuẩn cho nhiều hãng máy cưa Panel Saw.',
-    extraHTML: stFeats(['Thuật toán guillotine theo tầng, tối ưu dải dư',
+    extraHTML: stWeb({lead:'Nhanh gọn: đưa file vào, phần mềm tối ưu toàn bộ và xuất file cho máy cưa.',
+        feats:['Nhận thẳng file DXF hoặc Excel từ BAZIS, Polyboard, SketchUp',
+               'Xuất file cắt cho KDT, Nanxing, Biesse / Selco, Homag, SCM Maestro Cut, SCM WinCut',
+               'Cấu hình máy cưa một lần: lưỡi cưa, số tầng cắt, nhát cắt đầu tiên',
+               'Tự bù bào cạnh theo chiều dày chỉ dán, tự cắt dư cho chi tiết cong / vát',
+               'Tấm giống nhau được gộp lại để cắt chồng',
+               'Kết quả: file cắt từng vật liệu, tem từng chi tiết (.emf / PDF), báo cáo PDF'],
+        video:['Im_oZaM4EWo','Woodsoft Optimizers · Xuất file cho máy Panelsaw']}) +
+      stFeats(['Thuật toán guillotine theo tầng, tối ưu dải dư',
                'Tấm giống hệt nhau tự gộp thành một sơ đồ “× n”',
                'Xuất file cho KDT, Nanxing, Biesse, SCM, HOMAG, FEIKE',
                'Mô phỏng máy cưa trước khi ra xưởng']) +
@@ -1340,7 +1436,8 @@ const DATA = {
   },
   'nesting-studio': {
     icon:'fa-layer-group', tag:'Woodsoft Studio · Xếp ván CNC',
-    title:'Nesting Studio',
+    title:'Nesting Studio', ed:true, titleWeb:'Nesting', titleDesk:'Nesting Studio',
+    descWeb:'Xếp ván CNC bản Web: nhanh gọn, phần mềm tự tối ưu toàn bộ.',
     desc:'Xếp ván tự động theo đúng hình dáng thật của chi tiết, chi tiết cong lồng được vào lỗ khoét, chỉnh tay chèn thêm vào phần dư. Hiệu suất thường trên 95%.',
     extraHTML: stShot('images/woodsoft-studio/real_01_xepvan.jpg','Cửa sổ Xếp ván: một tấm ván đạt tận dụng 96%') +
       stFeats(['Lồng chi tiết nhỏ vào lỗ khoét, Last cut, ghim khe, nhóm ghép đôi',
@@ -1361,7 +1458,8 @@ const DATA = {
   },
   'cnc-studio': {
     icon:'fa-gears', tag:'Woodsoft Studio · Gia công từng chi tiết',
-    title:'CNC Studio',
+    title:'CNC Studio', ed:true, titleWeb:'CNC', titleDesk:'CNC Studio',
+    descWeb:'Gia công CNC bản Web: nhanh gọn, phần mềm tự tối ưu toàn bộ.',
     desc:'Xuất file gia công từng chi tiết cho máy 5 mặt, 6 mặt và máy khoan ngang Point to Point. Xem 3D chi tiết trước khi xuất.',
     extraHTML: stFeats(['Xuất file .mpr HOMAG woodWOP',
                'Dùng cho máy 5 mặt / 6 mặt / Point to Point',
@@ -1544,6 +1642,8 @@ function openModal(id, nodeEl){
   }
 
   mExtra.innerHTML = d.extraHTML || '';
+  currentModalId = id;
+  applyEditionToModal(d);
 
   if(d.list && d.list.length){
     mListLabel.style.display = '';
@@ -1562,8 +1662,66 @@ function openModal(id, nodeEl){
 
   if(activeNode) activeNode.classList.remove('active');
   activeNode = nodeEl;
-  activeNode.classList.add('active');
+  if(activeNode) activeNode.classList.add('active');
 }
+
+
+let EDITION = 'web';
+const ED_NAME = { web:'Bản Web · Woodsoft Optimizers', desk:'Bản Desktop · Woodsoft Studio' };
+function setEdition(ed){
+  if(ed === EDITION) return;
+  EDITION = ed;
+  const cv = document.querySelector('.canvas');
+  cv.classList.toggle('ed-web', ed === 'web');
+  cv.classList.toggle('ed-desk', ed === 'desk');
+  cv.querySelectorAll('.node.studio').forEach((n, i) => {
+    n.classList.remove('ed-flip'); void n.offsetWidth;
+    n.style.animationDelay = (i * 60) + 'ms';
+    n.classList.add('ed-flip');
+  });
+}
+document.querySelectorAll('.ed-card[data-ed]').forEach(c => {
+  c.addEventListener('click', () => setEdition(c.dataset.ed));
+  c.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); setEdition(c.dataset.ed); } });
+});
+function applyEditionToModal(d){
+  if(!d || !d.ed) { delete mExtra.dataset.ed; return; }
+  mTag.textContent = ED_NAME[EDITION];
+  mTitle.textContent = (EDITION === 'web' ? d.titleWeb : d.titleDesk) || d.title;
+  mDesc.textContent = (EDITION === 'web' && d.descWeb) ? d.descWeb : d.desc;
+  const web = mExtra.querySelector('.st-web');
+  const wrap = document.createElement('div');
+  wrap.className = 'st-desk-wrap';
+  [...mExtra.childNodes].filter(n => n !== web).forEach(n => wrap.appendChild(n));
+  if(!wrap.querySelector('.st-desk-head')){
+    wrap.insertAdjacentHTML('afterbegin', '<div class="st-desk-head"><span class="vi desk"><i class="fa-solid fa-desktop"></i></span><b>Bản Desktop · Woodsoft Studio</b><span>chỉnh sửa chuyên sâu</span></div>');
+  }
+  wrap.insertAdjacentHTML('beforeend', '<button type="button" class="st-ed-switch" data-to="web"><i class="fa-solid fa-cloud"></i> Xem bản Web</button>');
+  mExtra.innerHTML = '';
+  if(web){
+    mExtra.appendChild(web);
+  } else {
+    mExtra.insertAdjacentHTML('beforeend', '<div class="st-web"><div class="st-web-head"><span class="vi web"><i class="fa-solid fa-cloud"></i></span><div><b>Bản Web · Woodsoft Optimizers</b><span>Nhanh gọn, phần mềm tối ưu toàn bộ.</span></div></div><div class="st-web-soon">Video và tài liệu bản Web đang được cập nhật.</div></div>');
+  }
+  mExtra.querySelector('.st-web').insertAdjacentHTML('beforeend', '<button type="button" class="st-ed-switch" data-to="desk"><i class="fa-solid fa-desktop"></i> Xem bản Desktop</button>');
+  mExtra.appendChild(wrap);
+  mExtra.dataset.ed = EDITION;
+}
+mExtra.addEventListener('click', e => {
+  const b = e.target.closest('.st-ed-switch');
+  if(!b) return;
+  setEdition(b.dataset.to);
+  mExtra.dataset.ed = EDITION;
+  const d = DATA[currentModalId];
+  if(d){
+    mTag.textContent = ED_NAME[EDITION];
+    mTitle.textContent = (EDITION === 'web' ? d.titleWeb : d.titleDesk) || d.title;
+    mDesc.textContent = (EDITION === 'web' && d.descWeb) ? d.descWeb : d.desc;
+  }
+  const bodyEl = document.querySelector('.modal-body'); if(bodyEl) bodyEl.scrollTop = 0;
+  modalEl.parentElement.scrollTop = 0;
+});
+let currentModalId = null;
 
 mFeatures.addEventListener('click', e => {
   const card = e.target.closest('.feature-card');
@@ -1616,7 +1774,7 @@ mExtra.addEventListener('click', e => {
   if(player && !player.querySelector('iframe')){ stPlay(player, player.dataset.yt); return; }
   const item = e.target.closest('.st-vitem');
   if(item){
-    const p = mExtra.querySelector('.st-player');
+    const p = mExtra.querySelector('.st-player:not(.st-web-player)') || mExtra.querySelector('.st-player');
     const t = mExtra.querySelector('.st-vtitle');
     p.dataset.yt = item.dataset.yt;
     if(t) t.textContent = item.dataset.title;
