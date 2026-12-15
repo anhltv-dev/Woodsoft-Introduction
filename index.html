@@ -856,6 +856,31 @@
     .fit-bar.active .fit-reset{ display:block; }
     .fit-sum{ font-size:10.5px; line-height:1.5; margin-top:6px; }
   }
+  /* ===== Khối gộp Studio / Optimizers ===== */
+  .suite-block{ position:absolute; left:392px; top:268px; width:554px; height:168px; z-index:4; display:flex; align-items:center; justify-content:center; gap:18px;
+    border-radius:18px; cursor:pointer; color:#fff; background:linear-gradient(155deg, #2E9FDB, #146B9E); border:1.5px solid rgba(255,216,120,.9);
+    box-shadow:0 10px 26px rgba(20,107,158,.28); transition:transform .2s ease, box-shadow .2s ease; }
+  .suite-block:hover{ transform:translateY(-2px); box-shadow:0 14px 30px rgba(20,107,158,.34); }
+  .canvas.ed-web .suite-block{ border-color:#7DD3FC; background:linear-gradient(155deg, #38BDF8, #1D6FA8); }
+  .sb-icon{ width:58px; height:58px; border-radius:16px; background:rgba(255,255,255,.18); display:grid; place-items:center; font-size:26px; }
+  .sb-txt{ display:grid; gap:5px; }
+  .sb-txt b{ font-size:22px; font-weight:800; }
+  .sb-txt > span{ font-size:13.5px; font-weight:600; opacity:.92; }
+  .sb-txt em{ font-style:normal; font-size:11.5px; font-weight:700; color:#FDE68A; }
+  .sb-web{ display:none; } .canvas.ed-web .sb-web{ display:inline; } .canvas.ed-web .sb-desk{ display:none; }
+  .canvas.ed-web i.sb-web{ display:inline-block; }
+  .suite-close{ position:absolute; left:402px; top:288px; z-index:4; display:none; align-items:center; gap:5px; padding:4px 10px; border-radius:999px;
+    border:1px solid #E0A93A; background:#fff; color:#9A6B12; font:inherit; font-size:11px; font-weight:700; cursor:pointer; }
+  .canvas.suite-open .suite-block, .canvas.fit .suite-block{ display:none; }
+  .canvas.suite-open:not(.fit) .suite-close{ display:inline-flex; }
+  /* ===== Workflow nằm trong BAZIS – Dựng hình ===== */
+  .wf-toggle{ position:absolute; left:250px; top:82px; z-index:5; width:24px; height:24px; border-radius:50%; border:2px solid #fff; padding:0;
+    background:linear-gradient(135deg,#818CF8,#4338CA); color:#fff; font-size:10.5px; cursor:pointer; box-shadow:0 2px 6px rgba(49,46,129,.35); }
+  .wf-toggle:hover{ transform:scale(1.1); }
+  .canvas.wf-open .wf-toggle, .canvas.fit-wf .wf-toggle{ background:#F59E0B; }
+  .canvas:not(.wf-open):not(.fit-wf) .node.workflow, .canvas:not(.wf-open):not(.fit-wf) .wf-bot,
+  .canvas:not(.wf-open):not(.fit-wf) svg.connectors path.wf-link{ display:none; }
+  .canvas.fit:not(.fit-wf) .wf-toggle{ opacity:.13; }
 </style>
 </head>
 <body>
@@ -876,7 +901,7 @@
       <button type="button" class="fit-b" data-k="panelsaw">Cưa</button><button type="button" class="fit-b" data-k="nesting">Nesting</button><button type="button" class="fit-b" data-k="may56mat"><span class="fit-long">Khoan 5/6 mặt</span><span class="fit-short">5/6 mặt</span></button>
     </div>
     <div class="fit-grp" data-g="add"><span>Dùng thêm</span>
-      <button type="button" class="fit-b" data-k="dutoan" data-need="bazis" title="Chỉ dùng với BAZIS">Dự toán</button><button type="button" class="fit-b" data-k="baogoi" data-need="bazis" title="Chỉ dùng với BAZIS · hàng xuất khẩu">Bao gói</button><button type="button" class="fit-b" data-k="viewer" title="Chỉ dùng với BAZIS hoặc SketchUp"><span class="fit-long">Wood Viewer</span><span class="fit-short">Viewer</span></button><button type="button" class="fit-b" data-k="packing" title="Chỉ dùng với BAZIS hoặc SketchUp">Packing</button>
+      <button type="button" class="fit-b" data-k="dutoan" data-need="bazis" title="Chỉ dùng với BAZIS">Dự toán</button><button type="button" class="fit-b" data-k="viewer" title="Chỉ dùng với BAZIS hoặc SketchUp"><span class="fit-long">Wood Viewer</span><span class="fit-short">Viewer</span></button><button type="button" class="fit-b" data-k="packing" title="Chỉ dùng với BAZIS hoặc SketchUp">Packing</button>
     </div>
     <button type="button" class="fit-reset" id="fitReset" title="Xem toàn bộ"><i class="fa-solid fa-xmark"></i></button>
   </div>
@@ -927,7 +952,7 @@
       <!-- Dựng hình -> Dự toán -->
       <line data-l="dung-hinh du-toan" x1="115" y1="93" x2="115" y2="158" marker-end="url(#arrow)"/>
       <!-- Dựng hình -> CNC -->
-      <path data-l="dung-hinh cnc" d="M250,93 L250,140 L290,140 L290,158" marker-end="url(#arrow)"/>
+      <path data-l="dung-hinh cnc" d="M170,93 L170,140 L290,140 L290,158" marker-end="url(#arrow)"/>
       <!-- Nguồn dữ liệu -> trục chung -> NestSaw Gateway -->
       <line data-l="cnc bus" x1="290" y1="208" x2="290" y2="230"/>
       <line data-l="autocad bus" x1="545" y1="206" x2="545" y2="230"/>
@@ -953,9 +978,7 @@
       <path class="byp" data-l="bypass cnc-studio" d="M897,230 L897,352 L857,352 L857,373" marker-end="url(#arrow)"/>
       <path class="byp" data-l="bypass-pk packing" d="M897,301 L1044,301 L1044,373" marker-end="url(#arrow)"/>
       <!-- Dự toán -> Xuất kho -->
-      <path data-l="du-toan xuatkho" d="M37,208 L37,523 L94,523" marker-end="url(#arrow)"/>
-      <!-- Dựng hình -> Bao gói (đi thẳng, không qua Dự toán) -->
-      <path data-l="dung-hinh bao-goi" d="M207,93 L207,218 L170,218 L170,230" marker-end="url(#arrow)"/>
+      <line data-l="du-toan xuatkho" x1="115" y1="208" x2="115" y2="496" marker-end="url(#arrow)"/>
     </svg>
 
     <!-- Row 1: design tools band -->
@@ -1016,11 +1039,6 @@
       <span class="num">2</span>
     </div>
 
-    <div class="node small" data-id="bao-goi" style="left:44px; top:232px; width:142px; height:44px; padding:0 9px; gap:7px;">
-      <div class="icon"><i class="fa-solid fa-boxes-packing"></i></div>
-      <div class="txt"><span class="title" style="font-size:11.5px; white-space:nowrap;">BAZIS – Bao gói</span></div>
-    </div>
-
     <div class="node small" data-id="cnc" data-href="cnc.html" style="left:215px; top:160px; width:150px; height:48px;">
       <div class="icon"><i class="fa-solid fa-gears"></i></div>
       <div class="txt"><span class="title">BAZIS CNC</span></div>
@@ -1065,6 +1083,18 @@
       <span class="num">10</span>
     </div>
 
+
+    <!-- Khối gộp: bấm để xem các module bên trong -->
+    <div class="suite-block" role="button" tabindex="0" title="Bấm để xem các module">
+      <div class="sb-icon"><i class="fa-solid fa-desktop sb-desk"></i><i class="fa-solid fa-cloud sb-web"></i></div>
+      <div class="sb-txt">
+        <b><span class="sb-desk">Woodsoft Studio</span><span class="sb-web">Woodsoft Optimizers</span></b>
+        <span>Phân luồng · Cutting · Nesting · CNC</span>
+        <em><i class="fa-solid fa-hand-pointer"></i> Bấm để xem các module</em>
+      </div>
+    </div>
+    <button type="button" class="suite-close" title="Gộp lại thành 1 khối"><i class="fa-solid fa-compress"></i> Thu gọn</button>
+    <button type="button" class="wf-toggle" title="Woodsoft Workflow – bấm để xem"><i class="fa-solid fa-robot"></i></button>
 
     <!-- Packing manager (ngoài Studio) -->
     <div class="node woodsoft" data-id="packing" data-href="packing.html" style="left:960px; top:375px; width:168px; height:55px; padding:0 12px;">
@@ -1632,12 +1662,6 @@ const DATA = {
     desc:'Tính toán khối lượng vật tư và chi phí sản xuất dựa trên dữ liệu từ BAZIS – Dựng hình, phục vụ công tác xuất kho.',
     list:['Nhận dữ liệu từ BAZIS – Dựng hình','Xuất bảng vật tư phục vụ xuất kho']
   },
-  'bao-goi': {
-    icon:'fa-boxes-packing', tag:'Đóng gói',
-    title:'BAZIS Bao gói',
-    desc:'Đóng gói sản phẩm trực tiếp từ dữ liệu BAZIS – Dựng hình, không cần qua Dự toán. Phù hợp cho các đơn vị làm hàng xuất khẩu.',
-    list:['Nhận dữ liệu từ BAZIS – Dựng hình']
-  },
   'cnc': {
     icon:'fa-gears', tag:'Xuất file gia công',
     title:'BAZIS CNC',
@@ -1866,23 +1890,34 @@ mExtra.addEventListener('click', e => {
   modalEl.parentElement.scrollTop = 0;
 });
 let currentModalId = null;
+
+/* Khối gộp Studio/Optimizers và nút Workflow */
+(function(){
+  const cv = document.querySelector('.canvas');
+  const open = () => cv.classList.add('suite-open');
+  const sb = cv.querySelector('.suite-block');
+  sb.addEventListener('click', open);
+  sb.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(); } });
+  cv.querySelector('.suite-close').addEventListener('click', () => cv.classList.remove('suite-open'));
+  cv.querySelector('.wf-toggle').addEventListener('click', () => cv.classList.toggle('wf-open'));
+})();
 /* ===== Lọc theo khách: chọn phần mềm thiết kế + máy -> chỉ sáng các module dùng được ===== */
 (function(){
   const PICK = {
     bazis:['dung-hinh','workflow','cnc'], sketchup:['sketchup','plugin'], other:['autocad','excel'],
-    viewer:['wood-viewer'], packing:['packing'], dutoan:['du-toan','xuatkho'], baogoi:['bao-goi'],
+    viewer:['wood-viewer'], packing:['packing'], dutoan:['du-toan','xuatkho'],
     panelsaw:['cutting-studio','panelsaw'], nesting:['nesting-studio','nesting'], may56mat:['cnc-studio','may56mat']
   };
   const bar = document.getElementById('fitBar'), sum = document.getElementById('fitSum');
   const cv = document.querySelector('.canvas');
-  const order = ['dung-hinh','workflow','cnc','plugin','gateway','cutting-studio','nesting-studio','cnc-studio','du-toan','bao-goi','wood-viewer','packing'];
+  const order = ['dung-hinh','workflow','cnc','plugin','gateway','cutting-studio','nesting-studio','cnc-studio','du-toan','wood-viewer','packing'];
   function apply(){
     const pick = g => [...bar.querySelectorAll('[data-g="' + g + '"] .fit-b.on')].map(b => b.dataset.k);
     const src = pick('src'), mac = pick('mac');
     // Wood Viewer / Packing chỉ dùng được khi khách thiết kế bằng BAZIS hoặc SketchUp
     const addOk = src.includes('bazis') || src.includes('sketchup');
     bar.querySelectorAll('[data-g="add"] .fit-b').forEach(b => {
-      const ok = b.dataset.need ? src.includes(b.dataset.need) : addOk;   // Dự toán: chỉ BAZIS
+      const ok = !src.length || (b.dataset.need ? src.includes(b.dataset.need) : addOk);   // Dự toán: chỉ BAZIS
       b.disabled = !ok; if(!ok) b.classList.remove('on');
     });
     const add = pick('add');
