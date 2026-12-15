@@ -856,8 +856,18 @@
     .fit-bar.active .fit-reset{ display:block; }
     .fit-sum{ font-size:10.5px; line-height:1.5; margin-top:6px; }
   }
+  /* ===== Chọn phiên bản: chỉ còn 2 icon ở góc khung ===== */
+  .ed-panel{ left:208px !important; top:239px !important; width:auto !important; z-index:5; display:flex !important; gap:3px !important; padding:3px;
+    background:#fff; border:1px solid #E4E7EC; border-radius:999px; box-shadow:0 2px 6px rgba(16,24,40,.08); }
+  .ed-head, .ed-acc, .ed-note, .ed-card > div{ display:none !important; }
+  .ed-card{ padding:3px !important; border:none !important; border-radius:50% !important; background:transparent !important; box-shadow:none !important; }
+  .ed-card:hover{ transform:scale(1.12) !important; }
+  .ed-card .vi{ width:24px !important; height:24px !important; font-size:10.5px !important; }
+  .canvas.ed-web .ed-card.web, .canvas.ed-desk .ed-card.desk{ background:#E0F2FE !important; }
+  .canvas.ed-desk .ed-card.desk{ background:#FFF1CC !important; }
+  .canvas.ed-web .ed-card.desk, .canvas.ed-desk .ed-card.web{ opacity:.4; }
   /* ===== Khối gộp Studio / Optimizers ===== */
-  .suite-block{ position:absolute; left:392px; top:268px; width:554px; height:168px; z-index:4; display:flex; align-items:center; justify-content:center; gap:18px;
+  .suite-block{ position:absolute; left:206px; top:268px; width:740px; height:168px; z-index:4; display:flex; align-items:center; justify-content:center; gap:18px;
     border-radius:18px; cursor:pointer; color:#fff; background:linear-gradient(155deg, #2E9FDB, #146B9E); border:1.5px solid rgba(255,216,120,.9);
     box-shadow:0 10px 26px rgba(20,107,158,.28); transition:transform .2s ease, box-shadow .2s ease; }
   .suite-block:hover{ transform:translateY(-2px); box-shadow:0 14px 30px rgba(20,107,158,.34); }
@@ -869,7 +879,7 @@
   .sb-txt em{ font-style:normal; font-size:11.5px; font-weight:700; color:#FDE68A; }
   .sb-web{ display:none; } .canvas.ed-web .sb-web{ display:inline; } .canvas.ed-web .sb-desk{ display:none; }
   .canvas.ed-web i.sb-web{ display:inline-block; }
-  .suite-close{ position:absolute; left:402px; top:288px; z-index:4; display:none; align-items:center; gap:5px; padding:4px 10px; border-radius:999px;
+  .suite-close{ position:absolute; left:214px; top:282px; z-index:4; display:none; align-items:center; gap:5px; padding:4px 10px; border-radius:999px;
     border:1px solid #E0A93A; background:#fff; color:#9A6B12; font:inherit; font-size:11px; font-weight:700; cursor:pointer; }
   .canvas.suite-open .suite-block, .canvas.fit .suite-block{ display:none; }
   .canvas.suite-open:not(.fit) .suite-close{ display:inline-flex; }
@@ -928,8 +938,8 @@
     </svg>
     <div class="ed-panel">
       <div class="ed-head"><i class="fa-solid fa-layer-group"></i> 2 PHIÊN BẢN</div>
-      <div class="ed-card web" data-ed="web" role="button" tabindex="0" title="Bấm để xem bản Web"><span class="vi web"><i class="fa-solid fa-cloud"></i></span><div><b>Woodsoft Optimizers</b><span>Web · nhanh, tối ưu toàn bộ</span></div></div>
-      <div class="ed-card desk" data-ed="desk" role="button" tabindex="0" title="Bấm để xem bản Desktop"><span class="vi desk"><i class="fa-solid fa-desktop"></i></span><div><b>Woodsoft Studio</b><span>Desktop · chỉnh sửa chuyên sâu</span></div></div>
+      <div class="ed-card web" data-ed="web" role="button" tabindex="0" title="Woodsoft Optimizers · bản Web"><span class="vi web"><i class="fa-solid fa-cloud"></i></span><div><b>Woodsoft Optimizers</b><span>Web · nhanh, tối ưu toàn bộ</span></div></div>
+      <div class="ed-card desk" data-ed="desk" role="button" tabindex="0" title="Woodsoft Studio · bản Desktop"><span class="vi desk"><i class="fa-solid fa-desktop"></i></span><div><b>Woodsoft Studio</b><span>Desktop · chỉnh sửa chuyên sâu</span></div></div>
       <div class="ed-acc"><i class="fa-solid fa-user-check"></i> Dùng chung 1 tài khoản đăng nhập</div>
       <div class="ed-note"><i class="fa-solid fa-hand-pointer"></i> Bấm để chọn phiên bản</div>
     </div>
