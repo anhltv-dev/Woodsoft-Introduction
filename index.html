@@ -882,8 +882,10 @@
   .canvas.ed-web i.sb-web{ display:inline-block; }
   .suite-close{ position:absolute; left:214px; top:282px; z-index:4; display:none; align-items:center; gap:5px; padding:4px 10px; border-radius:999px;
     border:1px solid #E0A93A; background:#fff; color:#9A6B12; font:inherit; font-size:11px; font-weight:700; cursor:pointer; }
-  .canvas.suite-open .suite-block, .canvas.fit .suite-block{ display:none; }
-  .canvas.suite-open:not(.fit) .suite-close{ display:inline-flex; }
+  .canvas.suite-open .suite-block{ display:none; }
+  .canvas.suite-open .suite-close{ display:inline-flex; }
+  .canvas.fit .suite-block:not(.fit-on){ opacity:.13; filter:grayscale(1); }
+  .canvas.fit .suite-block.fit-on{ box-shadow:0 0 0 3px rgba(30,134,196,.35), 0 10px 26px rgba(20,107,158,.28); }
   /* ===== Workflow nằm trong BAZIS – Dựng hình ===== */
   .wf-toggle{ position:absolute; left:250px; top:82px; z-index:5; width:24px; height:24px; border-radius:50%; border:2px solid #fff; padding:0;
     background:linear-gradient(135deg,#818CF8,#4338CA); color:#fff; font-size:10.5px; cursor:pointer; box-shadow:0 2px 6px rgba(49,46,129,.35); }
@@ -1922,6 +1924,7 @@ let currentModalId = null;
   const bar = document.getElementById('fitBar'), sum = document.getElementById('fitSum');
   const cv = document.querySelector('.canvas');
   const order = ['dung-hinh','workflow','cnc','plugin','gateway','cutting-studio','nesting-studio','cnc-studio','du-toan','wood-viewer','packing'];
+  let wasActive = false;
   function apply(){
     const pick = g => [...bar.querySelectorAll('[data-g="' + g + '"] .fit-b.on')].map(b => b.dataset.k);
     const src = pick('src'), mac = pick('mac');
@@ -1944,6 +1947,11 @@ let currentModalId = null;
     const lo = Math.min(...xs), hi = Math.max(...xs);
     [['seg-a',290,545],['seg-b',545,669],['seg-c',669,725],['seg-d',725,897]].forEach(([k,a,b]) => { if(a >= lo && b <= hi) lit.add(k); });
     const active = on.length > 0;
+    // vừa bắt đầu chọn -> bung khối; bỏ chọn hết -> gộp lại. Ở giữa vẫn bấm Thu gọn / bung được
+    if(active && !wasActive) cv.classList.add('suite-open');
+    if(!active && wasActive) cv.classList.remove('suite-open');
+    wasActive = active;
+    cv.querySelector('.suite-block').classList.toggle('fit-on', ['gateway','cutting-studio','nesting-studio','cnc-studio'].some(id => lit.has(id)));
     const deskOnly = src.includes('other');
     if(deskOnly && EDITION !== 'desk') setEdition('desk');
     cv.classList.toggle('fit-desk-only', deskOnly);
