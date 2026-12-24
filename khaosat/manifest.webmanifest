@@ -1,12 +1,12 @@
 {
- "name": "Khảo sát mặt bằng Woodsoft",
- "short_name": "Khảo sát",
+ "name": "Woodsoft Khảo Sát",
+ "short_name": "Khảo Sát",
  "lang": "vi",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#0a68b0",
+ "background_color": "#ffffff",
  "theme_color": "#0a68b0",
  "icons": [
   {
