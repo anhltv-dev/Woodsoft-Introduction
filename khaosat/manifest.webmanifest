@@ -1,13 +1,13 @@
 {
- "name": "Woodsoft Khảo Sát",
- "short_name": "Khảo Sát",
+ "name": "Woodsoft Fit",
+ "short_name": "Woodsoft Fit",
  "lang": "vi",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
  "background_color": "#ffffff",
- "theme_color": "#0a68b0",
+ "theme_color": "#ffffff",
  "icons": [
   {
    "src": "icon-192.png",
